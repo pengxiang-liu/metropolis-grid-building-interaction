@@ -1,0 +1,20 @@
+--extra-index-url https://download.pytorch.org/whl/cu132
+gurobipy
+jupyterlab
+lxml
+matplotlib
+numpy
+opencv-python
+openpyxl
+pandas
+pvlib
+pyomo
+rdflib
+scikit-learn
+scipy
+timm
+tqdm
+torch
+torchvision
+unidecode
+windpowerlib

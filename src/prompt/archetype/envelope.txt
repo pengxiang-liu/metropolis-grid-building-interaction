@@ -1,0 +1,16 @@
+[Western World Cities]
+Pre-1920, 1920–1950, 1950-1970, 1970-1990, 1990-2000, 2000-2010, 2010-2020, and 2020-2030
+
+[Eastern World Cities]
+Pre-1960, 1960–1970, 1970-1980, 1980–1990, 1990-2000, 2000–2010, 2010–2020, and 2020-2030
+
+# Prompt
+You are an expert with deep knowledge of architectural styles and building materials. Your task is to categorize the styles and materials of building stocks (residential and commercial/office) in [City Name] by era (Pre-1960, 1960–1970, 1970-1980, 1980–1990, 1990-2000, 2000–2010, 2010–2020, and 2020-2030). 
+
+Then, based on the proposed categorization, you need to determine the following parameters for the building envelopes of each era accordingly. For walls and roofs, you need to provide their construction types, accompanied by the estimated solar absorption coefficient, external surface emissivity, spectral reflectance, thermal transmittance (in W/m²K), and embodied emissions (in kgCO2e/m²). For floors, you need to provide their construction types, accompanied with the estimated ground floor thermal transmittance (in W/m²K), basement floor thermal transmittance (in W/m²K), and embodied emissions (in kgCO2e/m²). For windows, you need to provide their construction types, accompanied by the estimated external surface emissivity, window frame fraction coefficient, solar heat gain coefficient, window-to-wall ratios, thermal transmittance (in W/m²K), and embodied emissions (in kgCO2e/m²). 
+
+Regarding the final output, please use the template from the uploaded file (an Excel workbook containing separate worksheets) and fill in the blank areas. In the sheets named 'Categorization', 'Walls', 'Roofs', 'Floors', and 'Windows', please make sure that every parameter/note you fill in is accompanied by an independent source citation specifying the exact chapter or page of the specific document from which the information was derived (format: data [source(s)]). To keep the workbook clean, please put detailed source information in the last sheet named 'Sources', and use source-key for referencing.
+
+Note 1: Please ensure that every parameter/note comes from reliable and professional sources (prioritize local information sources) with publicly accessible URLs.
+Note 2: Please ensure that there is a sufficient stock of every category of building within the city.
+Note 3: Please only provide the required parameters, and leave comments/notes in the last column of each sheet, or within the "Sources" sheet.

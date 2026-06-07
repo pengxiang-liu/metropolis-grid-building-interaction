@@ -1,0 +1,25 @@
+model_zoo:
+  resnet18: "resnet18"
+  resnet34: "resnet34"
+  resnet50: "resnet50"
+  resnet101: "resnet101"
+  resnet152: "resnet152"
+pretrained_weights:
+  resnet18: 
+    backbone: ""
+    model: ""
+  resnet34:
+    backbone: ""
+    model: ""
+  resnet50:
+    backbone: ""
+    model: ""
+  resnet101:
+    backbone: ""
+    model: ""
+  resnet152:
+    backbone: ""
+    model: ""
+head:
+  decode:
+    loss_weight: 1.0

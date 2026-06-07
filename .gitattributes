@@ -1,0 +1,6 @@
+*.py linguist-detectable=true
+*.cls linguist-detectable=false
+*.tex linguist-detectable=false
+*.bib linguist-detectable=false
+*.gpkg filter=lfs diff=lfs merge=lfs -text
+*.vsdx filter=lfs diff=lfs merge=lfs -text

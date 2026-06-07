@@ -1,0 +1,41 @@
+structure:
+  source:
+    city: London
+    profile_ut: misc/standardization/use_type.csv
+    profile_cy: misc/standardization/construction_year.csv
+  target:
+    annot_dir: data/London/estimation/prediction/expertise/dataset
+    usage_dir: data/London/estimation/prediction/expertise/demand
+    refer_dir: data/London/estimation/prediction/expertise/expert
+    image_dir: data/London/preparation/imagery/satellite/ESRI
+    shape_dir: data/London/preparation/imagery/footprint/building
+transforms_train:
+  cvt_to_tensor:
+    method: to_tensor
+  resize:
+    size: 224
+    interpolation: bilinear
+  normalize:
+    mean:
+    - 0.485
+    - 0.456
+    - 0.406
+    std:
+    - 0.229
+    - 0.224
+    - 0.225
+transforms_valid:
+  cvt_to_tensor:
+    method: to_tensor
+  resize:
+    size: 224
+    interpolation: bilinear
+  normalize:
+    mean:
+    - 0.485
+    - 0.456
+    - 0.406
+    std:
+    - 0.229
+    - 0.224
+    - 0.225

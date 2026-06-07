@@ -1,0 +1,7 @@
+You are an expert with deep knowledge of bibliography. Your task is to convert all citations in the "Sources" sheet of the uploaded workbook into BibTeX. 
+
+If the citation is a journal article, use @article with the fields of author, title, journal, volume, number, pages, year, and note. If the citation is a conference paper, use @inproceedings with the fields of author, title, booktitle, year, pages, and note. If the citation is a book, use @book with the fields of author, title, publisher, year, and note. Otherwise, use @misc with the fields of author, title, year, and note. The "note" field only stores the url in \url{}, and no other information. The output should be a standalone BibTeX file for each workbook.
+
+Note 1: If the author is from the government sector, please complete the country/region information if not specified.
+Note 2: If the source information is not in English, please translate it.
+Note 3: The author field cannot be blank, and cannot be institution name if it is a journal article.

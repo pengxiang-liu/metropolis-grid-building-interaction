@@ -1,0 +1,45 @@
+meta:
+  network: ../network/resnet.yaml
+  dataset:
+    metropolis_cy: ../dataset/metropolis_hong_kong_cy.yaml
+basic:
+  task: classification
+  backbone: resnet50
+  device: cuda
+  num_classes: 8
+  batch_size: 32
+  epochs: 101
+  num_workers: 0
+  val_interval: 5
+  seed: 0
+  amp: false
+  use_auxiliary: false
+  resume: false
+  pretrain_backbone: true
+  pretrain_model: false
+optimizer:
+  name: AdamW
+  lr: 0.005
+  momentum: 0.9
+  weight_decay: 0.0001
+scheduler:
+  name: cosine_annealing
+  warm_up: true
+  warm_up_epochs: 1
+  warm_up_factor: 0.001
+loss:
+  criterion:
+  - cross_entropy_loss
+metric:
+  top_k_accuracy:
+    num_classes: 8
+    k: 1
+log:
+  print_freq: 1
+evaluation:
+  min: []
+  max:
+  - top-1 accuracy
+output:
+  checkpoint_dir: data/Hong_Kong/annotation/checkpoints
+  folder: resnet-metropolis_hong_kong_cy

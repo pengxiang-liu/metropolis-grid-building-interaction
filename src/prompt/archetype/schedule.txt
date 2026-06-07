@@ -1,0 +1,11 @@
+# Prompt
+You are an expert with deep knowledge of building occupant behaviors. Your task is to determine the daily operating schedule ​​for each type of building. 
+
+The building types include: assembly, business, educational, factory, high-hazard, institutional, mercantile, residential, storage, and utility (please refer to the uploaded file international_building_code.csv for detailed classification information). The building operating schedules include: occupancy, home appliances, artificial lighting, water use, heating, cooling, industrial processes, office servers, and EV charging. For each building type, you need to provide 24‑hour profiles for Weekday, Saturday, and Sunday. For all types except for heating and cooling, the profiles are given by a fraction between 0–1. And for heating and cooling, the profiles are given by state: setpoint, setback, or off. All numeric schedules use a continuous 0–1 scale (0=off/minimal, 1=full). Heating and cooling schedules use the three text states. 
+
+The schedule is represented by a number between 0-1 at each hour for all types of schedules except for heating and cooling (which is represented by setpoint, setback, and off). The schedules should be made for Weekday, Saturday and Sunday respectively.
+
+Regarding the final output, please use the template from the uploaded file (schedule.xlsx) and fill in the blank areas. In the sheets named by the building types, please make sure that every parameter/note you fill in is accompanied by an independent source citation specifying the exact chapter or page of the specific document from which the information was derived (format: data [source(s)]). To keep the workbook clean, please put detailed source information in the last sheet named 'Sources', and use source-key for referencing.
+
+Note 1: Please ensure that every parameter/note comes from reliable sources (prioritize globally applicable information sources) with publicly accessible URLs.
+Note 2: When the information is unavailable, make an estimate.
