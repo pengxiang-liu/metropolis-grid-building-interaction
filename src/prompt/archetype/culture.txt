@@ -1,0 +1,9 @@
+# Prompt
+You are an expert with deep knowledge of building occupant behaviors. Your task is to determine the monthly multipliers for building operating schedules in different regions.
+
+The building types include: assembly, business, educational, factory, high-hazard, institutional, mercantile, residential, storage, and utility (please refer to the uploaded file international_building_code.csv for detailed classification information). The region include: western (e.g., North America, West Europe, Australia), eastern (e.g., Mainland China, Japan), and mixture (Hong Kong and Singapore). The monthly multipliers should be a 12-month profile given by a fraction between 0-1.
+
+Regarding the final output, please use the template from the uploaded file (culture.xlsx) and fill in the blank areas. In the sheets named by the culture types, please make sure that every parameter/note you fill in is accompanied by an independent source citation specifying the exact chapter or page of the specific document from which the information was derived (format: data [source(s)]). To keep the workbook clean, please put detailed source information in the last sheet named 'Sources', and use source-key for referencing.
+
+Note 1: Please ensure that every parameter/note comes from reliable sources (prioritize globally applicable information sources) with publicly accessible URLs.
+Note 2: When the information is unavailable, make an estimate.

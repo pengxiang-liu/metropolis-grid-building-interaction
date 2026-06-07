@@ -1,0 +1,15 @@
+[Western World Cities]
+Pre-1920, 1920–1950, 1950-1970, 1970-1990, 1990-2000, 2000-2010, 2010-2020, and 2020-2030
+
+[Eastern World Cities]
+Pre-1960, 1960–1970, 1970-1980, 1980–1990, 1990-2000, 2000–2010, 2010–2020, and 2020-2030
+
+# Prompt
+You are an expert with deep knowledge of building energy management system. Your task is to determine the predominant energy suppliers used in residential and commercial/office buildings in [City Name] across different eras (Pre-1960, 1960–1970, 1970-1980, 1980–1990, 1990-2000, 2000–2010, 2010–2020, and 2020-2030). 
+
+For the heating demand, the energy suppliers include: none, coal-fired furnace, oil-fired boiler, natural gas-fired boiler, electrical boiler, and heat pump. For the cooling demand, the energy suppliers include: none, direct expansion unit, vapor compression chiller with dry cooling tower, and vapor compression chiller with wet cooling tower. For the domestic hot water demand, the energy suppliers include: none, coal-fired furnace, oil-fired boiler, natural gas-fired boiler, electrical boiler, and heat pump. For the electricity demand, the energy suppliers include: none, utility grid.
+
+Regarding the final output, please use the template from the uploaded file (an Excel workbook containing separate worksheets) and fill in the blank areas. In the sheets named 'Heating', 'Cooling', 'Hot Water', and 'Electricity', please make sure that every parameter/note you fill in is accompanied by an independent source citation specifying the exact chapter or page of the specific document from which the information was derived (format: data [source(s)]). To keep the workbook clean, please put detailed source information in the last sheet named 'Sources', and use source-key for referencing.
+
+Note 1: Please ensure that every parameter/note comes from reliable and professional sources (prioritize local information sources) with publicly accessible URLs.
+Note 2: Given the potential for renovation, please provide the most probable current energy supply system parameters for the aforementioned buildings from various eras.

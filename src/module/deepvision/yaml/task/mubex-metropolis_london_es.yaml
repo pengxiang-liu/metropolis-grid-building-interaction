@@ -1,0 +1,62 @@
+meta:
+  network: ../network/mubex.yaml
+  dataset:
+    metropolis_es: ../dataset/metropolis_london_es.yaml
+basic:
+  task: regression
+  backbone: resnet
+  device: cuda
+  num_classes: 10
+  batch_size: 32
+  epochs: 101
+  num_workers: 0
+  val_interval: 5
+  seed: 0
+  amp: false
+  use_auxiliary: false
+  resume: false
+  pretrain_backbone: true
+  pretrain_model: false
+freeze:
+  backbone_ut: true
+  backbone_cy: true
+  backbone_ht: true
+optimizer:
+  name: AdamW
+  lr: 0.001
+  momentum: 0.9
+  weight_decay: 0.0001
+scheduler:
+  name: cosine_annealing
+  warm_up: true
+  warm_up_epochs: 1
+  warm_up_factor: 0.001
+loss:
+  criterion:
+  - mubex_loss
+metric:
+  combo_metric:
+    ut:
+      top_k_accuracy:
+        num_classes: 10
+    cy:
+      top_k_accuracy:
+        num_classes: 8
+    ht:
+      mean_absolute_error:
+        mode: regression
+    es:
+      mean_absolute_error:
+        mode: regression
+log:
+  print_freq: 1
+evaluation:
+  min:
+  - '[ht] MAE'
+  - '[es] MAE'
+  max:
+  - '[ut] top-1 accuracy'
+  - '[cy] top-1 accuracy'
+output:
+  checkpoint_dir: data/London/estimation/prediction/checkpoints
+  folder: mubex-metropolis_london_es

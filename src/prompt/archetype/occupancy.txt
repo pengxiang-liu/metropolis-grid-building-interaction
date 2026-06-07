@@ -1,0 +1,9 @@
+# Prompt
+You are an expert with deep knowledge of building interior environment. Your task is to determine the occupancy density (measured in m2 per person) ​​for each type of building in different cities.
+
+The building types include: assembly, business, educational, factory, high-hazard, institutional, mercantile, residential, storage, and utility (please refer to the uploaded file international_building_code.csv for detailed classification information). The cities include: Beijing, Chicago, Hong Kong, London, Los Angeles, Melbourne, New York, Paris, Shanghai, Singapore, Tokyo, and Toronto.
+
+Regarding the final output, please use the template from the uploaded file (occupancy.xlsx) and fill in the blank areas. In the sheets named 'Occupancy', please make sure that every parameter/note you fill in is accompanied by an independent source citation specifying the exact chapter or page of the specific document from which the information was derived (format: data [source(s)]). To keep the workbook clean, please put detailed source information in the last sheet named 'Sources', and use source-key for referencing.
+
+Note 1: Please ensure that every parameter/note comes from reliable sources (prioritize local information sources) with publicly accessible URLs.
+Note 2: When the information is unavailable, make an estimate.

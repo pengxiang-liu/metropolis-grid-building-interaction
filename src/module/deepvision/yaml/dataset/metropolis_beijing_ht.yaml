@@ -1,0 +1,45 @@
+structure:
+  source:
+    map_service: ESRI
+  target:
+    image_dir: data/Beijing/preparation/dataset/labeled/height/image_folder
+    label_dir: data/Beijing/preparation/dataset/labeled/height
+transforms_train:
+  cvt_to_tensor:
+    method: to_tensor
+  random_resize:
+    size: 224
+    scale:
+    - 1.0
+    - 1.5
+    interpolation: bilinear
+  random_crop:
+    size: 224
+  random_horizontal_flip:
+    p: 0.5
+  normalize:
+    mean:
+    - 0.485
+    - 0.456
+    - 0.406
+    std:
+    - 0.229
+    - 0.224
+    - 0.225
+transforms_valid:
+  cvt_to_tensor:
+    method: to_tensor
+  resize:
+    size: 240
+    interpolation: bilinear
+  center_crop:
+    size: 224
+  normalize:
+    mean:
+    - 0.485
+    - 0.456
+    - 0.406
+    std:
+    - 0.229
+    - 0.224
+    - 0.225

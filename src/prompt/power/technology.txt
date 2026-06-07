@@ -1,0 +1,9 @@
+# Prompt
+You are an expert with deep knowledge of power generation. Your task is to determine the parameters ​​for each type of power generators. 
+
+The primary source of power generators include: coal, gas, waste, oil, hydro, nuclear, and biomass. The parameters include: capacity (MW), minimum output (MW), maximum output (MW), minimum start-up time (hour), minimum shut-down time (hour), maximum ramping limit (% of capacity per minute), annual on-off time, and carbon intensity (tCO2/MWh). You need to provide the parameters for the aforementioned types of generator sets at various typical rated capacities.
+
+Regarding the final output, please use the template from the uploaded file (technology.xlsx) and fill in the blank areas. In the sheets named by the generator fuel types, please make sure that every parameter/note you fill in is accompanied by an independent source citation specifying the exact chapter or page of the specific document from which the information was derived (format: data [source(s)]). To keep the workbook clean, please put detailed source information in the last sheet named 'Sources', and use source-key for referencing.
+
+Note 1: Please ensure that every parameter/note comes from reliable sources (prioritize globally applicable information sources) with publicly accessible URLs.
+Note 2: When the information is unavailable, make an estimate.

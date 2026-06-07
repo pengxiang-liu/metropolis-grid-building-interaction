@@ -1,0 +1,18 @@
+structure:
+  source:
+    map_feature: building
+  target:
+    image_dir: data/Chicago/preparation/imagery/footprint
+    label_dir: data/Chicago/preparation/dataset/sampled
+transforms_train:
+  cvt_to_tensor:
+    method: to_tensor
+  resize:
+    size: 28
+    interpolation: bilinear
+transforms_valid:
+  cvt_to_tensor:
+    method: to_tensor
+  resize:
+    size: 28
+    interpolation: bilinear

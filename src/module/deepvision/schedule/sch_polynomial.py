@@ -1,0 +1,36 @@
+# ----------------------------------------------------------------------- #
+# MIT license
+# Copyright (c) 2026, 
+# Data Analytics and Computational Intelligence (DACI) Laboratory,
+# Department of Data Science, College of Computing,
+# City University of Hong Kong,
+# Dr. Pengxiang Liu, All Rights Reserved.
+# ----------------------------------------------------------------------- #
+
+"""
+This script creates the learning rate scheduler based on the reduced
+plateau strategy.
+"""
+
+import torch
+
+
+# ----------------------------------------------------------------------- #
+# create the learning rate scheduler
+def polynomial(optimizer, num_step: int, epochs: int, warm_up = True,
+               warm_up_epochs = 1, warm_up_factor = 1e-3):
+    
+    assert num_step > 0 and epochs > 0
+    if warm_up is False:
+        warm_up_epochs = 0
+
+    def f(x):
+        if warm_up is True and x <= (warm_up_epochs * num_step):
+            alpha = float(x) / (warm_up_epochs * num_step)
+            return warm_up_factor * (1 - alpha) + alpha
+        else:
+            num = x - warm_up_epochs * num_step
+            den = (epochs - warm_up_epochs) * num_step
+            return (1 - num / den) ** 0.9
+
+    return torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda = f)

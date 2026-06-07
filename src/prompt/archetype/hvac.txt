@@ -1,0 +1,15 @@
+[Western World Cities]
+Pre-1920, 1920–1950, 1950-1970, 1970-1990, 1990-2000, 2000-2010, 2010-2020, and 2020-2030
+
+[Eastern World Cities]
+Pre-1960, 1960–1970, 1970-1980, 1980–1990, 1990-2000, 2000–2010, 2010–2020, and 2020-2030
+
+# Prompt
+You are an expert with deep knowledge of the advancements of HVAC technology. Your task is to determine the predominant HVAC system types used in residential and commercial/office buildings in [City Name] across different eras (Pre-1960, 1960–1970, 1970-1980, 1980–1990, 1990-2000, 2000–2010, 2010–2020, and 2020-2030). 
+
+For the heating system, the system types include: none, radiator (90/70), radiator (70/55), reverse cycle AC, and floor heating. For the cooling system, you need to specify which type of cooling system the building from each era is most likely to have: none, window AC, mini-split AC, central AC, and heat pump. For the ventilation system, the system types include: none, natural ventilation, hybrid ventilation, and mechanical ventilation. For the domestic hot water system, the system types include: none, high temperature water, medium temperature water, and low temperature water. For the controller, the system types include: none, PID controller, and smart controller.
+
+Regarding the final output, please use the template from the uploaded file (an Excel workbook containing separate worksheets) and fill in the blank areas. In the sheets named 'Heating', 'Cooling', 'Ventilation', 'Hot Water', and 'Controller', please make sure that every parameter/note you fill in is accompanied by an independent source citation specifying the exact chapter or page of the specific document from which the information was derived (format: data [source(s)]). To keep the workbook clean, please put detailed source information in the last sheet named 'Sources', and use source-key for referencing.
+
+Note 1: Please ensure that every parameter/note comes from reliable and professional sources (prioritize local information sources) with publicly accessible URLs.
+Note 2: Given the potential for renovation, please provide the most probable current HVAC system parameters for the aforementioned buildings from various eras, and ensure that newer buildings exhibit better performance.

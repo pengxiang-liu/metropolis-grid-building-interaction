@@ -1,0 +1,13 @@
+model_zoo:
+  resnet50_fusion: "resnet50"
+  resnet101_fusion: "resnet101"
+pretrained_weights:
+  resnet50_fusion:
+    backbone: ""
+    model: ""
+  resnet101_fusion:
+    backbone: ""
+    model: ""
+head:
+  decode:
+    loss_weight: 1.0

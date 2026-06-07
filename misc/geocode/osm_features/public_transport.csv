@@ -1,0 +1,6 @@
+﻿key,value,description
+public_transport,stop_position,The position on the street or rails where a public transport vehicle stops.
+public_transport,platform,The place where passengers are waiting for the public transport vehicles.
+public_transport,station,A station is an area designed to access public transport.
+public_transport,stop_area,"A relation that contains all elements of a train, subway, monorail, tram, bus, trolleybus, aerialway, or ferry stop."
+public_transport,stop_area_group,A relation that contains stop areas that make up a public transport interchange.

@@ -1,0 +1,44 @@
+meta:
+  network: ../network/resnet.yaml
+  dataset:
+    metropolis_ht: ../dataset/metropolis_chicago_ht.yaml
+basic:
+  task: regression
+  backbone: resnet50
+  device: cuda
+  num_classes: 1
+  batch_size: 32
+  epochs: 101
+  num_workers: 0
+  val_interval: 5
+  seed: 0
+  amp: false
+  use_auxiliary: false
+  resume: false
+  pretrain_backbone: true
+  pretrain_model: false
+optimizer:
+  name: AdamW
+  lr: 0.005
+  momentum: 0.9
+  weight_decay: 0.0001
+scheduler:
+  name: cosine_annealing
+  warm_up: true
+  warm_up_epochs: 1
+  warm_up_factor: 0.001
+loss:
+  criterion:
+  - mse_loss
+metric:
+  mean_absolute_error:
+    mode: regression
+log:
+  print_freq: 1
+evaluation:
+  min:
+  - MAE
+  max: []
+output:
+  checkpoint_dir: data/Chicago/annotation/checkpoints
+  folder: resnet-metropolis_chicago_ht

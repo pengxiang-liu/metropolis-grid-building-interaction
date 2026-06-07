@@ -1,0 +1,12 @@
+model_zoo:
+  resnet: "mubex_resnet"
+pretrained_weights:
+  mubex_resnet:
+    backbone_ut: "data/TBD/annotation/checkpoints/resnet-metropolis_TBD_ut/latest/model_best.pth"
+    backbone_cy: "data/TBD/annotation/checkpoints/resnet-metropolis_TBD_cy/latest/model_best.pth"
+    backbone_ht: "data/TBD/annotation/checkpoints/resnet-metropolis_TBD_ht/latest/model_best.pth"
+callbacks:
+  switch_layer.tau: [0.10, 0.05]
+head:
+  decode:
+    loss_weight: 1.0

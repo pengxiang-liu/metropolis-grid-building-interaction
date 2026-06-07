@@ -1,0 +1,10 @@
+# Prompt
+You are an expert with deep knowledge of building internal energy use. Your task is to determine the internal load values ​​for each type of building. 
+
+The building types include: assembly, business, educational, factory, high-hazard, institutional, mercantile, residential, storage, and utility (please refer to the uploaded file international_building_code.csv for detailed classification information). The internal loads include: typical electricity load of home appliances (W/m2), typical electricity load of IT equipments (W/m2), typical electricity load of artificial lighting (W/m2), typical electricity load of industrial processes (W/m2), typical electricity load of electric vehicle charging (kW/vehicle), 
+typical cooling load of cooling rooms specific refrigeration  (W/m2), typical heating load of industrial processes (W/m2), typical cooling load of industrial processes (W/m2), sensible heat load (W/person), water vapor release (g/h/person), and fresh water consumption (L/day/person).
+
+Regarding the final output, please use the template from the uploaded file (load.xlsx) and fill in the blank areas. In the sheets named 'Load', please make sure that every parameter/note you fill in is accompanied by an independent source citation specifying the exact chapter or page of the specific document from which the information was derived (format: data [source(s)]). To keep the workbook clean, please put detailed source information in the last sheet named 'Sources', and use source-key for referencing.
+
+Note 1: Please ensure that every parameter/note comes from reliable sources (prioritize globally applicable information sources) with publicly accessible URLs.
+Note 2: When the information is unavailable, make an estimate.

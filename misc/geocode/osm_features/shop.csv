@@ -1,0 +1,182 @@
+﻿key,value,description
+shop,alcohol,Shop selling alcohol to take away
+shop,bakery,Shop focused on selling bread
+shop,beverages,Shop focused on selling alcoholic and non-alcoholic beverages. See also shop=alcohol.
+shop,brewing_supplies,"Shop focused on selling supplies for home brewing of beer, wine and spirits (where permitted)."
+shop,butcher,Shop focused on selling meat
+shop,cheese,Shop focused on selling cheese.
+shop,chocolate,Shop focused on selling chocolate.
+shop,coffee,Shop focused on selling coffee.
+shop,confectionery,Shop focused on selling sweets or candy
+shop,convenience,A small local shop carrying a small subset of the items you would find in a supermarket
+shop,dairy,Shop focused on selling dairy products.
+shop,deli,"Shop focused on selling delicatessen (fine foods, gourmet foods), possibly also fine wine. Not to be confused with the US delis."
+shop,farm,Shop or roadside stand focused on selling freshly harvested farm produce
+shop,food,"Shop focused on selling food, more specific value should be used if possible."
+shop,frozen_food,Shop focused on selling frozen food.
+shop,greengrocer,Shop focused on selling vegetables and fruits.
+shop,health_food,"A health food shop; selling wholefoods, vitamins, nutrition supplements and meat and dairy alternatives."
+shop,ice_cream,Shop selling ice cream. See also amenity=ice_cream.
+shop,nuts,"Shop selling dried nuts/fruits, edible seeds, etc. Not to be confused with shop=spices."
+shop,pasta,"Shop focused on selling (fresh) pasta, ravioli, etc."
+shop,pastry,"Shop focused on selling baked sweets like cakes, biscuits, strudel and pies."
+shop,seafood,Shop focused on selling fish/seafood.
+shop,spices,Shop focused on selling spices.
+shop,tea,Shop focused on selling tea.
+shop,tortilla,Shop focused on selling tortillas.
+shop,water,Shop focused on selling drinking water.
+shop,wine,Shop selling wine.
+shop,department_store,A single large store – often multiple storeys high – selling a large variety of goods (see also shop=mall)
+shop,general,A store that carries a general line of merchandise. (see also shop=convenience if it sells food).
+shop,kiosk,"A small shop on the pavement that sells magazines, tobacco, newspapers, sweets and stamps."
+shop,mall,A shopping mall – multiple stores under one roof (also known as a shopping centre)
+shop,supermarket,Supermarket – a large store with groceries and other items
+shop,wholesale,Wholesale/warehouse club or cash and carry – a store that sells items in bulk to retailers. The branch of industry can be defined with wholesale=*.
+shop,baby_goods,"Shop focused on selling objects for babies (clothes, prams, cots, toys)."
+shop,bag,Shop focused on selling bags.
+shop,boutique,"A small shopping outlet, especially one that specializes in elite and fashionable items. This is deprecated, please use shop=clothes"
+shop,clothes,Shop focused on selling clothes and/or underwear
+shop,fabric,"Shop focused on selling fabric and other materials for the purpose of making clothes and other products, eg dress making."
+shop,fashion,"Shop focused on selling fashion. This is deprecated, please use shop=clothes."
+shop,fashion_accessories,Shop focused on selling fashion accessories.
+shop,jewelry,Jewellers shops.
+shop,leather,Shop focused on selling products made out of leather.
+shop,sewing,"A shop that sells sewing supplies (fabric, thread, yarn, knitting needles, sewing machines, etc.)"
+shop,shoes,Shop focused on selling shoes.
+shop,shoe_repair,Shop focused on repairing shoes.
+shop,tailor,"A place where clothing is made, repaired, or altered professionally, especially suits and men's clothing"
+shop,watches,Shop focused on selling watches.
+shop,wool,Shop selling wool for making of clothes or other products.
+shop,charity,"A charity shop is a shop operated by a charity, for the purposes of fundraising."
+shop,second_hand,A shop buying and selling used clothes and other things. See also shop=pawnbroker
+shop,variety_store,"A variety store retailer is a retail store that sells inexpensive items, sometimes with a single price point for all items in the store."
+shop,beauty,"A non-hairdresser beauty shop, spa, nail salon, etc.. See also shop=hairdresser."
+shop,chemist,"Shop focused on selling articles of personal hygiene, cosmetics, and household cleaning products (for a shop that potentially dispenses prescription drugs, cf. pharmacy. U.S. drug store, see amenity=pharmacy)"
+shop,cosmetics,Shop focused on selling cosmetics
+shop,erotic,"Shop focused on selling erotic toys, -clothes or other erotic stuff."
+shop,hairdresser,"Here you can get your hair cut, coloured, … See also shop=beauty"
+shop,hairdresser_supply,"A shop, where you can buy hairdressing supplies."
+shop,hearing_aids,Shop focused on selling hearing aids devices
+shop,herbalist,"Shop focused on selling herbs, often for medical purposes. (See also: healthcare:speciality=herbalism and healthcare=alternative)."
+shop,massage,A massage shop
+shop,medical_supply,Shop focused on selling medical supplies.
+shop,nutrition_supplements,"Shops that sells one or more nutritional supplements (of vitamins, minerals and/or herbs)"
+shop,optician,"Shop focused on selling eyeglasses, contact lenses (may also check your eyes)."
+shop,perfumery,Shop focused on selling perfumery
+shop,piercing,A piercing studio.
+shop,tattoo,A tattoo parlour.
+shop,agrarian,"Shop focused on selling agrarian products, like seeds, agricultural machinery, animal feed, etc."
+shop,appliance,"Shop focused on selling large electrical items (aka white goods) washing machines, fridges, cookers, ovens, fans, etc."
+shop,bathroom_furnishing,Shop focused on selling bathroom furniture and accessories
+shop,country_store,Shop focused on selling rural supplies – a range of goods specifically aimed at country dwellers
+shop,doityourself,"Shop focused on selling tools and supplies to do-it-yourself householders, gardening, …"
+shop,electrical,Shop focused on selling electrical supplies and devices
+shop,energy,Shop focused on selling energy
+shop,fireplace,"Shop focused on selling electric fireplaces, stoves or masonry heaters and required fuels"
+shop,florist,Shop focused on selling bouquets of flowers (see shop=garden_centre for potted flowers).
+shop,garden_centre,"Shop focused on selling potted flowers, maybe even trees (see also shop=florist for flower bouquets)."
+shop,garden_furniture,"Shop focused on selling garden furniture (sheds, outdoor tables, gates, fences, ...). See shop=garden_centre if also plants are sold."
+shop,gas,"Shop focused on selling technical gas, such as argon, oxygen, acetylene, nitrogen, carbon dioxide, etc. in pressurized containers"
+shop,glaziery,Shop focused on selling and installing glazing for windows and doors.
+shop,groundskeeping,"Shop focused on selling outdoor groundskeeping equipment (lawnmowers, chainsaws, small tractors, ..."
+shop,hardware,"Shop focused on selling building supplies including screws, bolts & paints, … See also shop=doityourself"
+shop,houseware,"Shop focused on selling crockery, cutlery, kitchenware, small household appliances."
+shop,locksmith,"Shop focused on selling keys, see also craft=locksmith and craft=key_cutter"
+shop,paint,Shop focused on selling paints.
+shop,pottery,"Shop focused on selling earthenware, stoneware and porcelain and other ceramic ware."
+shop,security,"Shop focused on selling security items like burglar alarms, vaults, locking systems, video surveillance cameras, firefighting equipment, alarm systems, warning systems, etc."
+shop,tool_hire,Shop hiring out tools
+shop,trade,"A place of business that sells to a particular trade or trades, but normally also retails to normal consumers. See also shop=doityourself"
+shop,antiques,Shop focused on selling antiques.
+shop,bed,"Shop focused on selling beds, mattresses and other bedding products."
+shop,candles,"Shop focused on selling candles and candle accessories (holders, etc)"
+shop,carpet,Shop focused on selling carpets
+shop,curtain,Shop focused on selling curtains or drapes (see also shop=fabric)
+shop,doors,Shop focused on selling doors
+shop,flooring,Shop focused on selling floorings
+shop,furniture,"Shop focused on selling furniture, might range from small decorational items to a whole flat interior"
+shop,household_linen,Shop focused on selling household linen.
+shop,interior_decoration,Shop focused on selling interior decorations.
+shop,kitchen,"A shop where you can plan and buy your kitchen. (Sometimes called ""kitchen studio"" and the like, but plain kitchen is the most frequently used tag so far.)"
+shop,lighting,A shop selling lighting fixtures and lamps.
+shop,tiles,Shop focused on selling tiles.
+shop,window_blind,Shop focused on selling window blinds.
+shop,computer,"Shop focused on selling computers, peripherals, software, …"
+shop,electronics,"Shop focused on selling consumer electronics (TV, radio, …). Larger ones may also sell computers, fridges, …"
+shop,hifi,Shop focused on selling High Fidelity or High End environment to listen music or watch films at home
+shop,mobile_phone,Shop focused on selling mobile phones and accessories
+shop,printer_ink,A shop that sells or refills printer ink cartridges.
+shop,radiotechnics,"Shop focused on selling electronic components, electrical products, radio measuring devices, supplies for radio and electronics."
+shop,telecommunication,"Shop selling internet, television or similar services, and related hardware."
+shop,vacuum_cleaner,Shop focused on selling vacuum cleaners and associated products.
+shop,atv,"Shop focused on selling atvs (quads), atv equipment and may rent or repair them"
+shop,bicycle,"Shop focused on selling bicycles, bicycle equipment and may rent or repair them"
+shop,boat,"Shop focused on selling boats, boat equipment and may rent or repair them"
+shop,car,Car store – a place primarily to buy cars or to additionally get your car repaired
+shop,car_parts,"Shop focused on selling auto parts, auto accessories, motor oil, car chemicals, etc."
+shop,car_repair,Shop focused on repairing cars.
+shop,caravan,"A shop for caravans, motorhomes & similar recreational vehicles."
+shop,fishing,Shop focused on selling fishing equipment.
+shop,fuel,"Shop selling fuels (motor fuel, wood, coal, gas) that can't be considered a amenity=fuel (fuel station). Use fuel:*=yes/no to indicate which fuels are available."
+shop,golf,Shop focused on selling golf equipment.
+shop,hunting,Shop focused on selling gun and hunting equipment.
+shop,military_surplus,Shop selling used military equipment
+shop,motorcycle,"Shop focused on selling motorcycles and/or related accessories, clothes, parts, and rental services."
+shop,motorcycle_repair,Shop focused on motorcycle repair.
+shop,outdoor,"Shop focused on selling camping, walking, climbing, and other outdoor sports equipment (GPSes, etc.)"
+shop,scooter,"Shop focused on selling scooters (small 2 wheeled, low platformed motorcycles)."
+shop,scuba_diving,Shop focused on selling scuba diving equipment.
+shop,ski,"Shop focused on selling skis, ski equipment and may rent or repair them"
+shop,snowmobile,"Shop focused on selling snowmobiles, snowmobile equipment and may rent or repair them"
+shop,sports,Shop focused on selling sporting goods.
+shop,surf,"Shop selling surfboards, sailboards, wakeboards, and other types of surf style boards. and/or related accessories, clothes, parts, repair and rental services."
+shop,swimming_pool,A store that sells swimming pool equipment and supplies.
+shop,trailer,Shop focused on selling trailers and parts and/or repairing / renting them
+shop,truck,Shop focused on selling trucks and other commercial vehicles
+shop,tyres,Shop focused on selling tyres.
+shop,art,"Shop which sells works of art. May be paintings, sculpture, or other types of art"
+shop,camera,A shop mainly selling cameras and lenses
+shop,collector,"A shop for different collector's items like stamps, coins, action figures, etc."
+shop,craft,"An arts and crafts supply store. Commonly sold items are paper, canvas, paint, pencils, crafting wood, crafting tools, etc. – look at craft=*"
+shop,frame,Shop focused on selling frames.
+shop,games,"Shop focused on selling board games, card games and/or role-playing games."
+shop,model,Shop specialising in the sale of scale models.
+shop,music,Shop focused on selling recorded music (vinyl/CDs/...)
+shop,musical_instrument,"Shop focused on selling musical instruments, lyrics, scores. If focused on a specific instrument, specify with musical_instrument=*"
+shop,photo,Shop focused on selling products or services related with photography.
+shop,trophy,"Store selling trophies, awards, plaques etc."
+shop,video,Shop focused on selling or renting out videos/DVDs.
+shop,video_games,Shop focused on selling video games.
+shop,anime,Shop focused on selling anime stuff.
+shop,books,"Shop focused on selling books (for a library that lends books, see amenity=library)"
+shop,gift,"Shop focused on selling gifts, greeting cards, or tourist gifts (souvenirs)"
+shop,lottery,A shop of which the main or only purpose is the sale of lottery tickets.
+shop,newsagent,"Shop focused on selling newspapers, cigarettes, other goods"
+shop,stationery,Shop focused on selling office supplies
+shop,ticket,"Shop focused on selling tickets for concerts, events, public transport, …"
+shop,bookmaker,A shop that takes bets on sporting and other events at agreed upon odds.
+shop,cannabis,a shop primarily and legally selling non-medical cannabis products
+shop,copyshop,Shop focused on selling photocopying and printing services.
+shop,dry_cleaning,Shop or kiosk offering a clothes dry cleaning service. The actual cleaning may be done elsewhere.
+shop,e-cigarette,Shop focused on selling electronic cigarettes.
+shop,funeral_directors,"Providing services related to funeral arrangements, may also be known as a ""funeral parlour"" or ""undertakers""."
+shop,laundry,"A shop to get your normal clothes washed. Might be self service coin operated, with service staff for drop off, …"
+shop,money_lender,A money lender offers small personal loans at high rates of interest.
+shop,outpost,Shop primarily used to pick-up items ordered online.
+shop,party,"A shop for party and festival supplies, like costumes, etc."
+shop,pawnbroker,A pawnbroker (or pawnshop) is an individual or business that offers secured loans to people. See also shop=second_hand
+shop,pest_control,"Shop selling pest control goods to exterminate rats, insects etc."
+shop,pet,"A shop for pets, animals and toys or food for them."
+shop,pet_grooming,A shop offering grooming services for pets (most frequently dogs)
+shop,pyrotechnics,"Store of pyrotechnics: fireworks, firecrackers, sparklers etc."
+shop,religion,"Shop focused on selling religious articles, church shop. See also religion=*"
+shop,rental,Shop that rents different kinds of vehicles or (sport) equipment
+shop,storage_rental,self storage
+shop,tobacco,"Shop focused on selling tobacco, cigarettes and their related accessories. Often called a ""smoke shop""."
+shop,toys,Shop focused on selling toys.
+shop,travel_agency,Shop focused on selling tickets for travelling. Also known as a tour operator.
+shop,vacant,"An unused vacant shop. Can be used for an empty or abandoned retail space that seems to be available for lease or purchase where a retail store (or similar businesses) may be opened. No store is being operated in a vacant shop, and neither goods nor services are being offered. This tag can be used after a store was closed or for a newly built shop before any busisness was operated in the shop."
+shop,vending_machine,"Shop with multiple vending machines in a room, usually without employees"
+shop,weapons,"Shop focused on selling weapons like knives, guns etc."
+shop,yes,"A shop of unspecified type – it is always better to use another value that gives info about shop type, if possible. Used also as indicator that feature such as fuel station has a shop."
+shop,user defined,"Category:Tag descriptions for key ""shop"" listing also values not presented here, only widely used shop tags are added to this page. All commonly used values according to Taginfo"

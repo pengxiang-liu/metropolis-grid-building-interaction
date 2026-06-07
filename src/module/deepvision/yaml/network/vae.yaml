@@ -1,0 +1,9 @@
+model_zoo:
+  vanilla_vae: "vanilla_vae"
+pretrained_weights:
+  vanilla_vae:
+    backbone: ""
+    model: ""
+head:
+  decode:
+    loss_weight: 1.0
