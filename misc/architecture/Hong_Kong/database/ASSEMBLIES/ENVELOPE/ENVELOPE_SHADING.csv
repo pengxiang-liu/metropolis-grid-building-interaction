@@ -1,0 +1,4 @@
+description,code,shading_location,rf_sh,shading_setpoint_Wm2,reference
+No additional operable shade; fixed building shading handled separately,SHADING_AS0,interior,1.0,300,K007
+Interior venetian blinds; conditional reference control,SHADING_AS1,interior,0.15,300,K007
+Interior roller blind; conditional reference control,SHADING_AS2,interior,0.08,300,K007

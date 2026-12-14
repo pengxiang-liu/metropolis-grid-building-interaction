@@ -1,0 +1,5 @@
+description,code,U_base,GHG_floor_kgCO2m2,GHG_biogenic_floor_kgCO2m2,Service_Life_floor,reference
+Original uninsulated concrete basement base; reference heat-transfer boundary,FLOOR_AS1,2.9,248,0,60,K010
+Original concrete base 150 mm with 50 mm insulation; engineering reference,FLOOR_AS2,0.6867,248,0,60,K010
+Original insulated concrete base; modern-construction thermal reference,FLOOR_AS3,0.25,315,0,60,K010
+Internal concrete floor reference; not an external ground surface,FLOOR_AS4,2.9,113,0,30,K010

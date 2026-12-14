@@ -1,0 +1,23 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No cooling supply,SUPPLY_COOLING_AS0,-,-,-,NONE,K008;K013
+AC3 Window AC; installed-base CEER proxy; fan boundary retained; BUILDING,SUPPLY_COOLING_AS1,AC3,-,-,BUILDING,K008;K013
+AC4 Window AC; newer CEER proxy; fan boundary retained; BUILDING,SUPPLY_COOLING_AS2,AC4,-,-,BUILDING,K008;K013
+AC5 Packaged rooftop DX; installed-base IEER proxy; no tower; BUILDING,SUPPLY_COOLING_AS3,AC5,-,-,BUILDING,K008;K013
+AC6 Packaged rooftop DX; newer IEER proxy; no tower; BUILDING,SUPPLY_COOLING_AS4,AC6,-,-,BUILDING,K008;K013
+AC7 Split AC; SEER2 proxy; heating pair HP5; no tower; BUILDING,SUPPLY_COOLING_AS5,AC7,-,-,BUILDING,K008;K013
+AC8 Split AC; SEER2 proxy; heating pair HP6; no tower; BUILDING,SUPPLY_COOLING_AS6,AC8,-,-,BUILDING,K008;K013
+CH6 Air-cooled scroll chiller; older full-load COP; no tower; BUILDING,SUPPLY_COOLING_AS7,CH6,-,-,BUILDING,K008;K013
+CH7 Air-cooled scroll chiller; newer full-load COP; no tower; BUILDING,SUPPLY_COOLING_AS8,CH7,-,-,BUILDING,K008;K013
+CH5 Water-cooled mid-size chiller; separate cooling tower + CT1; BUILDING,SUPPLY_COOLING_AS9,CH5,-,CT1,BUILDING,K008;K013
+CH3 Water-cooled centrifugal chiller; older full-load COP + CT1; BUILDING,SUPPLY_COOLING_AS10,CH3,-,CT1,BUILDING,K008;K013
+CH4 Water-cooled centrifugal chiller; newer full-load COP + CT1; BUILDING,SUPPLY_COOLING_AS11,CH4,-,CT1,BUILDING,K008;K013
+CH8 Conditional reversible HP cooling; glycol-water HX; heating pair HP4; BUILDING,SUPPLY_COOLING_AS12,CH8,-,-,BUILDING,K008;K013
+Building cs service; AC9; declared representative performance proxy,SUPPLY_COOLING_AS13,AC9,-,-,BUILDING,K008;K013;K024
+Building cooling; AC10; documented performance and service boundary,SUPPLY_COOLING_AS14,AC10,-,-,BUILDING,K008;K013;K025
+Building cooling; AC11; documented performance and service boundary,SUPPLY_COOLING_AS15,AC11,-,-,BUILDING,K008;K013;K025
+Building cooling; AC12; documented performance and service boundary,SUPPLY_COOLING_AS16,AC12,-,-,BUILDING,K008;K013;K025
+Building cooling; CH9; documented performance and service boundary,SUPPLY_COOLING_AS17,CH9,-,CT1,BUILDING,K008;K013;K025
+Building cooling; CH10; documented performance and service boundary,SUPPLY_COOLING_AS18,CH10,-,CT1,BUILDING,K008;K013;K025
+Building cooling; CH11; documented performance and service boundary,SUPPLY_COOLING_AS19,CH11,-,CT1,BUILDING,K008;K013;K025
+"Cooling-only window AC AC13, rated whole-unit EER proxy for retained or renewed room systems",SUPPLY_COOLING_AS20,AC13,-,-,BUILDING,K008;K013;K026
+"Cooling-only window AC AC14, rated whole-unit EER proxy for retained or renewed room systems",SUPPLY_COOLING_AS21,AC14,-,-,BUILDING,K008;K013;K026

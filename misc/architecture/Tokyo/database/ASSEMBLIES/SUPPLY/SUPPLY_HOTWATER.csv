@@ -1,0 +1,7 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No hotwater supply,SUPPLY_HOTWATER_AS0,-,-,-,NONE,K009;K014
+Building electric DHW; BO5 resistance source; tank losses separate,SUPPLY_HOTWATER_AS1,BO5,-,-,BUILDING,K009;K014
+Updated conventional 13A gas DHW; BO7; NCV efficiency,SUPPLY_HOTWATER_AS2,BO7,-,-,BUILDING,K009;K014
+Updated condensing 13A gas DHW; BO8; NCV efficiency,SUPPLY_HOTWATER_AS3,BO8,-,-,BUILDING,K009;K014
+Updated heat-pump DHW; HP9 65kW module; annual heat-source efficiency,SUPPLY_HOTWATER_AS4,HP9,-,-,BUILDING,K009;K014
+Updated heat-pump DHW; HP8 15kW module; annual heat-source efficiency,SUPPLY_HOTWATER_AS5,HP8,-,-,BUILDING,K009;K014

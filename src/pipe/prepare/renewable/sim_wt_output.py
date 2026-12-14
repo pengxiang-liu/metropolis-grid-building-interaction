@@ -8,16 +8,19 @@
 # ----------------------------------------------------------------------- #
 
 """
-This script simulates the wind power outputs from the EPW weather data.
+This script simulates wind power outputs from TMY and ERA5 weather data.
+By default, TMY uses ERA5 weather for the source months selected by the EPW.
+Use --tmy-source epw to simulate the original EPW station weather instead.
 """
 
 import os
 import configparser
 import argparse
 import datetime
+import numpy as np
 import pandas as pd
 
-from sklearn.preprocessing import MinMaxScaler
+from tqdm import tqdm
 from pvlib.iotools import read_epw
 from windpowerlib import ModelChain, WindTurbine
 from windpowerlib import wind_speed
@@ -31,18 +34,17 @@ def simulate_wt_output(config, args):
     city = args.city
     # set the path
     fp_dir = os.path.join(config.get("path", "data"), city)
-    fp_epw = os.path.join(fp_dir, "collection", "weather", f"{city} (TMY).epw")
+    fp_epw = os.path.join(fp_dir, "collection", "weather", f"{city}.epw")
+    fp_era = os.path.join(fp_dir, "collection", "weather", "era5")
     fp_dmp = os.path.join(fp_dir, "preparation", "renewable")
     fp_out = os.path.join(fp_dmp, "output_of_wt.csv")
     for f in [fp_dmp]:
         if not os.path.exists(f):
             os.makedirs(f)
-    if os.path.exists(fp_out):
-        print("Simulated wind turbine output already exists")
-        return
-
-    # read the weather data
-    weather = epw_to_weather(fp_epw)
+    columns = ["TMY"] + [str(y) for y in range(2011, 2026)]
+    tmy_source = getattr(args, "tmy_source", "era5")
+    if tmy_source not in ["era5", "epw"]:
+        raise ValueError(f"Unknown TMY weather source: {tmy_source}.")
 
     # initialize the wind turbine model
     enercon_e126 = {
@@ -62,24 +64,71 @@ def simulate_wt_output(config, args):
         'hellman_exp': None
     }
 
-    # initialize ModelChain with own specifications
-    mc_e126 = ModelChain(e126, **modelchain_data).run_model(weather)
-    # write power output time series to WindTurbine object
-    power_output = mc_e126.power_output  # Watt
-
-    # min-max scaling
-    scaler = MinMaxScaler()
-    power_scaler = pd.DataFrame(
-        scaler.fit_transform(power_output.values.reshape(-1, 1)), 
-        index = power_output.index, columns = ["p.u."]
-    )
-
-    # modify the dataframe
-    power_scaler.columns = ["output (p.u.)"]
-    power_scaler = power_scaler.round(4)
+    # simulate TMY and all historical years
+    rated_power = e126.nominal_power
+    power_scaler = pd.DataFrame()
+    for name in tqdm(columns, desc = "Simulating WT output"):
+        if name == "TMY":
+            if tmy_source == "era5":
+                weather = era5_tmy_to_weather(fp_epw, fp_era, city)
+            else:
+                weather = epw_to_weather(fp_epw)
+        else:
+            fp_csv = os.path.join(fp_era, f"{city}_{name}.csv")
+            weather = era5_to_weather(fp_csv)
+        mc_e126 = ModelChain(e126, **modelchain_data).run_model(weather)
+        power_output = (mc_e126.power_output / rated_power).clip(lower = 0,
+                                                                upper = 1)
+        # align all years by local month, day and hour, omitting leap day
+        power_output = power_output.loc[~((power_output.index.month == 2)
+                                         & (power_output.index.day == 29))]
+        power_output.index = [t.replace(year = 2025) for t in power_output.index]
+        power_scaler[name] = power_output.sort_index()
 
     # save the results
-    power_scaler.to_csv(fp_out, header = ["output (p.u.)"], index = True)
+    if (power_scaler.shape != (8760, 16)
+            or not np.isfinite(power_scaler.to_numpy()).all()):
+        raise ValueError(f"Incomplete wind turbine output: {city}.")
+    power_scaler.round(4).to_csv(fp_out + ".part", index_label = "time")
+    os.replace(fp_out + ".part", fp_out)
+
+
+# ----------------------------------------------------------------------- #
+# reconstruct TMY using ERA5 weather for the EPW's selected source months
+def era5_tmy_to_weather(fp_epw, fp_era, city, roughness_length = 0.03):
+
+    data, _ = read_epw(fp_epw)
+    index = data.index
+    index = index[~((index.month == 2) & (index.day == 29))]
+    aligned = pd.DatetimeIndex([t.replace(year = 2025) for t in index])
+    expected = pd.date_range("2025-01-01", periods = 8760, freq = "h",
+                             tz = index.tz)
+    if not aligned.sort_values().equals(expected):
+        raise ValueError(f"Incomplete EPW typical year: {city}.")
+
+    years, months = {}, []
+    for month in range(1, 13):
+        selected = index[index.month == month]
+        source_years = selected.year.unique()
+        if len(source_years) != 1:
+            raise ValueError(f"Ambiguous EPW source year: {city}, month {month}.")
+        year = int(source_years[0])
+        if not 2011 <= year <= 2025:
+            raise ValueError(f"EPW source year outside ERA5 coverage: {city}, {year}.")
+        if year not in years:
+            fp_csv = os.path.join(fp_era, f"{city}_{year}.csv")
+            weather = era5_to_weather(fp_csv, roughness_length)
+            if weather.index.tz is None or not weather.index.is_unique:
+                raise ValueError(f"Invalid ERA5 time index: {city}, {year}.")
+            years[year] = weather.tz_convert(index.tz)
+        weather = years[year].reindex(selected)
+        if not np.isfinite(weather.to_numpy()).all():
+            raise ValueError(f"Incomplete ERA5 TMY weather: {city}, {year}-{month:02d}.")
+        months.append(weather)
+
+    weather = pd.concat(months)
+    weather.index = [t.replace(year = 2025) for t in weather.index]
+    return weather.sort_index()
 
 
 # ----------------------------------------------------------------------- #
@@ -125,6 +174,29 @@ def epw_to_weather(fp_epw, roughness_length = 0.03):
 
 
 # ----------------------------------------------------------------------- #
+# convert local ERA5 data to windpowerlib weather data
+def era5_to_weather(fp_csv, roughness_length = 0.03):
+
+    data = pd.read_csv(fp_csv, index_col = 0)
+    data.index = pd.to_datetime(data.index)
+    weather = pd.DataFrame({
+        ("pressure", 0): data["sp"],
+        ("temperature", 2): data["t2m"],
+        ("wind_speed", 10): np.hypot(data["u10"], data["v10"]),
+        ("roughness_length", 0): roughness_length,
+        ("temperature", 10): data["t2m"] - 0.0065 * 8,
+        ("wind_speed", 100): np.hypot(data["u100"], data["v100"])
+    }, index = data.index)
+    weather[("wind_speed", 135)] = wind_speed.logarithmic_profile(
+        weather[("wind_speed", 100)],
+        wind_speed_height = 100,
+        hub_height = 135,
+        roughness_length = roughness_length
+    )
+    return weather
+
+
+# ----------------------------------------------------------------------- #
 # parse the option
 def parse_option(config):
 
@@ -132,6 +204,10 @@ def parse_option(config):
     parser = argparse.ArgumentParser(description = "Argument Parser")
     parser.add_argument("--city", type = str, default = "Hong_Kong",
                         help = "city name")
+    parser.add_argument("--tmy-source", choices = ["era5", "epw"],
+                        default = "era5",
+                        help = "TMY weather: ERA5 for EPW source months (default), "
+                               "or original EPW station weather")
     
     # parse the arguments and return
     args = parser.parse_args()

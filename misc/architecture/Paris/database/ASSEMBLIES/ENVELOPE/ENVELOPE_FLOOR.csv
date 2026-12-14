@@ -1,0 +1,6 @@
+description,code,U_base,GHG_floor_kgCO2m2,GHG_biogenic_floor_kgCO2m2,Service_Life_floor,reference
+Concrete base 200 mm; original 0 mm insulation; ground resistance excluded,FLOOR_AS1,2.9,248,0,60,K011
+Concrete base 200 mm; original 50 mm insulation; ground resistance excluded,FLOOR_AS2,0.6513,248,0,60,K011
+Concrete base 200 mm; original 100 mm insulation; ground resistance excluded,FLOOR_AS3,0.3669,248,0,60,K011
+Concrete base 200 mm; original 140 mm insulation; ground resistance excluded,FLOOR_AS4,0.2719,248,0,60,K011
+Internal concrete floor; not an external ground transmission boundary,FLOOR_AS5,2.9,113,0,30,K011

@@ -14,12 +14,13 @@ This script simulates building operations for the project.
 import os
 import configparser
 import argparse
-import shutil
 import json
 import numpy as np
 
 from tqdm import tqdm
-from zipfile import ZipFile
+from runner.utils import check_sim_error, archive_uid
+from runner.simulate_typical_mode import simulate_typical_mode
+from runner.simulate_extreme_mode import simulate_extreme_mode
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 
@@ -30,13 +31,13 @@ def simulate_building_operation(config, args, overwrite = True):
     # get the arguments
     city = args.city
     num_workers = args.num_workers
-    preferences = args.preferences
+    preferences = list(dict.fromkeys(["typical"] + args.preferences))
+    if any(m not in ["typical", "efficient", "excessive"] for m in preferences):
+        raise ValueError(f"Invalid operating modes: {preferences}")
     # set the path
     fp_dir = os.path.join(config.get("path", "data"), city)
     fp_dat = os.path.join(fp_dir, "preparation", "dataset", "sampled")
     fp_dst = os.path.join(fp_dir, "simulation")
-    fp_ele = os.path.join(fp_dir, "collection", "elevation")
-    fp_xml = os.path.join(fp_ele, "terrain.tif.aux.xml")
     # check if the simulation already exists
     if os.path.exists(fp_dst) and overwrite == False:
         print("Simulation already exists, if you want to overwrite, " \
@@ -45,10 +46,11 @@ def simulate_building_operation(config, args, overwrite = True):
     
     # determine the maximum number of workers
     assert num_workers >= 0, "Number of workers must be non-negative."
+    num_cpus = max(os.cpu_count() or 1, 1)
     if num_workers == 0:
-        max_workers = 2 ** max(int(np.log2(os.cpu_count() / 2)), 0)
+        max_workers = 2 ** max(int(np.log2(num_cpus / 2)), 0)
     if num_workers >= 1:
-        max_workers = min(os.cpu_count() - 1, num_workers)
+        max_workers = min(max(num_cpus - 1, 1), num_workers)
 
     # get the uids in datasets
     uid_collection = []
@@ -60,199 +62,70 @@ def simulate_building_operation(config, args, overwrite = True):
     uid_collection = np.unique(uid_collection).tolist()
 
     # run the simulation
-    for i, mode in enumerate(preferences):
-        print(f"Step [{i + 1}/{len(preferences)}]: Simulating {mode} ...")
-        match mode:
-            case _ if mode in ["baseline"]:
-                func = simulate_baseline
-            case _ if mode in ["efficient", "wasteful"]:
-                func = simulate_variants
-            case _:
-                raise ValueError("Invalid tag: {}".format(mode))
-        # run the simulation pipeline
-        if max_workers == 1:
-            for uid in tqdm(uid_collection):
-                func(config, args, mode, uid)
-        else:
-            with ProcessPoolExecutor(max_workers = max_workers) as ppe:
-                f = [ppe.submit(func, config, args, mode, uid) 
-                     for uid in uid_collection]
-                n = len(uid_collection)
-                for _ in tqdm(as_completed(f), total = n):
-                    pass
+    print("Simulating building operations ...")
+    errors = []
+    if max_workers == 1:
+        for uid in tqdm(uid_collection):
+            error = simulate_uid(config, args, uid)
+            if error:
+                errors.append(error)
+    else:
+        with ProcessPoolExecutor(max_workers = max_workers) as ppe:
+            tasks = {ppe.submit(simulate_uid, config, args, uid): uid
+                     for uid in uid_collection}
+            for task in tqdm(as_completed(tasks), total = len(tasks)):
+                try:
+                    error = task.result()
+                except Exception as e:
+                    error = f"{tasks[task]}: {e}"
+                if error:
+                    errors.append(error)
     
-    # check the validity of the simulation results
-    print("Checking the validity ...")
-    for uid in tqdm(uid_collection):
-        for m in preferences:
-            try:
-                fp = os.path.join(fp_dst, m, f"{uid}.zip")
-                with ZipFile(fp, "r") as z:
-                    pass
-            except:
-                for x in preferences:
-                    fp = os.path.join(fp_dst, x, f"{uid}.zip")
-                    if os.path.exists(fp):
-                        os.remove(fp)
-                print("Warning: {} has invalid simulation results!".format(uid))
+    # each worker validates its archives before removing working directories
+    if errors:
+        print(f"Simulation finished with {len(errors)} error(s).")
+    return errors
+
+
+# ----------------------------------------------------------------------- #
+# simulate all operating modes for one uid
+def simulate_uid(config, args, uid):
+
+    # get the arguments
+    city = args.city
+    preferences = args.preferences
+    # set the path
+    fp_dst = os.path.join(config.get("path", "data"), city, "simulation")
+    checked = set()
+
+    # try to simulate all operating modes for the given uid
+    try:
+        # insert the typical mode at the beginning of the preferences list
+        # to ensure that it is always simulated first
+        preferences = list(dict.fromkeys(["typical"] + preferences))
+        # run the simulation for each operating mode
+        for mode in preferences:
+            fp_uid = os.path.join(fp_dst, mode, uid)
+            reuse = mode == "typical" and len(preferences) > 1
+            if check_sim_error(fp_uid + ".zip", mode, reuse,
+                               checked = checked) == 0:
                 continue
-    
-    # remove the auxiliary file
-    if os.path.exists(fp_xml):
-        os.remove(fp_xml)
-
-
-# ----------------------------------------------------------------------- #
-# simulate baseline
-def simulate_baseline(config, args, mode, uid):
-
-    # get the arguments
-    city = args.city
-    assert mode == "baseline", "Incorrect operating mode!"
-    # set the path
-    fp_dir = os.path.join(config.get("path", "data"), city)
-    fp_uid = os.path.join(fp_dir, "simulation", mode, uid)
-    fp_out = os.path.join(fp_uid, "stdout.txt")
-    fp_err = os.path.join(fp_uid, "stderr.txt")
-    
-    # check if skip the simulation
-    if os.path.exists(fp_uid + ".zip"):
-        return
-
-    # simulation pipeline
-    while True:
-        # run the pipeline
-        run(config, args, "cea_input/shapefile.py", "qgis", mode, uid)
-        run(config, args, "cea_input/terrain.py", "qgis", mode, uid)
-        run(config, args, "cea_input/typology.py", "qgis", mode, uid)
-        run(config, args, "cea_workflow/write2yaml.py", "default", mode, uid)
-        run(config, args, "cea_workflow/run_cea_pipeline.py", "default", mode, uid)
-        # re-run if there are CEA issues
-        issue = check_cea_issue(fp_err)
-        if issue == 0:
-            break
-    
-    # archive the results if the simulation is completed
-    error = check_sim_error(fp_err, fp_out, uid)
-    if error == 0:
-        shutil.make_archive(fp_uid, "zip", fp_uid)
-        shutil.rmtree(fp_uid)
-
-
-# ----------------------------------------------------------------------- #
-# simulate variants
-def simulate_variants(config, args, mode, uid):
-    
-    # get the arguments
-    city = args.city
-    assert mode != "baseline", "Incorrect operating mode!"
-    # set the path
-    fp_dir = os.path.join(config.get("path", "data"), city)
-    fp_zip = os.path.join(fp_dir, "simulation", "baseline", f"{uid}.zip")
-    fp_uid = os.path.join(fp_dir, "simulation", mode, uid)
-    fp_out = os.path.join(fp_uid, "stdout.txt")
-    fp_err = os.path.join(fp_uid, "stderr.txt")
-
-    # check if the source folder exists
-    if not os.path.exists(fp_zip):
-        print("Warning: {} not found!".format(fp_zip))
-        return
-
-    # check if skip the simulation
-    if os.path.exists(fp_uid + ".zip"):
-        return
-    
-    # unzip essential files
-    shutil.unpack_archive(fp_zip, fp_uid)
-    
-    # simulation pipeline
-    while True:
-        # run the pipeline
-        run(config, args, "cea_workflow/write2yaml.py", 
-            "default", mode, uid)
-        run(config, args, "cea_workflow/run_cea_pipeline.py", 
-            "default", mode, uid)
-        # re-run if there are CEA issues
-        issue = check_cea_issue(fp_err)
-        if issue == 0:
-            break
-    
-    # archive the results if the simulation is completed
-    error = check_sim_error(fp_err, fp_out, uid)
-    if error == 0:
-        # remove the solar radiation results to save space
-        fp_aux = os.path.join(fp_uid, "outputs", "data", "solar-radiation")
-        shutil.rmtree(fp_aux, ignore_errors = True)
-        # archive the results
-        shutil.make_archive(fp_uid, "zip", fp_uid)
-        shutil.rmtree(fp_uid)
-
-
-# ----------------------------------------------------------------------- #
-# run the script
-def run(config, args, script, interp, mode, uid, **kwargs):
-    # get the current working directory
-    fp_cwd = os.path.dirname(os.path.abspath(__file__))
-    # match the interpreter
-    match interp:
-        case "default":
-            interpreter = "python"
-        case "qgis":
-            interpreter = config.get("qgis", "interpreter")
-        case _:
-            raise ValueError("Invalid interpreter: {}".format(interp))
-    # construct the command
-    cmd =  f"{interpreter} {os.path.join(fp_cwd, *script.split('/'))}"
-    cmd += f" --city {args.city}"
-    cmd += f" --mode {mode}"
-    cmd += f" --uid {uid}"
-    for key, value in kwargs.items():
-        if isinstance(value, str):
-            cmd += f" --{key} {value}"
-        elif isinstance(value, bool):
-            cmd += f" --{key}" if value else ""
-        elif isinstance(value, (int, float)):
-            cmd += f" --{key} {value}"
-        else:
-            raise ValueError(f"Invalid value: {value}")
-    # run the command
-    os.system(cmd)
-
-
-# ----------------------------------------------------------------------- #
-# check if has CEA issue
-def check_cea_issue(fp_err):
-    issue = 0
-    error = ["ParsingError", "ParserError", "ScannerError", "ReaderError"]
-    with open(fp_err, "r") as f:
-        for line in f:
-            for msg in error:
-                if msg in line:
-                    issue += 1
-                    break
-    return issue
-
-
-# ----------------------------------------------------------------------- #
-# check simulation completion
-def check_sim_error(fp_err, fp_out, uid):
-    error = 0
-    assert os.path.exists(fp_err), "Error: {} not found!".format(fp_err)
-    assert os.path.exists(fp_out), "Error: {} not found!".format(fp_out)
-    # read the error file
-    with open(fp_err, "r") as f:
-        for line in f:
-            for message in ["Error", "Exception"]:
-                if message in line:
-                    print("UID: {}, Message: {}".format(uid, line))
-                    error += 1
-    # read the output file
-    with open(fp_out, "r") as f:
-        lines = f.readlines()
-        if not lines[-1].startswith("Execution time:"):
-            error += 1
-    # return the error
-    return error
+            if check_sim_error(fp_uid, mode, reuse) == 0:
+                continue
+            mode_args = argparse.Namespace(**vars(args))
+            mode_args.mode, mode_args.uid = mode, uid
+            func = (simulate_typical_mode if mode == "typical"
+                    else simulate_extreme_mode)
+            func(config, mode_args, checked = checked)
+            if check_sim_error(fp_uid, mode, reuse):
+                raise RuntimeError(f"Invalid simulation results: {fp_uid}")
+        # archive only after all operating modes have passed
+        mode = "archive"
+        archive_uid(fp_dst, preferences, uid, checked = checked)
+    except Exception as e:
+        error = f"UID: {uid}, Mode: {mode}, {e}"
+        print(f"Warning: {error}", flush = True)
+        return error
 
 
 # ----------------------------------------------------------------------- #
@@ -266,7 +139,8 @@ def parse_option(config):
     parser.add_argument("--num_workers", type = int, default = 0,
                         help = "number of workers")
     parser.add_argument("--preferences", type = str, nargs = "+",
-                        default = ["baseline", "efficient", "wasteful"],
+                        choices = ["typical", "efficient", "excessive"],
+                        default = ["typical", "efficient", "excessive"],
                         help = "operating modes")
     
     # parse the arguments and return

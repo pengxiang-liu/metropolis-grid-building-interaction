@@ -1,0 +1,4 @@
+description,code,dT_Qhs,dT_Qcs,reference
+Conventional room-temperature control; retained terminal reference,HVAC_CONTROLLER_AS1,2.5,-2.5,K009;K013
+Updated PI temperature control; reference correction,HVAC_CONTROLLER_AS2,1.2,-1.2,K009;K013
+Updated tuned PI control; reference correction,HVAC_CONTROLLER_AS3,0.9,-0.9,K009;K013

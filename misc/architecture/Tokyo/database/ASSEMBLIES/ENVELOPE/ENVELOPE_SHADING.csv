@@ -1,0 +1,4 @@
+description,code,shading_location,rf_sh,shading_setpoint_Wm2,reference
+No additional operable shade; fixed geometry handled separately,SHADING_AS0,interior,1.0,300,K009;K012
+Interior venetian blind; reference solar control above 300 W/m2,SHADING_AS1,interior,0.15,300,K009;K012
+Interior roller blind; reference solar control above 300 W/m2,SHADING_AS2,interior,0.08,300,K009;K012

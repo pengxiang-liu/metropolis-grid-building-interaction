@@ -1,0 +1,14 @@
+description,code,U_wall,a_wall,e_wall,r_wall,GHG_wall_kgCO2m2,GHG_biogenic_wall_kgCO2m2,Service_Life_wall,reference
+"COM older concrete infill 200 mm, plaster 13 mm; no original insulation",WALL_AS1,2.7633,0.6,0.95,0.4,112,0.0,30,K008
+"RES/COM original solid brick 230 mm, plaster 13 mm; uninsulated",WALL_AS2,1.835,0.68,0.92,0.32,57,0.0,30,K008
+"RES mid-century wood frame; brick veneer, no original cavity insulation",WALL_AS3,1.5846,0.68,0.92,0.32,57,0.0,30,K008
+"RES/COM older original solid brick 300 mm, plaster 13 mm; uninsulated",WALL_AS4,1.5727,0.68,0.92,0.32,57,0.0,30,K008
+"COM insulated original mass wall; transition-period; brick 100 mm, concrete 150 mm, mineral wool 38 mm",WALL_AS5,0.7444,0.68,0.92,0.32,57,0.0,30,K008
+"RES 1980s-type wood frame; brick veneer, original R-11 cavity insulation",WALL_AS6,0.5958,0.68,0.92,0.32,57,0.0,30,K008
+"COM insulated original mass wall; later; brick 100 mm, concrete 150 mm, mineral wool 57 mm",WALL_AS7,0.5606,0.68,0.92,0.32,57,0.0,30,K008
+"RES 1990s-on wood frame; brick veneer, original R-13 cavity insulation",WALL_AS8,0.5452,0.68,0.92,0.32,57,0.0,30,K008
+"COM modern mass-wall design reference; brick 100 mm, concrete 150 mm, original wool 86 mm",WALL_AS9,0.4048,0.68,0.92,0.32,57,0.0,30,K008
+"RES later 2x6 wood frame; brick veneer, original R-19 cavity insulation",WALL_AS10,0.3938,0.68,0.92,0.32,57,0.0,30,K008
+"RES modern mass-wall design reference; brick 100 mm, concrete 150 mm, original wool 101 mm",WALL_AS11,0.3565,0.68,0.92,0.32,57,0.0,30,K008
+Internal brick partition; thermal and embodied reference,WALL_AS12,3.2,0.6,0.95,0.4,34,0.0,30,K008
+Internal drywall partition; reference properties,WALL_AS13,3.2,0.6,0.95,0.4,73,0.0,30,K008

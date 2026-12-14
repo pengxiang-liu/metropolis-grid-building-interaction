@@ -1,0 +1,3 @@
+description,code,feedstock,scale,efficiency,reference
+No electricity supply; explicit NONE configuration,SUPPLY_ELECTRICITY_AS0,NONE,NONE,0,K008;K013
+Purchased Beijing grid electricity; current GRID factor; reference efficiency,SUPPLY_ELECTRICITY_AS1,GRID,CITY,0.99,K008;K013

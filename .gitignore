@@ -223,7 +223,17 @@ __marimo__/
 *.RData
 
 # Specific folders
-.tmp/
+# Track only the placeholders for the standard temporary directories.
+/.tmp/**
+!/.tmp/*/
+!/.tmp/archive/.gitkeep
+!/.tmp/download/.gitkeep
+!/.tmp/image/.gitkeep
+!/.tmp/model/.gitkeep
+!/.tmp/sandbox/.gitkeep
+!/.tmp/trash/.gitkeep
+!data/*/cloud-storage.json
 data/*/*
-!data/*/*.*
-!orcid.pdf
+
+# Specific files
+config.ini

@@ -1,0 +1,3 @@
+description,code,U_base,GHG_floor_kgCO2m2,GHG_biogenic_floor_kgCO2m2,Service_Life_floor,reference
+Internal uninsulated concrete floor; not an exposed ground slab,FLOOR_AS1,2.9,113,0,30,K010
+"Uninsulated concrete base; reference U-value, ground boundary handled by CEA",FLOOR_AS2,2.9,248,0,60,K010

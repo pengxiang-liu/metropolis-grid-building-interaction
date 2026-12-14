@@ -1,0 +1,3 @@
+description,code,feedstock,scale,efficiency,reference
+No electricity supply; explicit nonstandard no-service option,SUPPLY_ELECTRICITY_AS0,NONE,NONE,0.0,K009
+Hong Kong purchased grid electricity; 2025 consumer-side factor in K005,SUPPLY_ELECTRICITY_AS1,GRID,CITY,0.99,K009

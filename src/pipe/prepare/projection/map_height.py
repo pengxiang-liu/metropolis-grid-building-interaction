@@ -53,12 +53,11 @@ def map_height(config, args):
     # create the mapping rules
     mapping = []
     for i in tqdm(source):
-        x = i[1:] if (i.startswith("~") or i.startswith("#")) else i
-        j = target.get(str(round(float(x) / 3) * 3), "unknown")
+        j = target.get(str(round(float(i) / 3) * 3), "unknown")
         mapping.append({
             "original": str(i),
             "standard": str(j),
-            "ratio": str(round(record.count(i) / len(record), 4))
+            "ratio": str(record.count(i) / len(record))
         })
     df = pd.DataFrame(mapping)
     df.to_csv(fp_out, index = True)

@@ -1,0 +1,7 @@
+description,code,U_win,G_win,e_win,F_F,GHG_win_kgCO2m2,GHG_biogenic_win_kgCO2m2,Service_Life_win,reference
+"Original wood-frame single glazing, 3 mm; traditional dwelling proxy",WINDOW_AS1,6.257,0.85,0.89,0.2,47,0,30,K008;K010
+Original single clear glazing; reference whole-window U for older RES/COM,WINDOW_AS2,4.8,0.85,0.89,0.2,47,0,30,K008;K010
+Original double clear glazing; older insulated-window option,WINDOW_AS3,3.1,0.75,0.89,0.2,62,0,30,K008;K010
+Original double clear glazing; 2015 COM WWR 0.2-0.3 design-limit proxy,WINDOW_AS4,2.4,0.75,0.89,0.2,62,0,30,K008;K010
+Original double Low-E glazing; COM design-limit U and CH glass-g proxy,WINDOW_AS5,1.8,0.67,0.02,0.2,123,0,30,K008;K010
+Original triple Low-E PVC window; equivalent glass g from whole-window SHGC,WINDOW_AS6,1.1,0.4313,0.02,0.2,123,0,30,K008;K010

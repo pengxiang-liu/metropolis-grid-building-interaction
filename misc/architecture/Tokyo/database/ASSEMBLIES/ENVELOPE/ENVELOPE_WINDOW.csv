@@ -1,0 +1,8 @@
+description,code,U_win,G_win,e_win,F_F,GHG_win_kgCO2m2,GHG_biogenic_win_kgCO2m2,Service_Life_win,reference
+"COM original heat-absorbing single glass, metal frame; solar-control option",WINDOW_AS1,6.51,0.68,0.89,0.2,47,0,30,K009;K011
+"RES/COM original single clear glass, metal frame; no secondary glazing",WINDOW_AS2,6.51,0.88,0.89,0.2,47,0,30,K009;K011
+"RES/COM original clear double glazing, air gap >=8 mm, metal frame",WINDOW_AS3,4.07,0.79,0.89,0.2,62,0,30,K009;K011
+"Original heat-gain Low-E double glazing, air gap 7-14 mm, metal frame",WINDOW_AS4,3.49,0.64,0.02,0.2,123,0,30,K009;K011
+"Recent original heat-gain Low-E double glazing, composite frame, air gap >=9 mm",WINDOW_AS5,2.91,0.64,0.02,0.2,123,0,30,K009;K011
+COM original blue-grey Low-E IGU 6/12/6 mm; framed U proxy from glass Ug1.7,WINDOW_AS6,2.56,0.29,0.02,0.2,123,0,30,K009;K011
+COM original clear Low-E IGU 6/12/6 mm; framed U proxy from glass Ug1.7,WINDOW_AS7,2.56,0.55,0.02,0.2,123,0,30,K009;K011

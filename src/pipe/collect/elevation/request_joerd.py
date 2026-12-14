@@ -154,6 +154,7 @@ if __name__ == "__main__":
     sys.path.append(config.get("qgis", "sys_plugins"))
     sys.path.append(config.get("qgis", "usr_plugins"))
     sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    from pyqgistool import shutdown_qgis
     
     # set temporary folder to store the intermediate files
     for v in ["TMP", "TEMP", "TMPDIR"]:
@@ -163,21 +164,21 @@ if __name__ == "__main__":
     QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
     # create a reference to the QgsApplication without the GUI.
     qgis_app = QgsApplication([], False)
-    # load providers
-    qgis_app.initQgis()
+    try:
+        # load providers
+        qgis_app.initQgis()
 
-    # load processing framework
-    import processing
-    from processing.core.Processing import Processing
-    Processing.initialize()
+        # load processing framework
+        import processing
+        from processing.core.Processing import Processing
+        Processing.initialize()
 
-    # import pyqgistool module
-    import pyqgistool as pqt
-    # import pandas after QGIS initialization
-    import pandas as pd
+        # import pyqgistool module
+        import pyqgistool as pqt
+        # import pandas after QGIS initialization
+        import pandas as pd
 
-    # main function
-    request_joerd(config, args, processing, pqt)
-
-    # remove the provider and layer registries from memory
-    qgis_app.exitQgis()
+        # main function
+        request_joerd(config, args, processing, pqt)
+    finally:
+        shutdown_qgis(qgis_app)

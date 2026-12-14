@@ -1,0 +1,4 @@
+description,code,n50,reference
+Original sealing grade n50=12 h-1 at 50 Pa; engineering/reference level,TIGHTNESS_AS1,12,K007;K011
+Original sealing grade n50=6 h-1 at 50 Pa; engineering/reference level,TIGHTNESS_AS2,6,K007;K011
+Original sealing grade n50=3 h-1 at 50 Pa; engineering/reference level,TIGHTNESS_AS3,3,K007;K011

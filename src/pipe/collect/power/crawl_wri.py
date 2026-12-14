@@ -57,8 +57,9 @@ def download_power_plant(processing, pqt, distance, df_row, fp_bnd,
 
     # set the path
     filename = "global_power_plant_database"
-    fp_zip = os.path.join(fp_tmp, "..", f"{filename}.zip")
-    fp_csv = os.path.join(fp_tmp, "..", f"{filename}.csv")
+    fp_wri = os.path.abspath(os.path.join(fp_tmp, ".."))
+    fp_zip = os.path.join(fp_wri, f"{filename}.zip")
+    fp_csv = os.path.join(fp_wri, f"{filename}.csv")
     fp_out = os.path.join(fp_dmp, f"{filename}.gpkg")
     if os.path.exists(fp_out):
         print("WRI power data have already been collected.")
@@ -83,9 +84,9 @@ def download_power_plant(processing, pqt, distance, df_row, fp_bnd,
                         f.write(chunk)
     
     # unzip the data
-    with ZipFile(fp_zip, "r") as zf:
-        if not os.path.exists(fp_csv):
-            zf.extract(f"{filename}.csv", fp_tmp)
+    if not os.path.exists(fp_csv):
+        with ZipFile(fp_zip, "r") as zf:
+            zf.extract(f"{filename}.csv", fp_wri)
     
     # filter power plants by country code
     df = pd.read_csv(fp_csv, low_memory = False)
@@ -122,6 +123,7 @@ def download_power_plant(processing, pqt, distance, df_row, fp_bnd,
             geoms.append(QgsGeometry.fromPointXY(point))
             attrs.append({
                 "uid": "gpp_" + df_row["gppd_idnr"].lower(),
+                "name": df_row["name"],
                 "source": df_row["primary_fuel"].lower(),
                 "capacity": str(df_row["capacity_mw"]) + " MW"
             })
@@ -174,6 +176,7 @@ if __name__ == "__main__":
     sys.path.append(config.get("qgis", "sys_plugins"))
     sys.path.append(config.get("qgis", "usr_plugins"))
     sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    from pyqgistool import shutdown_qgis
     
     # set temporary folder to store the intermediate files
     for v in ["TMP", "TEMP", "TMPDIR"]:
@@ -183,21 +186,21 @@ if __name__ == "__main__":
     QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
     # create a reference to the QgsApplication without the GUI.
     qgis_app = QgsApplication([], False)
-    # load providers
-    qgis_app.initQgis()
+    try:
+        # load providers
+        qgis_app.initQgis()
 
-    # load processing framework
-    import processing
-    from processing.core.Processing import Processing
-    Processing.initialize()
+        # load processing framework
+        import processing
+        from processing.core.Processing import Processing
+        Processing.initialize()
 
-    # import pyqgistool module
-    import pyqgistool as pqt
-    # import pandas after QGIS initialization
-    import pandas as pd
+        # import pyqgistool module
+        import pyqgistool as pqt
+        # import pandas after QGIS initialization
+        import pandas as pd
 
-    # main function
-    crawl_wri(config, args, processing, pqt)
-
-    # remove the provider and layer registries from memory
-    qgis_app.exitQgis()
+        # main function
+        crawl_wri(config, args, processing, pqt)
+    finally:
+        shutdown_qgis(qgis_app)

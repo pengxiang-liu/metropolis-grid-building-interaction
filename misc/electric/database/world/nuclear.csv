@@ -1,0 +1,4 @@
+no.,rated net capacity (MW),minimum stable net output (MW),maximum net output (MW),minimum up time (h),minimum down time (h),maximum ramp rate (% of rated net capacity/min),annual start-up limit (starts/year),direct fossil CO2 intensity (tCO2/MWh),reference
+1,600,300.000,600,24,24,1.000,2,0.0000,K001;K002;K012
+2,1000,500.000,1000,24,24,1.000,2,0.0000,K001;K002;K012
+3,1600,800.000,1600,24,24,1.000,2,0.0000,K001;K002;K012

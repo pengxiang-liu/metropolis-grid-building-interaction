@@ -1,0 +1,18 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No cooling supply,SUPPLY_COOLING_AS0,-,-,-,NONE,K012
+Window cooling-only AC; 2015/2020 stock; CEER seasonal proxy; BUILDING,SUPPLY_COOLING_AS1,AC7,-,-,BUILDING,K012
+Window cooling-only AC; 2022 typical; CEER seasonal proxy; BUILDING,SUPPLY_COOLING_AS2,AC8,-,-,BUILDING,K012
+"air conditioner, split-system, air cooled, ducted; BUILDING",SUPPLY_COOLING_AS3,AC2,-,-,BUILDING,K012
+Air-air ducted cooling; 2015 installed base; paired with HP4; BUILDING,SUPPLY_COOLING_AS4,AC3,-,-,BUILDING,K012
+Air-air ducted cooling; Chicago 2023 replacement assumption; pair; BUILDING,SUPPLY_COOLING_AS5,AC4,-,-,BUILDING,K012
+"air conditioner, split-system, air cooled; BUILDING",SUPPLY_COOLING_AS6,AC1,-,-,BUILDING,K012
+Air-air ductless cooling; 2015/2020 installed base; paired with H; BUILDING,SUPPLY_COOLING_AS7,AC5,-,-,BUILDING,K012
+Air-air ductless cooling; 2022 typical; paired with HP7; BUILDING,SUPPLY_COOLING_AS8,AC6,-,-,BUILDING,K012
+Air-cooled reciprocating chiller; 2012 stock; full-load COP 2.8; BUILDING,SUPPLY_COOLING_AS9,CH3,-,-,BUILDING,K012
+Air-cooled reciprocating chiller; 2022 typical; full-load COP 3.0; BUILDING,SUPPLY_COOLING_AS10,CH4,-,-,BUILDING,K012
+Air-cooled reciprocating chiller; 2022 high; full-load COP 3.5; BUILDING,SUPPLY_COOLING_AS11,CH5,-,-,BUILDING,K012
+"electrically operated positive displacement, water cooled + CT1; BUILDING",SUPPLY_COOLING_AS12,CH2,-,CT1,BUILDING,K012
+Water-cooled centrifugal chiller; 2012 stock; full-load COP 5.4 + CT1; BUILDING,SUPPLY_COOLING_AS13,CH6,-,CT1,BUILDING,K012
+"electrically operated centrifugal, water cooled + CT1; BUILDING",SUPPLY_COOLING_AS14,CH1,-,CT1,BUILDING,K012
+Water-cooled centrifugal chiller; 2022 typical; full-load COP 6.8 + CT1; BUILDING,SUPPLY_COOLING_AS15,CH7,-,CT1,BUILDING,K012
+"Cooling-only window AC AC9, rated whole-unit EER proxy for retained or renewed room systems",SUPPLY_COOLING_AS16,AC9,-,-,BUILDING,K012;K025

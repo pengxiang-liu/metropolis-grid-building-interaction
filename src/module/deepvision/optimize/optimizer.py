@@ -1,6 +1,6 @@
 # ----------------------------------------------------------------------- #
 # MIT license
-# Copyright (c) 2026, 
+# Copyright (c) 2026,
 # Data Analytics and Computational Intelligence (DACI) Laboratory,
 # Department of Data Science, College of Computing,
 # City University of Hong Kong,
@@ -19,6 +19,17 @@ from .opt_sgd import *
 # ----------------------------------------------------------------------- #
 # create the optimizer
 def create_optimizer(model, cfg):
+    """
+    Create an optimizer for trainable parameters.
+    Args:
+    - model (torch.nn.Module): Model to optimize.
+    - cfg (dict): Optimizer name and hyperparameters.
+    Returns:
+    - torch.optim.Optimizer: Configured optimizer.
+    Raises:
+    - ValueError: The optimizer name resolves to an unsupported
+      callable.
+    """
 
     # get optimizer name
     optimizer_name = cfg["optimizer"]["name"]

@@ -12,17 +12,19 @@ This script simulates the prototypes for the project.
 """
 
 import os
+import sys
 import argparse
 import configparser
 import pandas as pd
 import numpy as np
 
 from tqdm import tqdm
+from itertools import product
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 
 # ----------------------------------------------------------------------- #
-# initialize the prototypes
+# simulate the prototypes
 def sim_prototype(config, args):
 
     # get the arguments
@@ -36,10 +38,11 @@ def sim_prototype(config, args):
     
     # determine the maximum number of workers
     assert num_workers >= 0, "Number of workers must be non-negative."
+    num_cpus = max(os.cpu_count() or 1, 1)
     if num_workers == 0:
-        max_workers = 2 ** max(int(np.log2(os.cpu_count() / 2)), 0)
+        max_workers = 2 ** max(int(np.log2(num_cpus / 2)), 0)
     if num_workers >= 1:
-        max_workers = min(os.cpu_count() - 1, num_workers)
+        max_workers = min(max(num_cpus - 1, 1), num_workers)
     
     # get the categories for the tasks
     category = {}
@@ -55,17 +58,14 @@ def sim_prototype(config, args):
     # get the yaml files for the tasks
     while True:
         yaml_files = []
-        for tp in ["Type_1", "Type_2", "Type_3"]:
-            for ut in ut_keys:
-                for cy in cy_keys:
-                    for mode in preferences:
-                        fp_dmp = os.path.join(fp_pro, tp, f"{ut}_{cy}", mode)
-                        fp_yml = os.path.join(fp_dmp, "workflow.yml")
-                        fp_dmd = os.path.join(fp_dmp, "outputs", "data", 
-                                            "demand", "Total_demand.csv")
-                        assert os.path.exists(fp_yml), f"Error: {fp_yml} not found!"
-                        if not os.path.exists(fp_dmd):
-                            yaml_files.append(fp_yml)
+        types = ["PT1", "PT2", "PT3"]
+        tasks = product(types, ut_keys, cy_keys, preferences)
+        for tp, ut, cy, mode in tasks:
+            fp_dmp = os.path.join(fp_pro, tp, f"{ut}_{cy}", mode)
+            fp_yml = os.path.join(fp_dmp, "workflow.yml")
+            if find_incomplete_prototype_results(fp_dmp):
+                assert os.path.exists(fp_yml), f"Error: {fp_yml} not found!"
+                yaml_files.append(fp_yml)
         if len(yaml_files) == 0:
             print("All tasks are completed!")
             break
@@ -77,42 +77,78 @@ def sim_prototype(config, args):
             with ProcessPoolExecutor(max_workers = max_workers) as e:
                 f = [e.submit(run_cea_workflow, config, fp_yml) 
                     for fp_yml in yaml_files]
-                for _ in tqdm(as_completed(f), total = len(f)):
-                    pass
+                for task in tqdm(as_completed(f), total = len(f)):
+                    task.result()
 
 
 # ----------------------------------------------------------------------- #
 # run the cea workflow
 def run_cea_workflow(config, fp_yml):
-    # set the path for output and error logs
-    fp_out = os.path.join(os.path.dirname(fp_yml), "stdout.txt")
-    fp_err = os.path.join(os.path.dirname(fp_yml), "stderr.txt")
-    try:
-        cmd = config.get("cea", "interpreter")
-        cmd += ' workflow --workflow'
-        cmd += ' {}'.format(fp_yml)
-        cmd += ' >> "{}" 2>> "{}"'.format(fp_out, fp_err)
-        os.system(cmd)
-    except Exception as e:
-        print(f"Error in task {fp_yml}: {e}")
-    # check error
-    error = 0
-    assert os.path.exists(fp_err), "Error: {} not found!".format(fp_err)
-    assert os.path.exists(fp_out), "Error: {} not found!".format(fp_out)
-    # read the error file
-    with open(fp_err, "r") as f:
-        for line in f:
-            for message in ["Error", "Exception"]:
-                if message in line:
-                    error += 1
-    # read the output file
-    with open(fp_out, "r") as f:
-        lines = f.readlines()
-        if not lines[-1].startswith("Execution time:"):
-            error += 1
-    # raise error if any
-    if error > 0:
-        raise RuntimeError(f"Error in task {fp_yml}")
+
+    # import local module: ceaforge
+    sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    import ceaforge as cf
+    # isolate the CEA configuration for each scenario
+    fp_yml = os.path.abspath(fp_yml)
+    fp_dmp = os.path.dirname(fp_yml)
+    # radiation must be prepared by gen_prototype before simulation
+    fp_rad = os.path.join(fp_dmp, "outputs", "data", "solar-radiation")
+    files = [os.path.join(fp_rad, f) for f in [
+        "B00001_radiation.csv", "B00001_geometry.csv", "buidling_materials.csv"
+    ]]
+    if not all(os.path.isfile(fp) and os.path.getsize(fp) > 0 for fp in files):
+        raise RuntimeError(
+            f"Missing or empty radiation result in {fp_dmp}; "
+            "run gen_prototype.py first."
+        )
+    env = os.environ.copy()
+    env["USERPROFILE" if os.name == "nt" else "HOME"] = fp_dmp
+    cf.run_workflow(config.get("exec", "cea4"), fp_yml, env = env)
+    # check the expected prototype results
+    fp_out = os.path.join(fp_dmp, "stdout.txt")
+    missing = find_incomplete_prototype_results(fp_dmp, include_corrected = False)
+    if missing:
+        raise RuntimeError(
+            f"Missing or empty result in task {fp_yml}: "
+            f"{', '.join(missing)}; see {fp_out}"
+        )
+    cf.correct_final_energy(fp_dmp)
+    cf.correct_emissions(fp_dmp)
+    missing = find_incomplete_prototype_results(fp_dmp)
+    if missing:
+        raise RuntimeError(
+            f"Missing or empty result in task {fp_yml}: "
+            f"{', '.join(missing)}; see {fp_out}"
+        )
+
+
+# ----------------------------------------------------------------------- #
+# find missing or empty prototype results
+def find_incomplete_prototype_results(fp_dmp, include_corrected = True):
+    """List incomplete raw results and, by default, corrected results."""
+    fp_analysis = os.path.join(
+        fp_dmp, "outputs", "data", "analysis",
+        os.path.basename(os.path.normpath(fp_dmp))
+    )
+    files = [os.path.join(
+        fp_dmp, "outputs", "data", "demand", "Total_demand.csv"
+    )]
+    for folder, name in [
+        ("final-energy", "final_energy"),
+        ("final-energy", "final_energy_buildings"),
+        ("emissions", "emissions_buildings"),
+        ("emissions", "emissions_operational"),
+        ("emissions", "emissions_timeline"),
+    ]:
+        files.append(os.path.join(fp_analysis, folder, name + ".csv"))
+        if include_corrected:
+            files.append(os.path.join(
+                fp_analysis, "correction", "corr_" + name + ".csv"
+            ))
+    if include_corrected:
+        files.append(os.path.join(fp_analysis, "correction", "corr_B00001.csv"))
+    return [fp for fp in files
+            if not (os.path.isfile(fp) and os.path.getsize(fp) > 0)]
 
 
 # ----------------------------------------------------------------------- #
@@ -123,10 +159,10 @@ def parse_option(config):
     parser = argparse.ArgumentParser(description = "Argument Parser")
     parser.add_argument("--city", type = str, default = "Hong_Kong",
                         help = "city")
-    parser.add_argument("--num_workers", type = int, default = 16,
+    parser.add_argument("--num_workers", type = int, default = 0,
                         help = "number of workers")
     parser.add_argument("--preferences", type = str, nargs = "+",
-                        default = ["baseline", "efficient", "wasteful"],
+                        default = ["typical", "efficient", "excessive"],
                         help = "operating modes")
     
     # parse the arguments and return

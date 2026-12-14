@@ -1,0 +1,10 @@
+description,code,U_win,G_win,e_win,F_F,GHG_win_kgCO2m2,GHG_biogenic_win_kgCO2m2,Service_Life_win,reference
+COM metal single clear glass; original non-thermal-break frame,WINDOW_AS1,6.3,0.7625,0.89,0.2,47,0,30,K010
+RES/COM wood single clear glass; original uninsulated window,WINDOW_AS2,5.3,0.725,0.89,0.2,47,0,30,K010
+"COM metal double clear glass, 12 mm air; original non-thermal-break frame",WINDOW_AS3,3.9,0.6875,0.89,0.2,62,0,30,K010
+"RES/COM wood double clear glass, 12 mm air; original",WINDOW_AS4,3.0,0.65,0.89,0.2,62,0,30,K010
+"RES PVC double clear glass, 12 mm air; original",WINDOW_AS5,2.7,0.6,0.89,0.2,62,0,30,K010
+"COM thermal-break metal double Low-E argon, 16 mm gap; original",WINDOW_AS6,1.8,0.575,0.02,0.2,123,0,30,K010
+"RES wood double Low-E argon, 16 mm gap; original",WINDOW_AS7,1.6,0.5625,0.02,0.2,123,0,30,K010
+"RES/COM PVC double Low-E argon, 16 mm gap; original",WINDOW_AS8,1.4,0.525,0.02,0.2,123,0,30,K010
+"RES/COM PVC triple Low-E argon, two 16 mm gaps; recent candidate",WINDOW_AS9,1.1,0.4875,0.02,0.2,123,0,30,K010

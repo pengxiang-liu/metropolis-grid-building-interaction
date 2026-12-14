@@ -1,0 +1,4 @@
+description,code,MECH_VENT,WIN_VENT,HEAT_REC,NIGHT_FLSH,ECONOMIZER,reference
+Window ventilation; no mechanical ventilation or automatic night flushing,HVAC_VENTILATION_AS1,False,True,False,False,False,K012
+Mechanical fresh-air surrogate for retained ventilation; no heat recovery or night flushing,HVAC_VENTILATION_AS2,True,False,False,False,False,K012
+Renewed balanced mechanical ventilation with heat recovery; no night flushing,HVAC_VENTILATION_AS3,True,False,True,False,False,K012

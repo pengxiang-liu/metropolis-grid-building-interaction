@@ -1,0 +1,9 @@
+description,code,U_wall,a_wall,e_wall,r_wall,GHG_wall_kgCO2m2,GHG_biogenic_wall_kgCO2m2,Service_Life_wall,reference
+"RES/COM original RC 100 mm, mosaic 5 mm, plaster 10+10 mm; no insulation",WALL_AS1,3.9396,0.6,0.95,0.4,112,0.0,30,K005
+"RES/COM original RC 150 mm, mosaic 5 mm, plaster 10+10 mm; no insulation",WALL_AS2,3.6103,0.6,0.95,0.4,112,0.0,30,K005
+"RES/COM original RC 200 mm, mosaic 5 mm, plaster 10+10 mm; no insulation",WALL_AS3,3.3319,0.6,0.95,0.4,112,0.0,30,K005
+"Older RES/COM solid brick 115 mm, plaster 15+15 mm; no original insulation",WALL_AS4,2.8955,0.3,0.84,0.7,112,0.0,30,K005
+"Older RES/COM solid brick 230 mm, plaster 15+15 mm; no original insulation",WALL_AS5,2.144,0.3,0.84,0.7,112,0.0,30,K005
+"COM original curtain-wall panel: glass 6 mm, Al 2 mm, mineral wool 50 mm; framed proxy",WALL_AS6,1.4105,0.6,0.95,0.4,112,0.0,30,K005
+Internal brick partition; SG thermal and embodied reference,WALL_AS7,3.2,0.6,0.95,0.4,34,0.0,30,K005
+Internal drywall partition; SG reference properties,WALL_AS8,3.2,0.6,0.95,0.4,73,0.0,30,K005

@@ -1,0 +1,14 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No cooling supply; explicit NONE scale,SUPPLY_COOLING_AS0,-,-,-,NONE,K008;K013
+Air-cooled chiller; COP proxy 2.7; no cooling tower,SUPPLY_COOLING_AS1,CH5,-,-,BUILDING,K008;K013
+Air-cooled chiller; COP proxy 3.0; no cooling tower,SUPPLY_COOLING_AS2,CH6,-,-,BUILDING,K008;K013
+Water-cooled chiller; COP proxy 4.2; CT1 condenser rejection,SUPPLY_COOLING_AS3,CH3,-,CT1,BUILDING,K008;K013
+Water-cooled chiller; COP proxy 5.3; CT1 condenser rejection,SUPPLY_COOLING_AS4,CH4,-,CT1,BUILDING,K008;K013
+Room mini-split; SEER proxy 4.73; AC3/HP4 same machine,SUPPLY_COOLING_AS5,AC3,-,-,BUILDING,K008;K013
+Room mini-split; SEER proxy 4.92; AC4/HP5 same machine,SUPPLY_COOLING_AS6,AC4,-,-,BUILDING,K008;K013
+Building cooling; AC5; documented performance and service boundary,SUPPLY_COOLING_AS7,AC5,-,-,BUILDING,K008;K013;K025
+Building cooling; AC6; documented performance and service boundary,SUPPLY_COOLING_AS8,AC6,-,-,BUILDING,K008;K013;K025
+Building cooling; AC7; documented performance and service boundary,SUPPLY_COOLING_AS9,AC7,-,-,BUILDING,K008;K013;K025
+Building cooling; CH7; documented performance and service boundary,SUPPLY_COOLING_AS10,CH7,-,CT1,BUILDING,K008;K013;K025
+Building cooling; CH8; documented performance and service boundary,SUPPLY_COOLING_AS11,CH8,-,CT1,BUILDING,K008;K013;K025
+Building cooling; CH9; documented performance and service boundary,SUPPLY_COOLING_AS12,CH9,-,CT1,BUILDING,K008;K013;K025

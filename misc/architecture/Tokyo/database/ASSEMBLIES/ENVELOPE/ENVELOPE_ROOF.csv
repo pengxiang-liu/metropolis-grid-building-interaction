@@ -1,0 +1,6 @@
+description,code,U_roof,a_roof,e_roof,r_roof,GHG_roof_kgCO2m2,GHG_biogenic_roof_kgCO2m2,Service_Life_roof,reference
+"RES/COM original RC flat roof 120 mm, PUF 0 mm, cavity, gypsum 9 mm",ROOF_AS1,2.977,0.6,0.94,0.4,112,0,60,K009;K010
+"RES/COM original RC flat roof 120 mm, PUF 25 mm, cavity, gypsum 9 mm",ROOF_AS2,0.7259,0.6,0.94,0.4,112,0,60,K009;K010
+"RES/COM original RC flat roof 120 mm, PUF 40 mm, cavity, gypsum 9 mm",ROOF_AS3,0.4994,0.6,0.94,0.4,112,0,60,K009;K010
+"Recent original RC flat roof 150 mm, XPS 70 mm; concrete finish",ROOF_AS4,0.3671,0.6,0.94,0.4,112,0,60,K009;K010
+"Recent original RC flat roof 150 mm, XPS 70 mm; light finish option",ROOF_AS5,0.3671,0.3,0.84,0.7,113,0,60,K009;K010

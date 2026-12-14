@@ -1,0 +1,8 @@
+description,code,class_cs,convection_cs,Qcsmax_Wm2,dTcs_C,Tscs0_ahu_C,dTcs0_ahu_C,Tc_sup_air_ahu_C,Tscs0_aru_C,dTcs0_aru_C,Tc_sup_air_aru_C,Tscs0_scu_C,dTcs0_scu_C,reference
+No space-cooling terminal,HVAC_COOLING_AS0,NONE,0.0,0,0.0,,,,,,,,,K007;K012
+DECENTRALIZED_AC; 18 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS1,DECENTRALIZED_AC,1.0,150,0.7,,,,7.5,7.0,18,,,K007;K012;K028
+"Room DX cooling; mini-split or zonal VRF coarse proxy, virtual coil retained",HVAC_COOLING_AS2,DECENTRALIZED_AC,1.0,150,0.7,,,,7.5,7.0,16.0,,,K007;K012
+DECENTRALIZED_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS3,DECENTRALIZED_AC,1.0,150,0.7,,,,7.5,5,13,,,K007;K012;K028
+CENTRAL_AC; 18 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS4,CENTRAL_AC,1.0,500,0.5,7.5,7.0,18,7.5,7.0,18,,,K007;K012;K028
+Central chilled-water air cooling 7.5/14.5 C; requires mechanical fresh air,HVAC_COOLING_AS5,CENTRAL_AC,1.0,500,0.5,7.5,7.0,16.0,7.5,7.0,16.0,,,K007;K012
+CENTRAL_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS6,CENTRAL_AC,1.0,500,0.5,7.5,5,13,7.5,5,13,,,K007;K012;K028

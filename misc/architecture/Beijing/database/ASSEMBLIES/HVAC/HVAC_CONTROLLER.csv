@@ -1,0 +1,4 @@
+description,code,dT_Qhs,dT_Qcs,reference
+Reference conventional controller; corrections +2.5/-2.5 K,HVAC_CONTROLLER_AS1,2.5,-2.5,K008;K012
+PI controller; reference corrections +1.2/-1.2 K,HVAC_CONTROLLER_AS2,1.2,-1.2,K008;K012
+Tuned PI controller; reference corrections +0.9/-0.9 K,HVAC_CONTROLLER_AS3,0.9,-0.9,K008;K012

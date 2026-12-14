@@ -25,6 +25,7 @@ import pandas as pd
 from tqdm import tqdm
 from scipy.optimize import minimize
 from scipy.optimize import Bounds, LinearConstraint
+from check_shape import check_building_shape
 
 
 # ----------------------------------------------------------------------- #
@@ -54,19 +55,22 @@ def setup_sampled_dataset(config, args):
         print("Sampled dataset already exists")
         return
     
+    # seed for independent dataset builds
+    random.seed(0)
+
     # load the categorization
     with open(fp_cat, "r") as f:
         categorization = json.load(f)
     # load the csv files
     df_bld = pd.read_csv(fp_bld, index_col = 0, dtype = str)
-    # filter out the buildings with small area
-    area_bld = df_bld["area"].astype(float)
-    area_min = np.percentile(area_bld,  5)
-    area_max = np.percentile(area_bld, 95)
-    df_fil = df_bld[(area_bld >= area_min) & (area_bld <= area_max)]
-    # remove specific uids for debugging
-    for uid in ["OSM_W105712131", "OSM_W144168168"]:
-        df_fil = df_fil[df_fil["uid"] != uid]
+    # filter out the buildings with irregular shape
+    df_fil = df_bld[check_building_shape(df_bld)]
+    assert not df_fil.empty, "No valid building samples after filtering!"
+    # filter out the buildings with small and extreme area
+    area_bld = df_fil["area"].astype(float)
+    area_min = np.percentile(area_bld, 25)
+    area_max = np.percentile(area_bld, 75)
+    df_fil = df_fil[(area_bld >= area_min) & (area_bld <= area_max)]
 
     # labeled_data
     n_labeled = int(total_samples * ratio_labeled)
@@ -80,7 +84,7 @@ def setup_sampled_dataset(config, args):
 
     # ensure that the sampled dataset contains a specific uid for debugging
     uid_debug = "OSM_R3174704"
-    if uid_debug in df_bld["uid"].values.tolist():
+    if uid_debug in set(df_bld["uid"].values.tolist()):
         if uid_debug not in uid_sampled:
             uid_sampled[random.randint(0, total_samples - 1)] = uid_debug
 
@@ -124,30 +128,30 @@ def sample_on_labeled_data(n_labeled, df_fil, categorization):
     uid_ht = categorization["height"]
     # remove the uids that are not in the filtered dataframe
     uid_va = set(df_fil["uid"].values.tolist())
-    uid_ut = {k: list(set(v) & uid_va) for k, v in uid_ut.items()}
-    uid_cy = {k: list(set(v) & uid_va) for k, v in uid_cy.items()}
-    uid_ht = {k: list(set(v) & uid_va) for k, v in uid_ht.items()}
+    uid_ut = {k: sorted(set(v) & uid_va) for k, v in uid_ut.items()}
+    uid_cy = {k: sorted(set(v) & uid_va) for k, v in uid_cy.items()}
+    uid_ht = {k: sorted(set(v) & uid_va) for k, v in uid_ht.items()}
 
     # get the uid with double labels
     double_labeled_uid = {}
     for key_ut, val_ut in uid_ut.items():
         for key_cy, val_cy in uid_cy.items():
-            intersection = list(set(val_ut) & set(val_cy))
+            intersection = sorted(set(val_ut) & set(val_cy))
             double_labeled_uid[f"{key_ut}_{key_cy}"] = intersection
     # get the uid with single label
     single_labeled_uid = {}
     for key_ut, val_ut in uid_ut.items():
         nested = list(uid_cy.values()) + list(uid_ht.values())
         uid_rm = list(itertools.chain(*nested))
-        single_labeled_uid[key_ut] = list(set(val_ut) - set(uid_rm))
+        single_labeled_uid[key_ut] = sorted(set(val_ut) - set(uid_rm))
     for key_cy, val_cy in uid_cy.items():
         nested = list(uid_ut.values()) + list(uid_ht.values())
         uid_rm = list(itertools.chain(*nested))
-        single_labeled_uid[key_cy] = list(set(val_cy) - set(uid_rm))
+        single_labeled_uid[key_cy] = sorted(set(val_cy) - set(uid_rm))
     for key_ht, val_ht in uid_ht.items():
         nested = list(uid_ut.values()) + list(uid_cy.values())
         uid_rm = list(itertools.chain(*nested))
-        single_labeled_uid[key_ht] = list(set(val_ht) - set(uid_rm))
+        single_labeled_uid[key_ht] = sorted(set(val_ht) - set(uid_rm))
     # merge
     categorized_uid = {**double_labeled_uid, **single_labeled_uid}
 
@@ -164,7 +168,7 @@ def sample_on_unknown_data(n_unknown, df_fil, labeled_data):
     uid_original = set(df_fil["uid"].values.tolist())
     uid_informed = set(labeled_data)
     # calculate the difference to get the remained uids
-    uid_remained = list(uid_original - uid_informed)
+    uid_remained = sorted(uid_original - uid_informed)
     assert len(uid_remained) >= n_unknown, "Not enough unknown data!"
     # random sampling
     return random.sample(uid_remained, n_unknown)
@@ -244,9 +248,6 @@ if __name__ == "__main__":
     config.read("config.ini")
     # parse the command line arguments
     args = parse_option(config)
-
-    # seed
-    random.seed(0)
 
     # main function
     setup_sampled_dataset(config, args)

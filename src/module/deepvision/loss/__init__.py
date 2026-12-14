@@ -1,1 +1,1 @@
-from .loss import create_loss_function
+from .calculator import create_loss_function

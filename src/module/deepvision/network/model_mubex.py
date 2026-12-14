@@ -1,6 +1,6 @@
 # ----------------------------------------------------------------------- #
 # MIT license
-# Copyright (c) 2026, 
+# Copyright (c) 2026,
 # Data Analytics and Computational Intelligence (DACI) Laboratory,
 # Department of Data Science, College of Computing,
 # City University of Hong Kong,
@@ -13,25 +13,49 @@ prediction of building energy consumption based on geo-spatial data.
 """
 
 import os
-import re
-import timm
+import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from deepvision.backbone import create_backbone
+
 
 # ----------------------------------------------------------------------- #
-# define the MoE switch block
+# Replace available predictions with known attributes.
+def _apply_known(x, known, classification = False):
+    """
+    Use finite known values, retaining predictions for unknown samples.
+    """
+    if known is None:
+        return x
+    known = known.to(x)
+    mask = torch.isfinite(known)
+    if classification:
+        values = known[mask]
+        if torch.any((values < 0) | (values >= x.shape[-1]) |
+                     (values != values.long())):
+            raise ValueError("Known category indices are invalid.")
+        known = F.one_hot(
+            known.masked_fill(~mask, 0).long(), num_classes = x.shape[-1]
+        ).to(x)
+        mask = mask.unsqueeze(-1)
+    return torch.where(mask, known, x)
+
+
+# ----------------------------------------------------------------------- #
+# Route paired attribute predictions to experts.
 class SwitchBlock(nn.Module):
+    """Route paired attribute predictions to experts."""
 
     def __init__(self, dim_1, dim_2, num_experts, tau = 1.0):
         """
         Initializes the SwitchBlock with Gumbel-Softmax.
         Args:
-            dim_1 (int): Dimension of the first input tensor.
-            dim_2 (int): Dimension of the second input tensor.
-            num_experts (int): Number of experts (output dimension).
-            tau (float): Temperature parameter for Gumbel-Softmax.
+        - dim_1 (int): Dimension of the first input tensor.
+        - dim_2 (int): Dimension of the second input tensor.
+        - num_experts (int): Number of experts (output dimension).
+        - tau (float): Temperature parameter for Gumbel-Softmax.
         """
         super(SwitchBlock, self).__init__()
         assert dim_1 * dim_2 == num_experts, "Invalid dimension!"
@@ -40,16 +64,9 @@ class SwitchBlock(nn.Module):
         self.tau = tau
     
     def gumbel_softmax(self, logits, tau = 1.0, hard = False):
-        """
-        Gumbel-Softmax function to sample from the categorical distribution.
-        Args:
-            logits (torch.Tensor): Logits for the categorical distribution.
-            tau (float): Temperature (0: one-hot, 1: standard, inf: uniform distribution)
-            hard (bool): If True, use hard Gumbel-Softmax.
-        Returns:
-            torch.Tensor: Sampled probabilities."""
+        """Sample routing probabilities with Gumbel noise during training."""
         
-        # during evaluation, disable uncertainty by using deterministic softmax
+        # use deterministic softmax during evaluation
         if not self.training:
             p = F.softmax(logits / tau, dim = -1)
             if hard:
@@ -62,7 +79,7 @@ class SwitchBlock(nn.Module):
             noise = torch.rand_like(logits)
             gumbel_noise = -torch.log(-torch.log(noise + 1e-20) + 1e-20)
             # add Gumbel noise to logits and scale by tau
-            y = (logits + gumbel_noise * 0.01) / tau  # lower the noise level
+            y = (logits + gumbel_noise * 0.01) / tau
             # apply softmax to get probabilities
             p = F.softmax(y, dim = -1)
             # optional: use hard Gumbel-Softmax
@@ -72,22 +89,32 @@ class SwitchBlock(nn.Module):
                 p = (p_hard - p).detach() + p  # Straight-Through Estimator
             return p
 
-    def forward(self, x1, x2):
+    def forward(self, x1, x2, known = None):
         """
-        Forward pass for the SwitchBlock.
-        Args:
-            x1 (torch.Tensor): Input tensor 1 (batch_size, dim_1).
-            x2 (torch.Tensor): Input tensor 2 (batch_size, dim_2).
-        Returns:
-            torch.Tensor: Output tensor (batch_size, num_experts).
+        Route predictions while respecting known use and year categories.
         """
         # split the input into two parts
         x1 = F.softmax(x1, dim = -1)
         x2 = F.softmax(x2, dim = -1)
+        # replace known probabilities and identify the permitted experts
+        if known is not None:
+            mask_1 = _apply_known(
+                torch.ones_like(x1), known.get("ut"), True
+            )
+            mask_2 = _apply_known(
+                torch.ones_like(x2), known.get("cy"), True
+            )
+            mask = torch.einsum("bi,bj->bij", mask_1, mask_2)
+            x1 = _apply_known(x1, known.get("ut"), True)
+            x2 = _apply_known(x2, known.get("cy"), True)
         # compute the outer product of the two parts
         z = torch.einsum("bi,bj->bij", x1, x2)
         # reshape the output to the desired shape
         z = z.view(-1, self.num_experts)
+        if known is not None:
+            z = z.masked_fill(
+                mask.view(-1, self.num_experts) == 0, -torch.inf
+            )
         # gumbel softmax
         use_hard = False if self.training else True
         out = self.gumbel_softmax(z, tau = self.tau, hard = use_hard)
@@ -95,19 +122,20 @@ class SwitchBlock(nn.Module):
 
 
 # ----------------------------------------------------------------------- #
-# define the fusion block
+# Fuse two feature vectors through cross-attention.
 class FusionBlock(nn.Module):
+    """Fuse two feature vectors through cross-attention."""
     
     def __init__(self, dim_1, dim_2, num_neurons, num_heads = 4, 
                  dropout = 0.1):
         """
         Initializes the FusionBlock with Cross-Attention.
         Args:
-            dim_1 (int): Dimension of the first input tensor (query source).
-            dim_2 (int): Dimension of the second input tensor (key/value source).
-            num_neurons (int): Output dimension (embedding dimension for attention).
-            num_heads (int): Number of attention heads. Defaults to 4.
-            dropout (float): Dropout rate. Defaults to 0.1.
+        - dim_1 (int): Feature dimension of the query source.
+        - dim_2 (int): Feature dimension of the key/value source.
+        - num_neurons (int): Embedding and output dimension.
+        - num_heads (int): Number of attention heads. Defaults to 4.
+        - dropout (float): Dropout rate. Defaults to 0.1.
         """
         super(FusionBlock, self).__init__()
         self.embed_dim = num_neurons
@@ -133,14 +161,7 @@ class FusionBlock(nn.Module):
         )
 
     def forward(self, x1, x2):
-        """
-        Forward pass for the FusionBlock.
-        Args:
-            x1 (torch.Tensor): Input tensor 1 (batch_size, dim_1).
-            x2 (torch.Tensor): Input tensor 2 (batch_size, dim_2).
-        Returns:
-            torch.Tensor: Fused output tensor (batch_size, num_neurons).
-        """
+        """Forward pass for the FusionBlock."""
         # project inputs to query, key, value
         # add sequence dimension (length 1) for attention input
         q = self.q_proj(x1).unsqueeze(1)  # (batch_size, 1, embed_dim)
@@ -164,16 +185,17 @@ class FusionBlock(nn.Module):
 
 
 # ----------------------------------------------------------------------- #
-# define the expert block
+# Predict normalized output weights for one expert.
 class ExpertBlock(nn.Module):
+    """Predict normalized output weights for one expert."""
 
     def __init__(self, input_dim, output_dim, latent_dim = 16):
         """
         Initializes the ExpertBlock with two fully connected layers.
         Args:
-            input_dim (int): Input dimension.
-            output_dim (int): Output dimension.
-            latent_dim (int): Latent dimension for the first layer.
+        - input_dim (int): Input dimension.
+        - output_dim (int): Output dimension.
+        - latent_dim (int): Latent dimension for the first layer.
         """
         super(ExpertBlock, self).__init__()
         self.input_dim = input_dim
@@ -184,55 +206,60 @@ class ExpertBlock(nn.Module):
         self.softmax = nn.Softmax(dim = -1)
     
     def forward(self, x):
-        """
-        Forward pass for the ExpertBlock.
-        Args:
-            x (torch.Tensor): Input tensor (batch_size, input_dim).
-        Returns:
-            out (torch.Tensor): Output tensor (batch_size, output_dim).
-        """
+        """Forward pass for the ExpertBlock."""
         x = self.relu(self.fc1(x))
         out = self.softmax(self.fc2(x))
         return out
 
 
 # ----------------------------------------------------------------------- #
-# MUBEX model
+# Predict building attributes and energy consumption.
 class MUBEX(nn.Module):
+    """Predict building attributes and energy consumption."""
 
-    def __init__(self, backbone, num_classes = 10, channels = [10, 8, 1, 7], 
-                 pretrain_backbone = False, weights = None):
+    def __init__(self, backbone, num_classes = 10,
+                 channels = [10, 8, 1, 7], pretrain_backbone = False,
+                 weights = None):
         """
-        Initializes the MUBEX model.
+        Initialize the attribute backbones and energy experts.
         Args:
-            backbone (str): Backbone model type ("resnet" or "vit").
-            num_classes (int): Number of output classes.
-            channels (list): List of channel dimensions for each component.
-            pretrain_backbone (bool): If True, use pretrained backbone.
-            weights (dict): Dictionary of pretrained weights for each component.
+        - backbone (str): Backbone family, "resnet" or "swin".
+        - num_classes (int): Number of weights predicted by each expert.
+        - channels (list): Output dimensions for use, year, height and
+          footprint.
+        - pretrain_backbone (bool): Load pretrained backbone weights.
+        - weights (dict): Component names mapped to checkpoint paths or
+          None.
         """
         super(MUBEX, self).__init__()
+        weights = (
+            weights if pretrain_backbone and weights is not None else {}
+        )
+        for path in weights.values():
+            if path is not None and not os.path.isfile(path):
+                raise FileNotFoundError(
+                    f"Checkpoint file not found: {path}"
+                )
         
         # set the backbone
         model_zoo = {
-            "resnet": ["resnet50", "resnet50", "resnet50", "resnet18"],
-            "vit": ["vit_base_patch16_224", "vit_base_patch16_224",
-                    "vit_base_patch16_224", "vit_tiny_patch16_224"],
+            "resnet": ["resnet50"] * 3 + ["resnet18"],
+            "swin": ["swin_v2_b"] * 3 + ["resnet18"],
         }
         # feature extraction backbone
-        self.backbone_ut = timm.create_model(
+        self.backbone_ut = create_backbone(
             model_zoo[backbone][0], num_classes = channels[0],
-            pretrained = pretrain_backbone
+            pretrained = pretrain_backbone and not weights.get("backbone_ut")
         )
-        self.backbone_cy = timm.create_model(
+        self.backbone_cy = create_backbone(
             model_zoo[backbone][1], num_classes = channels[1],
-            pretrained = pretrain_backbone
+            pretrained = pretrain_backbone and not weights.get("backbone_cy")
         )
-        self.backbone_ht = timm.create_model(
+        self.backbone_ht = create_backbone(
             model_zoo[backbone][2], num_classes = channels[2],
-            pretrained = pretrain_backbone
+            pretrained = pretrain_backbone and not weights.get("backbone_ht")
         )
-        self.backbone_fp = timm.create_model(
+        self.backbone_fp = create_backbone(
             model_zoo[backbone][3], num_classes = channels[3],
             pretrained = pretrain_backbone
         )
@@ -254,24 +281,19 @@ class MUBEX(nn.Module):
             [ExpertBlock(num_neurons, num_classes) 
              for _ in range(num_experts)]
         )
+        # share reference profiles without adding them to checkpoints
+        self.register_buffer("refer", None, persistent = False)
 
         # transfer learning
         for name, path in weights.items():
-            if path is not None and os.path.exists(path):
+            if path is not None:
                 m = getattr(self, name)
-                m.load_state_dict(
-                    torch.load(path, map_location = "cpu")["model"], 
-                    strict = False
-                )
+                m.load_state_dict(torch.load(
+                    path, map_location = "cpu", weights_only = True
+                )["model"], strict = False)
 
-    def forward(self, x):
-        """
-        Forward pass for the MUBEX model.
-        Args:
-            x (dict): Input data containing "image", "shape", and "refer".
-        Returns:
-            Dictionary containing "ut", "cy", "ht", "es", and "log_vars".
-        """
+    def encode_buildings(self, x, known = None, min_height = None):
+        """Compute attributes, routing and fusion features once per batch."""
         # satellite pipeline
         im_sat, im_shp = x["image"], x["shape"]
         
@@ -282,29 +304,101 @@ class MUBEX(nn.Module):
         v_fp = self.backbone_fp(im_shp)
 
         # switch and fusion
-        v_switch = self.switch_layer(v_ut, v_cy)
+        v_switch = self.switch_layer(v_ut, v_cy, known)
+        if known is not None:
+            v_ut = _apply_known(v_ut, known.get("ut"), True)
+            v_cy = _apply_known(v_cy, known.get("cy"), True)
+            v_ht = _apply_known(v_ht, known.get("ht"))
+        if min_height is not None:
+            if not math.isfinite(min_height) or min_height <= 0:
+                raise ValueError("Minimum height must be finite and positive.")
+            known_ht = None if known is None else known.get("ht")
+            if known_ht is not None and torch.isinf(known_ht).any():
+                raise ValueError("Known heights must be finite or NaN (unknown).")
+            if not torch.isfinite(v_ht).all():
+                raise ValueError("Inferred heights must be finite.")
+            v_ht = v_ht.clamp_min(min_height)
         v_fusion = self.fusion_layer(v_ht, v_fp)
 
-        # calculate the outputs of the experts
-        out = 0
-        n_expert = x["refer"].shape[1]
-        for n in range(n_expert):
-            v_expert = self.expert_layer[n](v_fusion)
-            v_demand = v_expert.unsqueeze(1) @ x["refer"][:, n, :, :]
-            out += v_demand * v_switch[:, n].view(-1, 1, 1)
-        v_es = out.squeeze(1)
+        return {"ut": v_ut, "cy": v_cy, "ht": v_ht}, v_switch, v_fusion
 
-        # # weight coefficients of experts (shape: 80 x 10)
-        # v_wt = []
-        # for n in range(n_expert):
-        #     v1 = self.expert_layer[n](v_fusion)
-        #     v2 = v_switch[:, n].view(-1, 1)
-        #     v_wt.append(v1 * v2 * v_ht)
-        # v_wt = torch.stack(v_wt).permute(1, 0, 2)  # shape: batch x n_expert x num_classes
+    def forward(self, x, known = None):
+        """
+        Predict attributes and energy profiles, optionally using known
+        values.
+
+        known contains category indices under ut/cy (batch,) and heights in
+        metres under ht (batch, 1). None or NaN entries retain predictions.
+        """
+        attributes, v_switch, v_fusion = self.encode_buildings(x, known)
+
+        # combine expert weights before reconstructing the profiles
+        refer = x["refer"] if "refer" in x else self.refer
+        n_expert = refer.shape[-3]
+        v_expert = torch.stack([
+            self.expert_layer[n](v_fusion) for n in range(n_expert)
+        ], dim = 1)
+        v_expert = v_expert * v_switch[:, :n_expert].unsqueeze(-1)
+        if refer.ndim == 3:
+            v_es = v_expert.flatten(1) @ refer.flatten(0, 1)
+        else:
+            v_es = (
+                v_expert.flatten(1).unsqueeze(1) @ refer.flatten(1, 2)
+            ).squeeze(1)
 
         # return
-        return {"ut": v_ut, "cy": v_cy, "ht": v_ht, "es": v_es,
-                "log_vars": self.log_vars}
+        return {**attributes, "es": v_es, "log_vars": self.log_vars}
+
+    @torch.inference_mode()
+    def infer_modes(self, x, references, known = None, min_height = None):
+        """
+        Predict multiple modes with shared features and selected experts.
+
+        Requires eval mode. Each reference has shape (experts, weights,
+        timesteps); the returned es dictionary maps modes to load profiles.
+        wt has shape (batch, weights) and is shared across modes.
+        Empty references skip profiles; expert contains routing indices.
+        min_height optionally floors effective heights before fusion,
+        including known heights. None preserves the trained model behavior.
+        """
+        if self.training:
+            raise RuntimeError("Multi-mode inference requires model.eval().")
+
+        attributes, v_switch, v_fusion = self.encode_buildings(
+            x, known, min_height = min_height
+        )
+        # Transfer routing indices once instead of synchronizing per expert.
+        selected = v_switch.argmax(dim = -1)
+        groups = {}
+        for i, expert in enumerate(selected.cpu().tolist()):
+            groups.setdefault(expert, []).append(i)
+
+        # initialize empty tensors for the outputs
+        es = {}
+        wt = v_fusion.new_empty(
+            (v_fusion.shape[0], self.expert_layer[0].output_dim)
+        )
+        # compute the energy-use (es) and weights (wt) for each expert group
+        for expert, rows in groups.items():
+            indices = torch.as_tensor(
+                rows, dtype = torch.long, device = v_fusion.device
+            )
+            weights = self.expert_layer[expert](
+                v_fusion.index_select(0, indices)
+            )
+            wt.index_copy_(0, indices, weights)
+            for mode, reference in references.items():
+                demand = weights @ reference[expert]
+                if mode not in es:
+                    es[mode] = demand.new_empty(
+                        (v_fusion.shape[0], demand.shape[-1])
+                    )
+                es[mode].index_copy_(0, indices, demand)
+
+        return {
+            **attributes, "es": es, "wt": wt, "expert": selected,
+            "log_vars": self.log_vars
+        }
 
 
 # ----------------------------------------------------------------------- #
@@ -313,22 +407,14 @@ def mubex_resnet(cfg):
     """
     MUBEX model for ResNet backbone.
     Args:
-        cfg (dict): Configuration dictionary containing model parameters.
+    - cfg (dict): Configuration dictionary containing model parameters.
     Returns:
-        model (MUBEX): MUBEX model instance.
+    - model (MUBEX): MUBEX model instance.
     """
     # set the basic configurations
     num_classes = cfg["basic"]["num_classes"]
     pretrain_backbone = cfg["basic"]["pretrain_backbone"]
-    # update weights file-path by city name
-    searching = re.search('metropolis_(.*)_es', cfg["output"]["folder"])
-    city_name = searching.group(1)
     weights = cfg["network"]["pretrained_weights"]["mubex_resnet"]
-    for k, v in weights.items():
-        freeze = cfg["freeze"][k]
-        w = v.replace("/TBD/", f"/{city_name.title()}/")
-        w = w.replace("_TBD_", f"_{city_name}_")
-        weights[k] = w if freeze else None
     # create the model
     model = MUBEX(
         backbone = "resnet", num_classes = num_classes, 
@@ -339,30 +425,22 @@ def mubex_resnet(cfg):
 
 
 # ----------------------------------------------------------------------- #
-# MUBEX model for ViT backbone
-def mubex_vit(cfg):
+# MUBEX model for Swin backbone
+def mubex_swin(cfg):
     """
-    MUBEX model for ViT backbone.
+    MUBEX model for Swin backbone.
     Args:
-        cfg (dict): Configuration dictionary containing model parameters.
+    - cfg (dict): Configuration dictionary containing model parameters.
     Returns:
-        model (MUBEX): MUBEX model instance.
+    - model (MUBEX): MUBEX model instance.
     """
     # set the basic configurations
     num_classes = cfg["basic"]["num_classes"]
     pretrain_backbone = cfg["basic"]["pretrain_backbone"]
-    # update weights file-path by city name
-    searching = re.search('metropolis_(.*)_es', cfg["output"]["folder"])
-    city_name = searching.group(1)
-    weights = cfg["network"]["pretrained_weights"]["mubex_vit"]
-    for k, v in weights.items():
-        freeze = cfg["freeze"][k]
-        w = v.replace("/TBD/", f"/{city_name.title()}/")
-        w = w.replace("_TBD_", f"_{city_name}_")
-        weights[k] = w if freeze else None
+    weights = cfg["network"]["pretrained_weights"]["mubex_swin"]
     # create the model
     model = MUBEX(
-        backbone = "vit", num_classes = num_classes, 
+        backbone = "swin", num_classes = num_classes,
         pretrain_backbone = pretrain_backbone,
         weights = weights
     )

@@ -1,0 +1,5 @@
+description,code,class_dhw,Tsww0_C,Qwwmax_Wm2,reference
+No domestic hot-water terminal,HVAC_HOTWATER_AS0,NONE,0,0,K009;K013
+Instantaneous DHW delivery 45 C; gas or electric point heater; no storage claim,HVAC_HOTWATER_AS1,MEDIUM_TEMP,45,500,K009;K013
+Stored/distributed DHW 60 C; electric heating; terminal mixing separate,HVAC_HOTWATER_AS2,HIGH_TEMP,60,500,K009;K013
+Heat-pump DHW cold-feed recovery at 65 C; tank and distribution losses separate,HVAC_HOTWATER_AS3,HIGH_TEMP,65,500,K009;K013

@@ -1,6 +1,6 @@
 # ----------------------------------------------------------------------- #
 # MIT license
-# Copyright (c) 2026, 
+# Copyright (c) 2026,
 # Data Analytics and Computational Intelligence (DACI) Laboratory,
 # Department of Data Science, College of Computing,
 # City University of Hong Kong,
@@ -8,7 +8,7 @@
 # ----------------------------------------------------------------------- #
 
 """
-This script creates the dataset loader for Metropolis-FP classification 
+This script creates the dataset loader for Metropolis-FP reconstruction
 tasks.
 """
 
@@ -25,8 +25,15 @@ from deepvision.transform import classification as tr_reg
 # ----------------------------------------------------------------------- #
 # create dataset
 class metropolis_fp_regression(Dataset):
+    """Load images and footprint reconstruction targets."""
 
     def __init__(self, cfg, stage = "train"):
+        """
+        Load sample paths, labels and stage transforms.
+        Args:
+        - cfg (dict): Task configuration with dataset settings.
+        - stage (str): Dataset split, "train" or "valid".
+        """
         super(metropolis_fp_regression, self).__init__()
 
         # initialize
@@ -51,9 +58,11 @@ class metropolis_fp_regression(Dataset):
         self.transforms = tr_reg.transform_pipeline(cfg_local, stage)
 
     def __len__(self):
+        """Return the number of samples."""
         return len(self.image_path)
     
     def __getitem__(self, idx):
+        """Read and transform one sample."""
         # image
         image = cv.imread(self.image_path[idx], cv.IMREAD_GRAYSCALE)
         image = self.transforms(image)  # apply the transforms
@@ -62,6 +71,7 @@ class metropolis_fp_regression(Dataset):
     
     @staticmethod
     def collate_fn(batch):
+        """Stack samples into a training batch."""
         images, labels = tuple(zip(*batch))
         images = torch.stack(images, dim = 0)
         labels = torch.stack(labels, dim = 0)

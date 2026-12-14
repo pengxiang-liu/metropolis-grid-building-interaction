@@ -1,0 +1,7 @@
+description,code,U_wall,a_wall,e_wall,r_wall,GHG_wall_kgCO2m2,GHG_biogenic_wall_kgCO2m2,Service_Life_wall,reference
+"COM original RC/SRC infill: RC 150 mm, mortar 15+15 mm; no insulation",WALL_AS1,3.7915,0.6,0.95,0.4,112,0.0,30,K009;K010
+"RES original RC 120 mm, air cavity, gypsum 9 mm; uninsulated pre-1980 proxy",WALL_AS2,2.8097,0.6,0.95,0.4,112,0.0,30,K009;K010
+"COM original RC/SRC panel 150 mm, mortar 15+15 mm, PUF board 25 mm",WALL_AS3,0.766,0.6,0.95,0.4,112,0.0,30,K009;K010
+"RES original RC 120 mm, PUF board 25 mm, cavity and gypsum 9 mm; S55 model",WALL_AS4,0.7155,0.6,0.95,0.4,112,0.0,30,K009;K010
+"RES/COM recent original RC 150 mm, sprayed PUF 40 mm; RC technical design proxy",WALL_AS5,0.5611,0.6,0.95,0.4,112,0.0,30,K009;K010
+"Internal RC partition 150 mm, cavities and gypsum 9+9 mm; separate boundary",WALL_AS6,1.7374,0.6,0.95,0.4,34,0.0,30,K009;K010

@@ -1,0 +1,15 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No heating supply,SUPPLY_HEATING_AS0,-,-,-,NONE,K013
+Standard gas hot-water boiler; BUILDING,SUPPLY_HEATING_AS1,BO1,-,-,BUILDING,K013
+Low-temperature gas boiler; BUILDING,SUPPLY_HEATING_AS2,BO7,-,-,BUILDING,K013
+1981-2015 condensing gas boiler; BUILDING,SUPPLY_HEATING_AS3,BO3,-,-,BUILDING,K013
+Condensing gas boiler; BUILDING,SUPPLY_HEATING_AS4,BO8,-,-,BUILDING,K013
+Existing fossil heating-oil boiler; BUILDING,SUPPLY_HEATING_AS5,BO2,-,-,BUILDING,K013
+Existing condensing oil boiler; BUILDING,SUPPLY_HEATING_AS6,BO9,-,-,BUILDING,K013
+electrical boiler; BUILDING,SUPPLY_HEATING_AS7,BO5,-,-,BUILDING,K013
+Air-water floor-heating heat pump; BUILDING,SUPPLY_HEATING_AS8,HP3,-,-,BUILDING,K013
+Air-water floor heat pump; BUILDING,SUPPLY_HEATING_AS9,HP4,-,-,BUILDING,K013
+Air-water radiator heat pump; BUILDING,SUPPLY_HEATING_AS10,HP5,-,-,BUILDING,K013
+Air-water radiator heat pump; BUILDING,SUPPLY_HEATING_AS11,HP6,-,-,BUILDING,K013
+Air-air HP7 warm-air surrogate; paired AC3; BUILDING,SUPPLY_HEATING_AS12,HP7,-,-,BUILDING,K013
+Air-air HP8 warm-air surrogate; paired AC4; BUILDING,SUPPLY_HEATING_AS13,HP8,-,-,BUILDING,K013

@@ -1,0 +1,4 @@
+description,code,U_base,GHG_floor_kgCO2m2,GHG_biogenic_floor_kgCO2m2,Service_Life_floor,reference
+"Internal RC floor 200 mm, plywood 9+12 mm and ceiling; not exterior base",FLOOR_AS1,1.2867,113,0,30,K009;K012
+"Original uninsulated RC base 200 mm, cavity and plywood 9+12 mm",FLOOR_AS2,1.5474,248,0,60,K009;K012
+"Original insulated RC base 200 mm, XPS 45 mm; recent RC technical proxy",FLOOR_AS3,0.4921,315,0,60,K009;K012

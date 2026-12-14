@@ -1,0 +1,18 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No cooling supply,SUPPLY_COOLING_AS0,-,-,-,NONE,K007;K011
+Building non-ducted reversible DX cooling; AC3,SUPPLY_COOLING_AS1,AC3,-,-,BUILDING,K007;K011
+Building non-ducted reversible DX cooling; AC4,SUPPLY_COOLING_AS2,AC4,-,-,BUILDING,K007;K011
+Building ducted reversible DX cooling; AC6,SUPPLY_COOLING_AS3,AC6,-,-,BUILDING,K007;K011
+Building ducted reversible DX cooling; AC5,SUPPLY_COOLING_AS4,AC5,-,-,BUILDING,K007;K011
+Building air-cooled chilled water; rated COP proxy; CH3,SUPPLY_COOLING_AS5,CH3,-,-,BUILDING,K007;K011
+Building air-cooled chilled water; rated COP proxy; CH4,SUPPLY_COOLING_AS6,CH4,-,-,BUILDING,K007;K011
+Building water-cooled chilled water; rated COP proxy; CH5 with CT1,SUPPLY_COOLING_AS7,CH5,-,CT1,BUILDING,K007;K011
+Building water-cooled chilled water; rated COP proxy; CH6 with CT2,SUPPLY_COOLING_AS8,CH6,-,CT2,BUILDING,K007;K011
+Building cs service; AC7; declared representative performance proxy,SUPPLY_COOLING_AS9,AC7,-,-,BUILDING,K007;K011;K022
+Building cs service; AC8; declared representative performance proxy,SUPPLY_COOLING_AS10,AC8,-,-,BUILDING,K007;K011;K022
+Building cooling; AC9; documented performance and service boundary,SUPPLY_COOLING_AS11,AC9,-,-,BUILDING,K007;K011;K022;K023
+Building cooling; AC10; documented performance and service boundary,SUPPLY_COOLING_AS12,AC10,-,-,BUILDING,K007;K011;K022;K023
+Building cooling; AC11; documented performance and service boundary,SUPPLY_COOLING_AS13,AC11,-,-,BUILDING,K007;K011;K022;K023
+Building cooling; CH7; documented performance and service boundary,SUPPLY_COOLING_AS14,CH7,-,-,BUILDING,K007;K011;K023
+Building cooling; CH8; documented performance and service boundary,SUPPLY_COOLING_AS15,CH8,-,-,BUILDING,K007;K011;K023
+Building cooling; CH9; documented performance and service boundary,SUPPLY_COOLING_AS16,CH9,-,-,BUILDING,K007;K011;K023

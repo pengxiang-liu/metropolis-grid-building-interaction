@@ -1,0 +1,11 @@
+description,code,class_cs,convection_cs,Qcsmax_Wm2,dTcs_C,Tscs0_ahu_C,dTcs0_ahu_C,Tc_sup_air_ahu_C,Tscs0_aru_C,dTcs0_aru_C,Tc_sup_air_aru_C,Tscs0_scu_C,dTcs0_scu_C,reference
+No installed space-cooling terminal,HVAC_COOLING_AS0,NONE,0.0,0,0.0,,,,,,,,,K009;K013
+DECENTRALIZED_AC; 18 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS1,DECENTRALIZED_AC,1.0,150,0.7,,,,6.5,9.0,18,,,K009;K013;K026
+"Updated room/VRF DX cooling surrogate; air 16 C, virtual coil 6.5/15.5 C",HVAC_COOLING_AS2,DECENTRALIZED_AC,1.0,150,0.7,,,,6.5,9.0,16.0,,,K009;K013
+"Recirculating fan coil chilled water 7/14 C, air 16 C; CH4",HVAC_COOLING_AS3,DECENTRALIZED_AC,1.0,150,0.7,,,,7,7,16.0,,,K009;K013
+"Recirculating fan coil chilled water 7/12 C, air 16 C; CH3",HVAC_COOLING_AS4,DECENTRALIZED_AC,1.0,150,0.7,,,,7,5,16.0,,,K009;K013
+"Room/VRF DX terminal; 310 W/m2 sensible model ceiling; original coil, control and fan boundary",HVAC_COOLING_AS5,DECENTRALIZED_AC,1.0,310,0.7,,,,6.5,9.0,16.0,,,K009;K013;K023;K026
+DECENTRALIZED_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS6,DECENTRALIZED_AC,1.0,150,0.7,,,,6.5,5,13,,,K009;K013;K026
+DECENTRALIZED_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS7,DECENTRALIZED_AC,1.0,310,0.7,,,,6.5,5,13,,,K009;K013;K023;K026
+"Central AHU/ARU chilled water 7/14 C, air 16 C; CH4",HVAC_COOLING_AS8,CENTRAL_AC,1.0,500,0.5,7,7,16,7,7,16,,,K009;K013
+"Central AHU/ARU chilled water 7/12 C, air 16 C; CH3",HVAC_COOLING_AS9,CENTRAL_AC,1.0,500,0.5,7,5,16,7,5,16,,,K009;K013

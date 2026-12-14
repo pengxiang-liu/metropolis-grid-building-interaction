@@ -1,0 +1,10 @@
+description,code,class_hs,convection_hs,Qhsmax_Wm2,dThs_C,Tshs0_ahu_C,dThs0_ahu_C,Th_sup_air_ahu_C,Tshs0_aru_C,dThs0_aru_C,Th_sup_air_aru_C,Tshs0_shu_C,dThs0_shu_C,reference
+No space-heating service,HVAC_HEATING_AS0,NONE,0,0,0,,,,,,,,,K008;K012
+Retained radiator 90/70 C; high-temperature hydronic system,HVAC_HEATING_AS1,RADIATOR,1,500,0.15,,,,,,,90,20,K008;K012
+Retained or updated radiator 70/55 C; compatible with <=74 C boiler,HVAC_HEATING_AS2,RADIATOR,1,500,-0.1,,,,,,,70,15,K008;K012
+Low-temperature radiator 50/30 C test-point option; BO10 at declared part load,HVAC_HEATING_AS3,RADIATOR,1,500,-0.1,,,,,,,50,20,K008;K012
+Air-air heating via CENTRAL_AC; virtual 45/35 C coils; 36 C supply air,HVAC_HEATING_AS4,CENTRAL_AC,1,500,-1.1,45,10,20,45,10,36,,,K008;K012
+Low-temperature hydronic fan coil; 35/30 C water; 28 C recirculation air,HVAC_HEATING_AS5,CENTRAL_AC,1,500,-1.1,35,5,20,35,5,28,,,K022
+Hydronic warm-air coil 45/35 C; 36 C supply air; positive coil approach,HVAC_HEATING_AS6,CENTRAL_AC,1,500,-1.1,45,10,36,45,10,36,,,K008;K012
+Hydronic floor heating 40/35 C; low-temperature terminal,HVAC_HEATING_AS7,FLOOR_HEATING,0.5,150,-0.9,,,,,,,40,5,K008;K012
+Sized low-temperature floor terminal; 35/30 C water; HP3-compatible design,HVAC_HEATING_AS8,FLOOR_HEATING,0.5,150,-0.9,,,,,,,35,5,K022

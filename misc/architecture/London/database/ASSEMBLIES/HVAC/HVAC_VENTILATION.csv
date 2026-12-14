@@ -1,0 +1,4 @@
+description,code,MECH_VENT,WIN_VENT,HEAT_REC,NIGHT_FLSH,ECONOMIZER,reference
+Window/background natural ventilation; no night flushing or economizer,HVAC_VENTILATION_AS1,False,True,False,False,False,K007;K012
+"Balanced mechanical fresh air, no heat recovery, night flushing or economizer",HVAC_VENTILATION_AS2,True,False,False,False,False,K007;K012
+Balanced mechanical fresh air with heat recovery; no night flushing or economizer,HVAC_VENTILATION_AS3,True,False,True,False,False,K007;K012

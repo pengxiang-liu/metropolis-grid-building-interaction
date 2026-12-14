@@ -1,0 +1,11 @@
+description,code,U_wall,a_wall,e_wall,r_wall,GHG_wall_kgCO2m2,GHG_biogenic_wall_kgCO2m2,Service_Life_wall,reference
+RES/COM uninsulated solid brick 220 mm; historic masonry or infill; original rendered face,WALL_AS1,2.5,0.3,0.84,0.7,112,0.0,30,K009;K021
+RES/COM postwar concrete 200 mm; original uninsulated rendered face,WALL_AS2,2.5,0.3,0.84,0.7,112,0.0,30,K009
+RES/COM pre-1920 cut limestone 500 mm; original uninsulated rendered face,WALL_AS3,2.05,0.3,0.84,0.7,112,0.0,30,K009
+RES/COM interwar solid brick 330 mm; original uninsulated painted render,WALL_AS4,2.0417,0.3,0.84,0.7,112,0.0,30,K009
+"RES/COM 1975-1989 150 mm block; original 50 mm insulation, rendered face",WALL_AS5,0.6061,0.3,0.84,0.7,112,0.0,30,K009
+"RES/COM 1990-1999 200 mm concrete; original 80 mm insulation, rendered face",WALL_AS6,0.4167,0.3,0.84,0.7,112,0.0,30,K009
+"RES/COM 2000-2009 200 mm concrete; original 100 mm insulation, rendered face",WALL_AS7,0.3448,0.3,0.84,0.7,112,0.0,30,K009
+"RES/COM 2010-2019 200 mm concrete; original 140 mm insulation, rendered face",WALL_AS8,0.2564,0.3,0.84,0.7,112,0.0,30,K009
+"RES/COM 2020-2025 200 mm concrete; original 160 mm insulation, rendered face",WALL_AS9,0.2273,0.3,0.84,0.7,112,0.0,30,K009
+"Internal brick partition; reference, separate from external-wall comparison",WALL_AS10,3.2,0.6,0.95,0.4,34,0.0,30,K009

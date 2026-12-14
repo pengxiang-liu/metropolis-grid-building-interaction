@@ -63,12 +63,13 @@ def main(config, args):
         # export the imagery
         if num_workers <= 1:
             for cmd in tqdm(cmd_group):
-                subprocess.run(cmd, shell = False)
+                subprocess.run(cmd, shell = False, check = True)
         else:
             with ProcessPoolExecutor(max_workers = num_workers) as e:
-                f = [e.submit(subprocess.run, cmd) for cmd in cmd_group]
-                for _ in tqdm(as_completed(f), total = len(f)):
-                    pass
+                f = [e.submit(subprocess.run, cmd, check = True)
+                     for cmd in cmd_group]
+                for future in tqdm(as_completed(f), total = len(f)):
+                    future.result()
 
 
 # ----------------------------------------------------------------------- #
@@ -97,14 +98,14 @@ def parse_option(config):
                         help = "city name")
     parser.add_argument("--spacing", type = int, default = 1000,
                         help = "H/V spacing of each cell in meters")
-    parser.add_argument("--ppm", type = int, default = 2,
+    parser.add_argument("--ppm", type = int, default = 3,
                         help = "pixel per meter")
     parser.add_argument("--batch_size", type = int, default = 32,
                         help = "batch size for processing")
-    parser.add_argument("--num_workers", type = int, default = 4,
+    parser.add_argument("--num_workers", type = int, default = 8,
                         help = "number of workers for parallel processing")
     parser.add_argument("--map_service", type = str, nargs = "+", 
-                        default = ["ESRI"],
+                        default = ["ESRI", "Google"],
                         help = "map service provider")
 
     # parse the arguments and return

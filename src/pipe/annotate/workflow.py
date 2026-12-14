@@ -20,6 +20,7 @@ import json
 import numpy as np
 import pandas as pd
 
+from tqdm import tqdm
 from prediction.train_network import *
 from prediction.infer_architecture import *
 from prediction.infer_geometry import *
@@ -61,26 +62,90 @@ def annotate_building_attribute(config, args, overwrite = True):
 # train backbone
 def predict_building_parameters(config, args, uid_collection):
 
-    # get the arguments
-    city = args.city
+    # set the path
+    fp_dir = os.path.join(config.get("path", "data"), args.city)
+    fp_ckp = os.path.join(fp_dir, "annotation", "checkpoints")
+    fp_sel = os.path.join(fp_ckp, "selection.json")
+    if not os.path.exists(fp_ckp):
+        os.makedirs(fp_ckp)
 
-    # training pipeline
-    cfgs = [
-        f"resnet-metropolis_{city.lower()}_ut",
-        f"resnet-metropolis_{city.lower()}_cy",
-        f"resnet-metropolis_{city.lower()}_ht",
-        f"vae-metropolis_{city.lower()}_fp"
-    ]
-    # pre-train backbone for each configuration
-    for i in cfgs:
-        run_training_script(config, args, i)
+    # training pipeline for satellite imagery
+    for task in ["ut", "cy", "ht"]:
+        for mps in args.map_services:
+            run_training_on_satellite(config, args, task, mps)
+    # training pipeline for footprint imagery
+    for task in ["fp"]:
+        for mps in args.map_features:
+            run_training_on_footprint(config, args, task, mps)
+
+    # select imagery for inference and downstream workflows
+    selection = {
+        "map_service": select_map_service(config, args),
+        "map_feature": select_map_feature(config, args)
+    }
+    with open(fp_sel, "w") as f:
+        json.dump(selection, f, indent = 4)
     
     # infer the architecture parameters
-    infer_use_type(config, args, resnet50, uid_collection)
-    infer_construction_year(config, args, resnet50, uid_collection)
-    infer_height(config, args, resnet50, uid_collection)
+    mps = selection["map_service"]
+    infer_use_type(config, args, create_model, uid_collection, mps)
+    infer_construction_year(config, args, create_model, uid_collection, mps)
+    infer_height(config, args, create_model, uid_collection, mps)
+
     # infer footprint features
-    infer_footprint_feature(config, args, vanilla_vae, uid_collection)
+    mps = selection["map_feature"]
+    infer_footprint_feature(config, args, create_model, uid_collection, mps)
+
+
+# ----------------------------------------------------------------------- #
+# select the satellite imagery source
+def select_map_service(config, args):
+
+    # get the arguments
+    city = args.city
+    # set the path
+    fp_dir = os.path.join(config.get("path", "data"), city)
+    fp_ckp = os.path.join(fp_dir, "annotation", "checkpoints")
+
+    # get the best validation results
+    data = []
+    for task in ["ut", "cy", "ht"]:
+        network = args.models[task]["network"]
+        name = "MAE" if task == "ht" else "macro_f1"
+        vals = []
+        for mps in args.map_services:
+            fp_log = os.path.join(fp_ckp, f"{network}-{city.lower()}-{task}",
+                                  mps, "latest", "log.txt")
+            with open(fp_log, "r") as f:
+                lines = f.readlines()
+            result = []
+            for line in lines:
+                if not line.startswith("[epoch: "):
+                    continue
+                v = float(line.split(f"{name}: ", 1)[1].split()[0])
+                result.append(v)
+            vals.append(min(result) if task == "ht" else max(result))
+
+        # normalize the results relative to the best source
+        vals = np.array(vals)
+        if task == "ht":
+            best = np.min(vals)
+            vals = (vals == 0).astype(float) if best == 0 else best / vals
+        else:
+            best = np.max(vals)
+            vals = np.ones(len(vals)) if best == 0 else vals / best
+        data.append(vals)
+
+    # select the source with the highest average score
+    score = np.mean(data, axis = 0)
+    return args.map_services[int(np.argmax(score))]
+
+
+# ----------------------------------------------------------------------- #
+# select the footprint map feature
+def select_map_feature(config, args):
+    # TODO: Compare the trained footprint map features.
+    return args.map_features[0]
 
 
 # ----------------------------------------------------------------------- #
@@ -104,7 +169,7 @@ def merge_information(config, args, uid_collection):
     fp_dmp = os.path.join(fp_dir, "annotation")
     fp_pre = os.path.join(fp_dmp, "prediction")
     fp_inq = os.path.join(fp_dmp, "inquiry")
-    fp_out = os.path.join(fp_dmp, "parameters.json")
+    fp_out = os.path.join(fp_dmp, "parameter.json")
     for f in [fp_dmp]:
         if not os.path.exists(f):
             os.makedirs(f)
@@ -168,9 +233,6 @@ def merge_information(config, args, uid_collection):
             guess = para["predict"][k][uid][k]
             truth = para["inquire"]["original"][uid][k]
             value = truth if truth != "unknown" else guess
-            if isinstance(value, str):
-                if any([value.startswith(x) for x in ["#", "~"]]):
-                    value = value[1:]
             data[uid][k] = str(np.max((np.round(float(value) / 3) * 3, 3)))
         # footprint
         for k in ["footprint"]:
@@ -191,8 +253,6 @@ def merge_information(config, args, uid_collection):
                 else:
                     guess = para["predict"][v][uid][v]
                     truth = para["inquire"]["original"][uid][v]
-                    if any([truth.startswith(x) for x in ["#", "~"]]):
-                        truth = truth[1:]
                     truth = float(truth)
                     value.append(round(abs(guess - truth) / truth, 3))
             data[uid][k] = str(value)
@@ -210,13 +270,22 @@ def parse_option(config):
     parser = argparse.ArgumentParser(description = "Argument Parser")
     parser.add_argument("--city", type = str, default = "Hong_Kong",
                         help = "city name")
-    parser.add_argument("--map_service", type = str, default = "ESRI",
-                        help = "map service provider")
-    parser.add_argument("--map_feature", type = str, default = "building",
-                        help = "map feature provider")
+    parser.add_argument("--map_services", type = str, nargs = "+",
+                        default = ["ESRI", "Google"],
+                        help = "map service providers")
+    parser.add_argument("--map_features", type = str, nargs = "+",
+                        default = ["building"],
+                        help = "footprint map features")
     
     # parse the arguments and return
     args = parser.parse_args()
+    # set the task models (None uses the default backbone)
+    args.models = {
+        "cy": {"network": "swin", "backbone": None},
+        "ut": {"network": "swin", "backbone": None},
+        "ht": {"network": "swin", "backbone": None},
+        "fp": {"network": "vae", "backbone": None}
+    }
     return args
 
 
@@ -237,10 +306,7 @@ if __name__ == "__main__":
     # modify system path
     sys.path.append(os.path.join(config.get("path", "src"), "module"))
     import deepvision
-    from deepvision.network import resnet50, vanilla_vae
-
-    # seed
-    random.seed(0)
+    from deepvision.network import create_model
 
     # main function
     annotate_building_attribute(config, args)

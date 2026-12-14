@@ -1,0 +1,4 @@
+no.,fuel,rated net capacity (MW),variable generation cost (2025 USD/MWh),start-up cost (2025 USD/start),shut-down cost (2025 USD/shutdown),reference
+1,waste,10,12.269,1342.59,0,K001;K003;K004;K010;K015;K033
+2,waste,25,12.269,3356.47,0,K001;K003;K004;K010;K015;K033
+3,waste,50,12.269,6712.94,0,K001;K003;K004;K010;K015;K033

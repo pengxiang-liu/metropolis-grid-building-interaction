@@ -8,17 +8,20 @@
 # ----------------------------------------------------------------------- #
 
 """
-This script simulates the solar power outputs from the EPW weather data.
+This script simulates solar power outputs from TMY and ERA5 weather data.
 """
 
 import os
 import configparser
 import argparse
 import datetime
+import warnings
+import numpy as np
 import pandas as pd
 
-from sklearn.preprocessing import MinMaxScaler
+from tqdm import tqdm
 from pvlib.iotools import read_epw
+from pvlib.irradiance import dni
 from pvlib.pvsystem import retrieve_sam, PVSystem
 from pvlib.location import Location
 from pvlib.modelchain import ModelChain
@@ -33,15 +36,24 @@ def simulate_pv_output(config, args):
     city = args.city
     # set the path
     fp_dir = os.path.join(config.get("path", "data"), city)
-    fp_epw = os.path.join(fp_dir, "collection", "weather", f"{city} (TMY).epw")
+    fp_epw = os.path.join(fp_dir, "collection", "weather", f"{city}.epw")
+    fp_era = os.path.join(fp_dir, "collection", "weather", "era5")
     fp_dmp = os.path.join(fp_dir, "preparation", "renewable")
     fp_out = os.path.join(fp_dmp, "output_of_pv.csv")
     for f in [fp_dmp]:
         if not os.path.exists(f):
             os.makedirs(f)
+    columns = ["TMY"] + [str(y) for y in range(2011, 2026)]
+    tmy = None
     if os.path.exists(fp_out):
-        print("Simulated solar panel output already exists")
-        return
+        existing = pd.read_csv(fp_out, index_col = 0)
+        if (list(existing.columns) == columns and len(existing) == 8760
+                and np.isfinite(existing.to_numpy()).all()):
+            print("Simulated solar panel output already exists")
+            return
+        name = "TMY" if "TMY" in existing.columns else "output (p.u.)"
+        tmy = existing[name].copy()
+        tmy.index = pd.to_datetime(tmy.index)
     
     # read the meta
     data, meta = read_epw(fp_epw)
@@ -81,28 +93,66 @@ def simulate_pv_output(config, args):
         albedo = albedo
     )
 
-    # create the ModelChain
-    mc = ModelChain(
-        system, location, aoi_model = "physical", spectral_model = "no_loss"
-    )
-    # run the model
-    mc.run_model(weather)
-    # extract the AC power output
-    power_output = mc.results.ac
-
-    # min-max scaling
-    scaler = MinMaxScaler()
-    power_scaler = pd.DataFrame(
-        scaler.fit_transform(power_output.values.reshape(-1, 1)), 
-        index = power_output.index
-    )
-
-    # modify the dataframe
-    power_scaler.columns = ["output (p.u.)"]
-    power_scaler = power_scaler.round(4)
+    # simulate each weather year, retaining the existing TMY results
+    rated_power = inverter_parameters["Paco"]
+    power_scaler = pd.DataFrame()
+    for name in tqdm(columns, desc = "Simulating PV output"):
+        if name == "TMY" and tmy is not None:
+            power_output = tmy.copy()
+        else:
+            if name != "TMY":
+                fp_csv = os.path.join(fp_era, f"{city}_{name}.csv")
+                weather, location = era5_to_weather(fp_csv, meta)
+            mc = ModelChain(
+                system, location, aoi_model = "physical",
+                spectral_model = "no_loss"
+            )
+            with warnings.catch_warnings():
+                # Zero irradiance can cause harmless 0/0 in MPP optimization.
+                warnings.filterwarnings(
+                    "ignore",
+                    message = r"^invalid value encountered in divide$",
+                    category = RuntimeWarning,
+                    module = r"^scipy\.optimize\._chandrupatla$"
+                )
+                mc.run_model(weather)
+            power_output = (mc.results.ac / rated_power).clip(lower = 0,
+                                                             upper = 1)
+            if name != "TMY":
+                power_output.index -= pd.Timedelta(minutes = 30)
+        # align all years by local month, day and hour, omitting leap day
+        power_output = power_output.loc[~((power_output.index.month == 2)
+                                         & (power_output.index.day == 29))]
+        power_output.index = [t.replace(year = 2025) for t in power_output.index]
+        power_scaler[name] = power_output.sort_index()
 
     # save the results
-    power_scaler.to_csv(fp_out, header = ["output (p.u.)"], index = True)
+    if (power_scaler.shape != (8760, 16)
+            or not np.isfinite(power_scaler.to_numpy()).all()):
+        raise ValueError(f"Incomplete solar panel output: {city}.")
+    power_scaler.round(4).to_csv(fp_out + ".part", index_label = "time")
+    os.replace(fp_out + ".part", fp_out)
+
+
+# ----------------------------------------------------------------------- #
+# convert local ERA5 data to pvlib weather at the hourly midpoint
+def era5_to_weather(fp_csv, meta):
+
+    data = pd.read_csv(fp_csv, index_col = 0)
+    data.index = pd.to_datetime(data.index) + pd.Timedelta(minutes = 30)
+    location = Location(data["latitude"].iloc[0], data["longitude"].iloc[0],
+                        meta["TZ"], meta["altitude"])
+    solar_position = location.get_solarposition(data.index)
+    weather = pd.DataFrame(index = data.index)
+    weather["ghi"] = (data["ssrd"] / 3600).clip(lower = 0)
+    direct = (data["fdir"] / 3600).clip(lower = 0, upper = weather["ghi"])
+    weather["dhi"] = weather["ghi"] - direct
+    weather["dni"] = dni(weather["ghi"], weather["dhi"],
+                         solar_position["zenith"]).fillna(0)
+    weather.loc[solar_position["zenith"] >= 90, ["ghi", "dhi", "dni"]] = 0
+    weather["temp_air"] = data["t2m"] - 273.15
+    weather["wind_speed"] = np.hypot(data["u10"], data["v10"])
+    return weather, location
 
 
 # ----------------------------------------------------------------------- #

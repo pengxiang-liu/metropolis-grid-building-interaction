@@ -1,0 +1,16 @@
+description,code,U_roof,a_roof,e_roof,r_roof,GHG_roof_kgCO2m2,GHG_biogenic_roof_kgCO2m2,Service_Life_roof,reference
+"RES pitched tile/timber roof, 0 mm original loft wool; pre-1967 original uninsulated",ROOF_AS1,2.3,0.55,0.91,0.45,112,0,60,K007;K009
+"COM flat concrete deck 150 mm, 0 mm original wool design proxy; pre-1976",ROOF_AS2,2.3,0.6,0.94,0.4,112,0,60,K007;K009
+"RES pitched tile/timber roof, 25 mm original loft wool; 1967-1975 reference",ROOF_AS3,1.0,0.55,0.91,0.45,112,0,60,K007;K009
+"RES pitched tile/timber roof, 50 mm original loft wool; 1976-1982 reference",ROOF_AS4,0.68,0.55,0.91,0.45,112,0,60,K007;K009
+"COM flat concrete deck 150 mm, 50 mm original wool design proxy; 1976-1989",ROOF_AS5,0.5367,0.6,0.94,0.4,112,0,60,K007;K009
+"RES pitched tile/timber roof, 100 mm original loft wool; 1983-1990 reference",ROOF_AS6,0.4,0.55,0.91,0.45,112,0,60,K007;K009
+"COM flat concrete deck 150 mm, 75 mm original wool design proxy; 1990-1994",ROOF_AS7,0.388,0.6,0.94,0.4,112,0,60,K007;K009
+"COM flat concrete deck 150 mm, 100 mm original wool design proxy; 1995-2001",ROOF_AS8,0.3038,0.6,0.94,0.4,112,0,60,K007;K009
+"RES pitched tile/timber roof, 150 mm original loft wool; 1991-1995 reference",ROOF_AS9,0.3,0.55,0.91,0.45,112,0,60,K007;K009
+"RES pitched tile/timber roof, 170 mm original loft wool; 1996-2002 reference",ROOF_AS10,0.26,0.55,0.91,0.45,112,0,60,K007;K009
+"COM flat concrete deck 150 mm, 150 mm original wool design proxy; 2002-2009",ROOF_AS11,0.2118,0.6,0.94,0.4,112,0,60,K007;K009
+"COM flat concrete deck 150 mm, 200 mm original wool design proxy; 2010-2022",ROOF_AS12,0.1626,0.6,0.94,0.4,112,0,60,K007;K009
+"RES pitched tile/timber roof, 270 mm original loft wool; 2003-2022 reference",ROOF_AS13,0.16,0.55,0.91,0.45,112,0,60,K007;K009
+"RES pitched tile/timber roof, 300 mm original loft wool; 2023-2025 reference",ROOF_AS14,0.14,0.55,0.91,0.45,112,0,60,K007;K009
+"COM flat concrete deck 150 mm, 240 mm original wool design proxy; 2023-2025",ROOF_AS15,0.1371,0.6,0.94,0.4,112,0,60,K007;K009

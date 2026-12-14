@@ -1,0 +1,25 @@
+structure:
+  source:
+    city: '{city}'
+    profile_ut: misc/standardization/use_type.csv
+    profile_cy: misc/standardization/construction_year.csv
+  target:
+    annot_dir: data/{city}/estimation/expertise/dataset
+    usage_dir: data/{city}/estimation/expertise/demand
+    refer_dir: data/{city}/estimation/expertise/expert
+    image_dir: data/{city}/preparation/imagery/satellite/{map_service}
+    shape_dir: data/{city}/preparation/imagery/footprint/{map_feature}
+transforms_train:
+  cvt_to_tensor:
+    method: to_tensor
+  resize:
+    size: 256
+    interpolation: bilinear
+  normalize: false
+transforms_valid:
+  cvt_to_tensor:
+    method: to_tensor
+  resize:
+    size: 256
+    interpolation: bilinear
+  normalize: false

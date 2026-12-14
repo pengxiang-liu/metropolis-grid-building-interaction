@@ -1,0 +1,10 @@
+description,code,U_wall,a_wall,e_wall,r_wall,GHG_wall_kgCO2m2,GHG_biogenic_wall_kgCO2m2,Service_Life_wall,reference
+Original 200 mm RC wall; no board insulation,WALL_AS1,3.2472,0.6,0.95,0.4,112,0,30,K008;K009
+Original 240 mm brick wall; no board insulation,WALL_AS2,2.0437,0.3,0.84,0.7,112,0,30,K008;K009
+Original 370 mm brick wall; no board insulation,WALL_AS3,1.5389,0.3,0.84,0.7,112,0,30,K008;K009
+Original 200 mm RC wall + 30 mm EPS; mean-U proxy,WALL_AS4,1.0921,0.6,0.95,0.4,112,0,30,K008;K009
+Original 200 mm AAC wall; no board insulation,WALL_AS5,1.0866,0.6,0.95,0.4,112,0,30,K008;K009
+Original 200 mm RC wall + 45 mm EPS; mean-U proxy,WALL_AS6,0.8107,0.6,0.95,0.4,112,0,30,K008;K009
+Original 200 mm RC wall + 60 mm EPS; mean-U proxy,WALL_AS7,0.6446,0.6,0.95,0.4,112,0,30,K008;K009
+Original 200 mm RC wall + 80 mm EPS; mean-U proxy,WALL_AS8,0.5063,0.6,0.95,0.4,112,0,30,K008;K009
+Internal brick partition; reference U; separate from external-wall ranking,WALL_AS9,3.2,0.6,0.95,0.4,34,0,30,K008;K009

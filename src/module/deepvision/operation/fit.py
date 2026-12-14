@@ -1,6 +1,6 @@
 # ----------------------------------------------------------------------- #
 # MIT license
-# Copyright (c) 2026, 
+# Copyright (c) 2026,
 # Data Analytics and Computational Intelligence (DACI) Laboratory,
 # Department of Data Science, College of Computing,
 # City University of Hong Kong,
@@ -18,9 +18,24 @@ from .metric import *
 
 
 # ----------------------------------------------------------------------- #
-# train one epoch for segmentation task
+# train the model for one epoch
 def train_one_epoch(cfg, model, optimizer, data_loader, epoch, 
                     lr_scheduler, scaler = None, loss_func = None):
+    """
+    Train the model for one epoch.
+    Args:
+    - cfg (dict): Device, logging and model update settings.
+    - model (torch.nn.Module): Model to train.
+    - optimizer (torch.optim.Optimizer): Parameter optimizer.
+    - data_loader (DataLoader): Training batches.
+    - epoch (int): Current epoch index.
+    - lr_scheduler: Learning rate scheduler stepped after each batch.
+    - scaler (torch.amp.GradScaler or None): Mixed precision gradient
+      scaler.
+    - loss_func (callable): Loss function accepting outputs and labels.
+    Returns:
+    - tuple[float, float]: Average batch loss and final learning rate.
+    """
     # local config
     device = cfg["basic"]["device"]
     print_freq = cfg["log"]["print_freq"]
@@ -41,12 +56,8 @@ def train_one_epoch(cfg, model, optimizer, data_loader, epoch,
         inputs = move_to_device(inputs, device)
         labels = move_to_device(labels, device)
         with torch.amp.autocast("cuda", enabled = scaler is not None):
-            if cfg["basic"]["task"] == "detection":
-                loss_dict = model(inputs, labels)
-                loss = sum(loss for loss in loss_dict.values())
-            else:
-                outputs = model(inputs)
-                loss = loss_func(outputs, labels)
+            outputs = model(inputs)
+            loss = loss_func(outputs, labels)
         # update the model
         optimizer.zero_grad()
         if scaler is not None:
@@ -68,6 +79,15 @@ def train_one_epoch(cfg, model, optimizer, data_loader, epoch,
 # ----------------------------------------------------------------------- #
 # validate the model
 def validate(cfg, model, data_loader):
+    """
+    Evaluate the model with the configured metrics.
+    Args:
+    - cfg (dict): Device, metric and logging settings.
+    - model (torch.nn.Module): Model to evaluate.
+    - data_loader (DataLoader): Validation batches.
+    Returns:
+    - dict: Metric objects updated with validation predictions.
+    """
     # local config
     metric = cfg["metric"]
     device = cfg["basic"]["device"]
@@ -85,20 +105,17 @@ def validate(cfg, model, data_loader):
         ):
             inputs = move_to_device(inputs, device)
             labels = move_to_device(labels, device)
-            outputs = model(inputs)
+            if "metropolis_es" in cfg["dataset"]:
+                outputs = model.infer_modes(inputs, {"typical": model.refer})
+                outputs["es"] = outputs["es"]["typical"]
+            else:
+                outputs = model(inputs)
             # get the decode outputs if necessary
             if isinstance(outputs, dict) and "decode" in outputs:
                 outputs = outputs["decode"]
             # update the metric
             for i in metric:
                 metric_group[i].update(outputs, labels)
-        for i in metric:
-            if hasattr(metric_group[i], "reduce_from_all_processes"):
-                metric_group[i].reduce_from_all_processes()
-            if hasattr(metric_group[i], "gather_from_all_processes"):
-                metric_group[i].gather_from_all_processes()
-            if hasattr(metric_group[i], "synchronize_between_processes"):
-                metric_group[i].synchronize_between_processes()
     # return the metric group
     return metric_group
 
@@ -106,6 +123,15 @@ def validate(cfg, model, data_loader):
 # ----------------------------------------------------------------------- #
 # update model parameters
 def update_model_parameters(model, cfg, epoch):
+    """
+    Apply attribute callbacks and freeze model parts.
+    Args:
+    - model (torch.nn.Module): Model to update.
+    - cfg (dict): Callback ranges, epoch count and freeze settings.
+    - epoch (int): Current epoch index.
+    Returns:
+    - torch.nn.Module: Updated model.
+    """
 
     # change attribute values
     if "callbacks" in cfg["network"]:
@@ -129,6 +155,16 @@ def update_model_parameters(model, cfg, epoch):
 # ----------------------------------------------------------------------- #
 # move the data to the device
 def move_to_device(data, device):
+    """
+    Move tensors in nested dictionaries or lists to a device.
+    Args:
+    - data (torch.Tensor, dict or list): Tensor data to move.
+    - device (str or torch.device): Destination device.
+    Returns:
+    - torch.Tensor, dict or list: Data on the requested device.
+    Raises:
+    - ValueError: A value is not a tensor, dictionary or list.
+    """
     if torch.is_tensor(data):
         data = data.to(device)
     else:

@@ -1,0 +1,8 @@
+description,code,class_cs,convection_cs,Qcsmax_Wm2,dTcs_C,Tscs0_ahu_C,dTcs0_ahu_C,Tc_sup_air_ahu_C,Tscs0_aru_C,dTcs0_aru_C,Tc_sup_air_aru_C,Tscs0_scu_C,dTcs0_scu_C,reference
+No space-cooling terminal,HVAC_COOLING_AS0,NONE,0.0,0,0.0,,,,,,,,,K011
+DECENTRALIZED_AC; 17.5 C design air; avoids zero-delta-T at 18 C season transition,HVAC_COOLING_AS1,DECENTRALIZED_AC,1.0,150,0.7,,,,7.5,7.0,17.5,,,K011;K023;K024
+"Room/window or split DX cooling; virtual 7.5/14.5 C coil, 16 C supply air",HVAC_COOLING_AS2,DECENTRALIZED_AC,1.0,150,0.7,,,,7.5,7.0,16.0,,,K011
+DECENTRALIZED_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS3,DECENTRALIZED_AC,1.0,150,0.7,,,,7.5,5,13,,,K011;K023
+CENTRAL_AC; 18 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS4,CENTRAL_AC,1.0,500,0.5,7.5,7.0,18,7.5,7.0,18,,,K011;K023
+"Central chilled-water air terminal; 7.5/14.5 C water, 16 C air; mechanical fresh air",HVAC_COOLING_AS5,CENTRAL_AC,1.0,500,0.5,7.5,7.0,16.0,7.5,7.0,16.0,,,K011
+CENTRAL_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS6,CENTRAL_AC,1.0,500,0.5,7.5,5,13,7.5,5,13,,,K011;K023

@@ -34,10 +34,10 @@ def prepare_cleaned_data(config, args, overwrite = True):
     # run the preparation pipeline
     prepare_geopackage(config, args)
     prepare_parameter(config, args)
+    prepare_imagery(config, args)
     prepare_architecture(config, args)
     prepare_projection(config, args)
     prepare_category(config, args)
-    prepare_imagery(config, args)
     prepare_dataset(config, args)
     prepare_renewable(config, args)
     prepare_prototype(config, args)
@@ -80,12 +80,28 @@ def prepare_parameter(config, args, out = "parameter"):
 
 
 # ----------------------------------------------------------------------- #
+# prepare imagery
+def prepare_imagery(config, args, out = "imagery"):
+    print("=" * 80, f"\nPreparing {out} ...")
+    # run the script pipeline
+    script_pipeline = {
+        "set_metadata": "venv",
+        "export_footprint": "venv",
+        "export_satellite": "venv",
+    }
+    for i, (script, interp) in enumerate(script_pipeline.items()):
+        print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
+        run(config, args, f"/{out}/{script}.py", interp,
+            img_shape = args.img_shape)
+
+
+# ----------------------------------------------------------------------- #
 # prepare architecture
 def prepare_architecture(config, args, out = "architecture"):
     print("=" * 80, f"\nPreparing {out} ...")
     # run the script pipeline
     script_pipeline = {
-        "define_architecture": "default",
+        "define_architecture": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -98,9 +114,9 @@ def prepare_projection(config, args, out = "projection"):
     print("=" * 80, f"\nPreparing {out} ...")
     # run the script pipeline
     script_pipeline = {
-        "map_construction_year": "default",
-        "map_height": "default",
-        "map_use_type": "default",
+        "map_construction_year": "venv",
+        "map_height": "venv",
+        "map_use_type": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -113,23 +129,8 @@ def prepare_category(config, args, out = "category"):
     print("=" * 80, f"\nPreparing {out} ...")
     # run the script pipeline
     script_pipeline = {
-        "categorize_building": "default",
-        "categorize_label": "default",
-    }
-    for i, (script, interp) in enumerate(script_pipeline.items()):
-        print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
-        run(config, args, f"/{out}/{script}.py", interp)
-
-
-# ----------------------------------------------------------------------- #
-# prepare imagery
-def prepare_imagery(config, args, out = "imagery"):
-    print("=" * 80, f"\nPreparing {out} ...")
-    # run the script pipeline
-    script_pipeline = {
-        "set_metadata": "default",
-        "export_footprint": "default",
-        "export_satellite": "default",
+        "categorize_building": "venv",
+        "categorize_label": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -142,8 +143,8 @@ def prepare_dataset(config, args, out = "dataset"):
     print("=" * 80, f"\nPreparing {out} ...")
     # run the script pipeline
     script_pipeline = {
-        "setup_labeled_dataset": "default",
-        "setup_sampled_dataset": "default",
+        "setup_labeled_dataset": "venv",
+        "setup_sampled_dataset": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -156,8 +157,8 @@ def prepare_renewable(config, args, out = "renewable"):
     print("=" * 80, f"\nPreparing {out} ...")
     # run the script pipeline
     script_pipeline = {
-        "sim_wt_output": "default",
-        "sim_pv_output": "default",
+        "sim_wt_output": "venv",
+        "sim_pv_output": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -170,8 +171,9 @@ def prepare_prototype(config, args, out = "prototype"):
     print("=" * 80, f"\nPreparing {out} ...")
     # run the script pipeline
     script_pipeline = {
-        "gen_prototype": "qgis",
-        "sim_prototype": "default",
+        "exp_geodata": "qgis",
+        "gen_prototype": "venv",
+        "sim_prototype": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -184,7 +186,7 @@ def prepare_sampling(config, args, out = "sampling"):
     print("=" * 80, f"\nPreparing {out} ...")
     # run the script pipeline
     script_pipeline = {
-        "sample_label": "default",
+        "sample_label": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -197,13 +199,8 @@ def run(config, args, script, interp, **kwargs):
     # get the path of the current script
     fp = os.path.dirname(os.path.abspath(__file__))
     # match the interpreter
-    match interp:
-        case "default":
-            interpreter = "python"
-        case "qgis":
-            interpreter = config.get("qgis", "interpreter")
-        case _:
-            raise ValueError("Invalid interpreter: {}".format(interp))
+    assert interp in config.options("exec"), f"'{interp}' not found!"
+    interpreter = config.get("exec", interp)
     # construct the command
     cmd =  [interpreter, os.path.join(fp, *script.split('/'))]
     cmd += ['--city', args.city]
@@ -228,6 +225,8 @@ def parse_option(config):
     parser = argparse.ArgumentParser(description = "Argument Parser")
     parser.add_argument("--city", type = str, default = "Hong_Kong",
                         help = "city name")
+    parser.add_argument("--img_shape", type = str, default = "256x256",
+                        help = "image shape")
     
     # parse the arguments and return
     args = parser.parse_args()

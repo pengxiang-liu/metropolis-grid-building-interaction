@@ -1,0 +1,13 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No cooling supply,SUPPLY_COOLING_AS0,-,-,-,NONE,K013
+Non-ducted HR25 cooling; BUILDING,SUPPLY_COOLING_AS1,AC3,-,-,BUILDING,K013
+Non-ducted AY25 cooling; BUILDING,SUPPLY_COOLING_AS2,AC4,-,-,BUILDING,K013
+Air-cooled scroll chiller; BUILDING,SUPPLY_COOLING_AS3,CH3,-,-,BUILDING,K013
+"electrically operated positive displacement, water cooled + CT1; BUILDING",SUPPLY_COOLING_AS4,CH2,-,CT1,BUILDING,K013
+"electrically operated centrifugal, water cooled + CT1; BUILDING",SUPPLY_COOLING_AS5,CH1,-,CT1,BUILDING,K013
+Building cs service; AC5; declared representative performance proxy,SUPPLY_COOLING_AS6,AC5,-,-,BUILDING,K013;K025
+Building cs service; AC6; declared representative performance proxy,SUPPLY_COOLING_AS7,AC6,-,-,BUILDING,K013;K025
+Building cooling; AC7; documented performance and service boundary,SUPPLY_COOLING_AS8,AC7,-,-,BUILDING,K013;K025;K026
+Building cooling; CH4; documented performance and service boundary,SUPPLY_COOLING_AS9,CH4,-,-,BUILDING,K013;K026
+Building cooling; CH5; documented performance and service boundary,SUPPLY_COOLING_AS10,CH5,-,-,BUILDING,K013;K026
+Building cooling; CH6; documented performance and service boundary,SUPPLY_COOLING_AS11,CH6,-,-,BUILDING,K013;K026

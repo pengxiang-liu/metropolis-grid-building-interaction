@@ -1,0 +1,8 @@
+description,code,U_win,G_win,e_win,F_F,GHG_win_kgCO2m2,GHG_biogenic_win_kgCO2m2,Service_Life_win,reference
+Original single clear glazing; HDB whole-window thermal reference,WINDOW_AS1,5.4,0.85,0.89,0.2,47,0,30,K009
+Original timber-framed single clear glazing; historical design proxy,WINDOW_AS2,4.8,0.85,0.89,0.2,47,0,30,K009
+Original double clear glazing; retained whole-window thermal reference,WINDOW_AS3,3.1,0.75,0.89,0.2,62,0,30,K009
+Original tinted single glazing; aluminium-frame design proxy,WINDOW_AS4,5.52,0.4089,0.89,0.2,47,0,30,K009
+Original tinted double glazing; aluminium-frame design proxy,WINDOW_AS5,3.6,0.348,0.89,0.2,62,0,30,K009
+Original double low-e solar-control glazing; aluminium-frame design proxy,WINDOW_AS6,2.64,0.261,0.02,0.2,123,0,30,K009
+Original double low-e glazing with stronger solar control; aluminium-frame design proxy,WINDOW_AS7,2.48,0.174,0.02,0.2,123,0,30,K009

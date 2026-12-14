@@ -1,0 +1,6 @@
+description,code,U_roof,a_roof,e_roof,r_roof,GHG_roof_kgCO2m2,GHG_biogenic_roof_kgCO2m2,Service_Life_roof,reference
+Original flat RC roof; 150mm slab and 20mm screed; no insulation,ROOF_AS1,2.789,0.6,0.94,0.4,112,0,60,K008
+Original clay-tile pitched roof; 12mm plywood ceiling and 100mm closed airspace,ROOF_AS2,2.2178,0.55,0.91,0.45,112,0,60,K008
+"Original flat RC roof; 150mm slab, 20mm screed and 25mm EPS insulation",ROOF_AS3,0.9321,0.6,0.94,0.4,112,0,60,K008
+"Original flat RC roof; 150mm slab, 20mm screed and 50mm EPS insulation",ROOF_AS4,0.5596,0.6,0.94,0.4,112,0,60,K008
+"Original white-finish flat RC roof; 150mm slab, 20mm screed and 50mm EPS",ROOF_AS5,0.5596,0.3,0.84,0.7,113,0,60,K008

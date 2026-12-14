@@ -1,0 +1,4 @@
+description,code,Cm_Af,reference
+"Light effective internal thermal mass; select by structure, not age",CONSTRUCTION_AS1,110000,K007;K011
+"Medium effective internal thermal mass; select by structure, not age",CONSTRUCTION_AS2,165000,K007;K011
+"Heavy effective internal thermal mass; select by structure, not age",CONSTRUCTION_AS3,300000,K007;K011

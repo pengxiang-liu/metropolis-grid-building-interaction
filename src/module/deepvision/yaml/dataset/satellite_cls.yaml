@@ -1,0 +1,25 @@
+structure:
+  source:
+    map_service: '{map_service}'
+  target:
+    image_dir: data/{city}/preparation/dataset/labeled/{label}/image_folder
+    label_dir: data/{city}/preparation/dataset/labeled/{label}
+transforms_train:
+  cvt_to_tensor:
+    method: to_tensor
+  random_resize:
+    size: 256
+    scale: [1.0, 1.2]
+    interpolation: bilinear
+  random_crop:
+    size: 256
+  random_horizontal_flip:
+    p: 0.5
+  normalize: false
+transforms_valid:
+  cvt_to_tensor:
+    method: to_tensor
+  resize:
+    size: 256
+    interpolation: bilinear
+  normalize: false

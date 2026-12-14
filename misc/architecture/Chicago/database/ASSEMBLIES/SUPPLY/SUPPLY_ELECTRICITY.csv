@@ -1,0 +1,3 @@
+description,code,feedstock,scale,efficiency,reference
+No electricity supply,SUPPLY_ELECTRICITY_AS0,NONE,NONE,0.0,K012
+Purchased grid electricity; 2024 PJM consumption-factor proxy in FEEDSTOCKS,SUPPLY_ELECTRICITY_AS1,GRID,BUILDING,0.99,K012

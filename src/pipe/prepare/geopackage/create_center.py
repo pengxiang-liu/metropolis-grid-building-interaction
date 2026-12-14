@@ -30,7 +30,7 @@ def create_center(config, args, processing, pqt):
     fp_tmp = os.path.join(config.get("path", ".tmp"), "sandbox", 
                           "preparation", "center", city)
     fp_dir = os.path.join(config.get("path", "data"), city)
-    fp_pos = os.path.join(fp_dir, "collection", "osm", "position")
+    fp_web = os.path.join(fp_dir, "collection", "osm", "website")
     fp_dmp = os.path.join(fp_dir, "preparation", "geopackage")
     fp_out = os.path.join(fp_dmp, "center.gpkg")
     for f in [fp_tmp, fp_dmp]:
@@ -42,16 +42,19 @@ def create_center(config, args, processing, pqt):
     
     # get the position data
     layers = []
-    for i in tqdm(os.listdir(fp_pos)):
-        fp_pkg = os.path.join(fp_tmp, f"{i}.gpkg")
+    filenames = sorted([i for i in os.listdir(fp_web) if i.endswith(".json")])
+    for i in tqdm(filenames):
+        fp_pkg = os.path.join(fp_tmp, i.replace(".json", ".gpkg"))
         layers.append(fp_pkg)
         # calculate the center coordinates
-        x_coords, y_coords = [], []
-        for j in os.listdir(os.path.join(fp_pos, i)):
-            with open(os.path.join(fp_pos, i, j), "r") as f:
-                data = json.load(f)
-            x_coords.append(float(data["@lon"]))
-            y_coords.append(float(data["@lat"]))
+        with open(os.path.join(fp_web, i), "r", encoding = "utf-8") as f:
+            try:
+                coords = get_coordinates(json.load(f))
+                if not coords:
+                    raise ValueError("No OSM node coordinates found.")
+            except ValueError as e:
+                raise ValueError(f"Invalid center data in {f.name}: {e}") from e
+        x_coords, y_coords = zip(*coords)
         x = sum(x_coords) / len(x_coords)
         y = sum(y_coords) / len(y_coords)
         # create the point layer and store as a geopackage file
@@ -69,6 +72,30 @@ def create_center(config, args, processing, pqt):
     para = {"LAYERS": layers, "OUTPUT": fp_out, "OVERWRITE": True,
             "SAVE_STYLES": False, "SAVE_METADATA": False}
     processing.run(tool, para, feedback = feedback)
+
+
+# ----------------------------------------------------------------------- #
+# extract the coordinates from OSM node, way and relation data
+def get_coordinates(data):
+
+    if isinstance(data, dict):
+        if "@lon" in data or "@lat" in data:
+            try:
+                x, y = float(data["@lon"]), float(data["@lat"])
+                if not (-180 <= x <= 180 and -90 <= y <= 90):
+                    raise ValueError("Coordinates out of range.")
+            except (KeyError, TypeError, ValueError) as e:
+                raise ValueError("Invalid OSM node coordinates.") from e
+            return [(x, y)]
+        values = data.values()
+    elif isinstance(data, list):
+        values = data
+    else:
+        raise ValueError("Expected OSM node, way or relation data.")
+    coords = []
+    for value in values:
+        coords.extend(get_coordinates(value))
+    return coords
 
 
 # ----------------------------------------------------------------------- #
@@ -100,6 +127,7 @@ if __name__ == "__main__":
     sys.path.append(config.get("qgis", "sys_plugins"))
     sys.path.append(config.get("qgis", "usr_plugins"))
     sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    from pyqgistool import shutdown_qgis
     
     # set temporary folder to store the intermediate files
     for v in ["TMP", "TEMP", "TMPDIR"]:
@@ -109,21 +137,21 @@ if __name__ == "__main__":
     QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
     # create a reference to the QgsApplication without the GUI.
     qgis_app = QgsApplication([], False)
-    # load providers
-    qgis_app.initQgis()
+    try:
+        # load providers
+        qgis_app.initQgis()
 
-    # load processing framework
-    import processing
-    from processing.core.Processing import Processing
-    Processing.initialize()
+        # load processing framework
+        import processing
+        from processing.core.Processing import Processing
+        Processing.initialize()
 
-    # import pyqgistool module
-    import pyqgistool as pqt
-    # import pandas after QGIS initialization
-    import pandas as pd
+        # import pyqgistool module
+        import pyqgistool as pqt
+        # import pandas after QGIS initialization
+        import pandas as pd
 
-    # main function
-    create_center(config, args, processing, pqt)
-
-    # remove the provider and layer registries from memory
-    qgis_app.exitQgis()
+        # main function
+        create_center(config, args, processing, pqt)
+    finally:
+        shutdown_qgis(qgis_app)

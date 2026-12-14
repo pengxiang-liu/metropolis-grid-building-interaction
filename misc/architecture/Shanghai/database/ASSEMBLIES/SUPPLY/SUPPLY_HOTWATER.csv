@@ -1,0 +1,5 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No hot-water supply; explicit NONE scale,SUPPLY_HOTWATER_AS0,-,-,-,NONE,K008;K013
+Gas hot water; NCV efficiency proxy 0.90; 45/60 C service,SUPPLY_HOTWATER_AS1,BO7,-,-,BUILDING,K008;K013
+Updated gas hot water; NCV efficiency proxy 0.92; 45/60 C service,SUPPLY_HOTWATER_AS2,BO8,-,-,BUILDING,K008;K013
+Electric hot water; efficiency 0.99; storage/distribution losses separate,SUPPLY_HOTWATER_AS3,BO5,-,-,BUILDING,K008;K013

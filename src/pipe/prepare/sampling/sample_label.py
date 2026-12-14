@@ -38,7 +38,8 @@ def sample_imagery(config, args, task):
     fp_img = os.path.join(fp_tsk, "image_folder", map_service)
     fp_sam = os.path.join(fp_pre, "sampling", f"{task}")
     if os.path.exists(fp_sam):
-        shutil.rmtree(fp_sam)
+        print(f"Sampled data for '{task}' have already been prepared.")
+        return
     
     # get the candidates
     candidates = {}

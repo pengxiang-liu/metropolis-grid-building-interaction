@@ -1,0 +1,4 @@
+description,code,n50,reference
+Older leaky closed-window envelope; n50=6 reference,TIGHTNESS_AS1,6,K007
+Ordinary closed-window seal; n50=4 reference,TIGHTNESS_AS2,4,K007
+Better original closed-window seal; n50=2 reference,TIGHTNESS_AS3,2,K007

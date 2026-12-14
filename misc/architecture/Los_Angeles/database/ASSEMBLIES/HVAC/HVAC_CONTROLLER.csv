@@ -1,0 +1,5 @@
+description,code,dT_Qhs,dT_Qcs,reference
+Retained conventional thermostat; reference temperature corrections,HVAC_CONTROLLER_AS1,2.5,-2.5,K011
+Individual electronic room thermostat; EN 15316 default control variation 1.8 K,HVAC_CONTROLLER_AS2,1.8,-1.8,K011;K023
+Renewed PI controller; reference temperature corrections,HVAC_CONTROLLER_AS3,1.2,-1.2,K011
+"Renewed tuned PI controller; reference corrections, not room setpoints",HVAC_CONTROLLER_AS4,0.9,-0.9,K011

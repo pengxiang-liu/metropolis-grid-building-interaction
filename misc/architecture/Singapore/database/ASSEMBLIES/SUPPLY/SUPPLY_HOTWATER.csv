@@ -1,0 +1,7 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No domestic hot-water supply,SUPPLY_HOTWATER_AS0,-,-,-,NONE,K012
+Electric-resistance hot water; 0.99 source efficiency,SUPPLY_HOTWATER_AS1,BO5,-,-,BUILDING,K012
+Natural-gas hot water; NCV efficiency 0.8556,SUPPLY_HOTWATER_AS2,BO7,-,-,BUILDING,K012
+Natural-gas hot water; NCV efficiency 0.9444,SUPPLY_HOTWATER_AS3,BO1,-,-,BUILDING,K012
+Natural-gas hot water; NCV efficiency 1.1; condensing return conditions required,SUPPLY_HOTWATER_AS4,BO3,-,-,BUILDING,K012
+"Air-source hot water; COP 4.2 rating proxy to 55C, heat-pump mode only",SUPPLY_HOTWATER_AS5,HP4,-,-,BUILDING,K012

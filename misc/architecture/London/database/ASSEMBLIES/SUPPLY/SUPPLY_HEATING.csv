@@ -1,0 +1,10 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No heating supply,SUPPLY_HEATING_AS0,-,-,-,NONE,K007;K013
+Unknown retained gas boiler; space heating seasonal proxy,SUPPLY_HEATING_AS1,BO7,-,-,BUILDING,K007;K013
+Renewed condensing gas boiler; space heating seasonal proxy,SUPPLY_HEATING_AS2,BO8,-,-,BUILDING,K007;K013
+Building electric resistance heat; match a compatible water terminal,SUPPLY_HEATING_AS3,BO5,-,-,BUILDING,K007;K013
+Unknown air-water space-heating heat pump; seasonal default,SUPPLY_HEATING_AS4,HP4,-,-,BUILDING,K007;K013
+Air-water heat pump space heat at 55 C flow; 2025 device example,SUPPLY_HEATING_AS5,HP7,-,-,BUILDING,K007;K013
+Air-water heat pump space heat at 35 C flow; 2025 device example,SUPPLY_HEATING_AS6,HP6,-,-,BUILDING,K007;K013
+AP20 air-air heating seasonal performance; warm-air terminal approximation,SUPPLY_HEATING_AS7,HP8,-,-,BUILDING,K007;K013
+AP25 air-air heating seasonal performance; warm-air terminal approximation,SUPPLY_HEATING_AS8,HP9,-,-,BUILDING,K007;K013

@@ -6,3 +6,4 @@ from .layer_to_image import *
 from .layer_to_geojson import *
 from .layer_to_geopackage import *
 from .layer_to_shapefile import *
+from .lifecycle import shutdown_qgis

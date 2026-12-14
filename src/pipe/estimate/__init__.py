@@ -8,6 +8,7 @@
 # ----------------------------------------------------------------------- #
 
 import os
+import sys
 import subprocess
 
 # ----------------------------------------------------------------------- #
@@ -15,7 +16,4 @@ import subprocess
 def estimate_demand_flexibility(config, args):
     fp = os.path.join(config.get("path", "src"), "pipe", "estimate",
                       "workflow.py")
-    if args.debug:
-        subprocess.run(["python", fp, "--city", args.city])
-    else:
-        os.system(f"python {fp} --city {args.city}")
+    subprocess.run([sys.executable, fp, "--city", args.city], check = True)

@@ -1,0 +1,3 @@
+description,code,class_dhw,Tsww0_C,Qwwmax_Wm2,reference
+No domestic hot-water terminal,HVAC_HOTWATER_AS0,NONE,0,0,K011
+Domestic hot water at 60 C generation reference; fixture mixing required,HVAC_HOTWATER_AS1,HIGH_TEMP,60,500,K011

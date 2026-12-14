@@ -12,6 +12,7 @@ This script serves as the main entry point for the project.
 """
 
 import os
+import subprocess
 import configparser
 import argparse
 import pandas as pd
@@ -39,8 +40,6 @@ def parse_option(config):
     parser = argparse.ArgumentParser(description = "Argument Parser")
     parser.add_argument("--city", type = str, default = "Hong_Kong",
                         choices = choices, help = "city name")
-    parser.add_argument("--debug", action = "store_true",
-                        help = "debugging mode")
     
     # parse the arguments and return
     args = parser.parse_args()
@@ -72,4 +71,4 @@ if __name__ == "__main__":
     decorate_output(config, args)
 
     # clean up
-    os.system(config.get("tool", "cleanup"))
+    subprocess.run(config.get("tool", "cleanup"), shell = True, check = True)

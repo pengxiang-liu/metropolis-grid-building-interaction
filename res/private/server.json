@@ -1,0 +1,21 @@
+{
+    "whoami": "",
+    "hostname": {
+        "DS209218": [
+            "Beijing",
+            "Chicago",
+            "Hong_Kong",
+            "London",
+            "Los_Angeles",
+            "Melbourne"
+        ],
+        "DS209220": [
+            "New_York",
+            "Paris",
+            "Shanghai",
+            "Singapore",
+            "Tokyo",
+            "Toronto"
+        ]
+    }
+}

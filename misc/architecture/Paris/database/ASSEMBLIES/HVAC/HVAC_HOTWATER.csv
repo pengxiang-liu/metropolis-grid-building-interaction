@@ -1,0 +1,4 @@
+description,code,class_dhw,Tsww0_C,Qwwmax_Wm2,reference
+No domestic hot-water terminal,HVAC_HOTWATER_AS0,NONE,0,0,K012
+Domestic hot water at 60 C generation; downstream point-of-use mixing separate,HVAC_HOTWATER_AS1,HIGH_TEMP,60,500,K012
+HP9 hot-water generation at 65 C; separate cold-feed tank and safe delivery mixing,HVAC_HOTWATER_AS2,HIGH_TEMP,65,500,K012

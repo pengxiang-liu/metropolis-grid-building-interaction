@@ -1,0 +1,6 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No hotwater supply,SUPPLY_HOTWATER_AS0,-,-,-,NONE,K007;K011
+Building resistance hot water; BO5,SUPPLY_HOTWATER_AS1,BO5,-,-,BUILDING,K007;K011
+Building gas hydronic hot water; BO9,SUPPLY_HOTWATER_AS2,BO9,-,-,BUILDING,K007;K011
+Building gas continuous-flow hot water; BO10,SUPPLY_HOTWATER_AS3,BO10,-,-,BUILDING,K007;K011
+Building heat-pump hot water; HP2-AU climate proxy; HP8,SUPPLY_HOTWATER_AS4,HP8,-,-,BUILDING,K007;K011

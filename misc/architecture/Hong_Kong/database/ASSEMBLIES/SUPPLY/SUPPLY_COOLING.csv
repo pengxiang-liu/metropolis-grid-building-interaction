@@ -1,0 +1,16 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No cooling supply,SUPPLY_COOLING_AS0,-,-,-,NONE,K009
+Fixed-speed window AC; 2022 supply record; CSPF 3.2317,SUPPLY_COOLING_AS1,AC3,-,-,BUILDING,K009
+Inverter window AC; 2023 supply record; CSPF 5.013,SUPPLY_COOLING_AS2,AC4,-,-,BUILDING,K009
+Split cooling CSPF 4.512; 2017 registration cohort; paired HP4,SUPPLY_COOLING_AS3,AC1,-,-,BUILDING,K009
+Inverter split CSPF 7.7003; 2025 supply update; paired HP5,SUPPLY_COOLING_AS4,AC5,-,-,BUILDING,K009
+"Ducted split seasonal COP 3.5; retained stock reference, not VRF",SUPPLY_COOLING_AS5,AC2,-,-,BUILDING,K009
+Air-cooled scroll chiller EER 2.95; no cooling tower,SUPPLY_COOLING_AS6,CH3,-,-,BUILDING,K009
+Water-cooled reciprocating chiller COP 4.7; wet tower CT1,SUPPLY_COOLING_AS7,CH2,-,CT1,BUILDING,K009
+Water-cooled centrifugal chiller COP 6.3; wet tower CT1,SUPPLY_COOLING_AS8,CH1,-,CT1,BUILDING,K009
+Air-cooled scroll chiller LD 202R; CA1 EER 2.97; no cooling tower,SUPPLY_COOLING_AS9,CH4,-,-,BUILDING,K009;K017
+Building cooling; AC6; documented performance and service boundary,SUPPLY_COOLING_AS10,AC6,-,-,BUILDING,K009;K021
+Building cooling; CH5; documented performance and service boundary,SUPPLY_COOLING_AS11,CH5,-,-,BUILDING,K009;K021
+Building cooling; CH6; documented performance and service boundary,SUPPLY_COOLING_AS12,CH6,-,-,BUILDING,K009;K021
+Building cooling; CH7; documented performance and service boundary,SUPPLY_COOLING_AS13,CH7,-,-,BUILDING,K009;K017;K021
+"Cooling-only window AC AC7, rated whole-unit EER proxy for retained or renewed room systems",SUPPLY_COOLING_AS14,AC7,-,-,BUILDING,K009;K022

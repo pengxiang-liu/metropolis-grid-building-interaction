@@ -20,7 +20,7 @@ from qgis.core import QgsProcessingFeedback
 class ProgressWithETA(object):
 
     def __init__(self):
-        self.start_time = time.time()
+        self.start_time = time.monotonic()
     
     def __call__(self, progress, prefix = "", suffix = "", decimals = 1, 
                  length = 100, fill = "█", printEnd = "\r"):
@@ -35,29 +35,42 @@ class ProgressWithETA(object):
             length (int): Character length of the bar.
             fill (str): Bar fill character.
             printEnd (str): End character (e.g. "\r", "\r\n").
-            start_time (float): Epoch time when the process started (seconds). 
-            If provided, ETA is computed.
         """
+        progress = max(0.0, min(100.0, progress))
         percent = ("{0:." + str(decimals) + "f}").format(progress)
         filledLength = int(length * progress / 100)
         bar = fill * filledLength + "-" * (length - filledLength)
 
-        elapsed = time.time() - self.start_time
-        total_estimated = elapsed / (progress / 100)
-        remaining = total_estimated - elapsed
-        eta_str = f" | ETA: {remaining:.1f}s"
+        elapsed = time.monotonic() - self.start_time
+        if progress > 0:
+            remaining = elapsed * (100 - progress) / progress
+            eta_str = f" | ETA: {remaining:.1f}s"
+        else:
+            eta_str = " | ETA: --"
         ela_str = f" | Elapsed: {elapsed:.1f}s"
 
         print(f"\r{prefix} |{bar}| {percent}% {suffix}{ela_str}{eta_str}", 
-              end = printEnd)
+              end = printEnd, flush = True)
         # Print New Line on Complete
-        if progress == 100:
+        if progress >= 100:
             print()
 
 
 # ----------------------------------------------------------------------- #
 # setup the progress bar
 def setup_progress_bar_feedback():
+    """Create feedback for one synchronous processing run.
+
+    Algorithms do not necessarily report 100 percent. Explicitly finalize
+    progress after a successful run, unless it was canceled::
+
+        feedback = setup_progress_bar_feedback()
+        result = processing.run(tool, para, feedback=feedback)
+        if not feedback.isCanceled():
+            feedback.setProgress(100)
+
+    Do not finalize in a finally block: failed runs must not display completion.
+    """
     f = QgsProcessingFeedback()
     f.progressChanged.connect(ProgressWithETA())
     return f

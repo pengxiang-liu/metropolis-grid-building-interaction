@@ -1,0 +1,17 @@
+meta:
+  network: swin
+  dataset: satellite_reg
+  label: height
+  stage: annotation
+basic:
+  task: regression
+  backbone: swin_v2_b
+  num_classes: 1
+loss:
+  criterion: [mean_squared_error_loss]
+metric:
+  mean_absolute_error:
+    mode: regression
+evaluation:
+  min: [MAE]
+  max: []

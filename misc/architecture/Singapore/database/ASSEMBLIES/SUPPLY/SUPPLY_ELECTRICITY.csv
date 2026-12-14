@@ -1,0 +1,3 @@
+description,code,feedstock,scale,efficiency,reference
+No external electricity supply; unused reference configuration,SUPPLY_ELECTRICITY_AS0,NONE,NONE,0,K012
+Singapore purchased grid electricity; 2024 generation-CO2 proxy for 2025 study,SUPPLY_ELECTRICITY_AS1,GRID,CITY,0.99,K012

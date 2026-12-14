@@ -1,0 +1,13 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No heating supply,SUPPLY_HEATING_AS0,-,-,-,NONE,K008;K013
+BO7 Renewed noncondensing gas water source; retained high-temperature terminals; BUILDING,SUPPLY_HEATING_AS1,BO7,-,-,BUILDING,K008;K013
+BO8 Condensing gas source; low return or compatible cold preheat required; BUILDING,SUPPLY_HEATING_AS2,BO8,-,-,BUILDING,K008;K013
+BO9 Older gas warm-air adapter; CENTRAL_AC virtual loop; BUILDING,SUPPLY_HEATING_AS3,BO9,-,-,BUILDING,K008;K013
+BO10 Renewed condensing gas warm-air adapter; CENTRAL_AC virtual loop; BUILDING,SUPPLY_HEATING_AS4,BO10,-,-,BUILDING,K008;K013
+BO11 Direct electric resistance adapter; virtual hydronic residuals; BUILDING,SUPPLY_HEATING_AS5,BO11,-,-,BUILDING,K008;K013
+HP4 Conditional 50 C air-glycol HP; HX and boiler backup below -5 C required; BUILDING,SUPPLY_HEATING_AS6,HP4,-,-,BUILDING,K008;K013
+HP6 Cold-climate air-air HP; CENTRAL_AC; cooling pair AC8; rated capacity limits; BUILDING,SUPPLY_HEATING_AS7,HP6,-,-,BUILDING,K008;K013
+HP5 Standard air-air HP; CENTRAL_AC; cooling pair AC7; low-temp limits; BUILDING,SUPPLY_HEATING_AS8,HP5,-,-,BUILDING,K008;K013
+Building heating; BO12; documented performance and service boundary,SUPPLY_HEATING_AS9,BO12,-,-,BUILDING,K008;K013;K025
+Building heating; BO13; documented performance and service boundary,SUPPLY_HEATING_AS10,BO13,-,-,BUILDING,K008;K013;K025
+"Hydronic heating, HP7, 2025 representative",SUPPLY_HEATING_AS11,HP7,HEX3,-,BUILDING,K008;K013;K027

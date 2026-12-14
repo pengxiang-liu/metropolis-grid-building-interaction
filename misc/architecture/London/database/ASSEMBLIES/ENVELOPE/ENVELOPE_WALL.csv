@@ -1,0 +1,20 @@
+description,code,U_wall,a_wall,e_wall,r_wall,GHG_wall_kgCO2m2,GHG_biogenic_wall_kgCO2m2,Service_Life_wall,reference
+"RES solid brick 225 mm, no original insulation; pre-1930 reference",WALL_AS1,1.7,0.68,0.92,0.32,57,0.0,30,K007;K008
+COM 200 mm uninsulated masonry; historic solid wall or frame infill engineering proxy,WALL_AS2,1.7,0.6,0.95,0.4,112,0.0,30,K007;K008;K024
+RES brick/block cavity 100/50/100 mm; 0.0 mm equivalent original insulation; pre-1976,WALL_AS3,1.5,0.68,0.92,0.32,57,0.0,30,K007;K008;K030
+"COM solid brick 350 mm, no original insulation; traditional masonry reference",WALL_AS4,1.4,0.68,0.92,0.32,57,0.0,30,K007;K008
+RES brick/block cavity 100/50/100 mm; 11.7 mm equivalent original insulation; 1976-1982,WALL_AS5,1.0,0.68,0.92,0.32,57,0.0,30,K007;K008
+"COM masonry infill 200 mm, 25 mm original wool design proxy; 1976-1984",WALL_AS6,0.7677,0.6,0.95,0.4,112,0.0,30,K007;K008
+RES brick/block cavity 100/50/100 mm; 35.0 mm equivalent original insulation; 1983-1995,WALL_AS7,0.6,0.68,0.92,0.32,57,0.0,30,K007;K008
+"COM masonry infill 200 mm, 40 mm original wool design proxy; 1985-1989",WALL_AS8,0.5777,0.6,0.95,0.4,112,0.0,30,K007;K008
+RES brick/block cavity 100/50/100 mm; 54.4 mm equivalent original insulation; 1996-2002,WALL_AS9,0.45,0.68,0.92,0.32,57,0.0,30,K007;K008
+"COM masonry infill 200 mm, 75 mm original wool design proxy; 1990-1994",WALL_AS10,0.3662,0.6,0.95,0.4,112,0.0,30,K007;K008
+RES brick/block cavity 100/50/100 mm; 76.7 mm equivalent original insulation; 2003-2006,WALL_AS11,0.35,0.68,0.92,0.32,57,0.0,30,K007;K008
+"COM masonry infill 200 mm, 85 mm original wool design proxy; 1995-2001",WALL_AS12,0.3315,0.6,0.95,0.4,112,0.0,30,K007;K008
+RES brick/block cavity 100/50/100 mm; 93.3 mm equivalent original insulation; 2007-2011,WALL_AS13,0.3,0.68,0.92,0.32,57,0.0,30,K007;K008
+"COM masonry infill 200 mm, 100 mm original wool design proxy; 2002-2009",WALL_AS14,0.2902,0.6,0.95,0.4,112,0.0,30,K007;K008
+RES brick/block cavity 100/50/100 mm; 101.7 mm equivalent original insulation; 2012-2022,WALL_AS15,0.28,0.68,0.92,0.32,57,0.0,30,K007;K008
+RES brick/block cavity 100/50/100 mm; 111.3 mm equivalent original insulation; 2023-2025,WALL_AS16,0.26,0.68,0.92,0.32,57,0.0,30,K007;K008
+"COM masonry infill 200 mm, 140 mm original wool design proxy; 2010-2022",WALL_AS17,0.2179,0.6,0.95,0.4,112,0.0,30,K007;K008
+"COM masonry infill 200 mm, 180 mm original wool design proxy; 2023-2025",WALL_AS18,0.1745,0.6,0.95,0.4,112,0.0,30,K007;K008
+Internal brick partition reference; not an external-wall age class,WALL_AS19,3.2,0.6,0.95,0.4,34,0.0,30,K007;K008

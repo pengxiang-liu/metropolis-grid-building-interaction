@@ -1,0 +1,7 @@
+description,code,U_roof,a_roof,e_roof,r_roof,GHG_roof_kgCO2m2,GHG_biogenic_roof_kgCO2m2,Service_Life_roof,reference
+"Original RC flat roof 100 mm, screed 40 mm, EPS 0 mm; concrete finish",ROOF_AS1,2.8971,0.6,0.94,0.4,112,0,60,K005
+"Original RC flat roof 150 mm, screed 40 mm, EPS 0 mm; concrete finish",ROOF_AS2,2.7151,0.6,0.94,0.4,112,0,60,K005
+"Original RC flat roof 150 mm, screed 40 mm, EPS 25 mm; concrete finish",ROOF_AS3,0.9061,0.6,0.94,0.4,112,0,60,K005
+"Original RC flat roof 150 mm, screed 40 mm, EPS 40 mm; concrete finish",ROOF_AS4,0.6473,0.6,0.94,0.4,112,0,60,K005
+"Original RC flat roof 150 mm, screed 40 mm, EPS 50 mm; concrete finish",ROOF_AS5,0.5438,0.6,0.94,0.4,112,0,60,K005
+"Original RC flat roof 150 mm, screed 40 mm, EPS 50 mm; light finish",ROOF_AS6,0.5438,0.3,0.84,0.7,113,0,60,K005

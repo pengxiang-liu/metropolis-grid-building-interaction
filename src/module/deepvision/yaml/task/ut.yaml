@@ -1,0 +1,22 @@
+meta:
+  network: swin
+  dataset: satellite_cls
+  label: use_type
+  stage: annotation
+basic:
+  task: classification
+  backbone: swin_v2_b
+  num_classes: 10
+loss:
+  criterion: [cross_entropy_loss]
+metric:
+  top1_accuracy:
+    num_classes: 10
+  macro_f1:
+    num_classes: 10
+  confusion_matrix:
+    num_classes: 10
+evaluation:
+  min: []
+  max: [macro_f1]
+  log: [top1_accuracy, confusion matrix]

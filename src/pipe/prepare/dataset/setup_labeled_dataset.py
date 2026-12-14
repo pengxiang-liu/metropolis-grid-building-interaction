@@ -23,11 +23,12 @@ import numpy as np
 import pandas as pd
 
 from tqdm import tqdm
+from check_shape import check_building_shape
 
 
 # ----------------------------------------------------------------------- #
 # setup the labeled dataset
-def setup_labeled_dataset(config, args, task):
+def setup_labeled_dataset(config, args, x):
     
     # get the arguments
     city = args.city
@@ -40,7 +41,8 @@ def setup_labeled_dataset(config, args, task):
     fp_bld = os.path.join(fp_pre, "parameter", "building.csv")
     fp_sat = os.path.join(fp_pre, "imagery", "satellite")
     fp_cat = os.path.join(fp_pre, "category", "categorized_label.json")
-    fp_dmp = os.path.join(fp_pre, "dataset", "labeled", task)
+    fp_dmp = os.path.join(fp_pre, "dataset", "labeled", x)
+    fp_prj = os.path.join(fp_pre, "projection", f"{x}.csv")
     fp_img = os.path.join(fp_dmp, "image_folder")
     for f in [fp_dmp, fp_img]:
         if not os.path.exists(f):
@@ -51,63 +53,85 @@ def setup_labeled_dataset(config, args, task):
         if not os.path.exists(os.path.join(fp_dmp, i)):
             error.append(i)
     if len(error) == 0:
-        print(f"Labeled dataset for {task} already exists")
+        print(f"Labeled dataset for {x} already exists")
         return
     
+    # seed for independent dataset builds
+    random.seed(0)
+
     # load the categorization
     with open(fp_cat, "r") as f:
-        categorized_uid = json.load(f)[task]
-    
+        categorized_uid = json.load(f)[x]
     # load the csv files
+    df_prj = pd.read_csv(fp_prj, dtype = str)
     df_bld = pd.read_csv(fp_bld, dtype = str)
+    
+    # filter out the buildings with irregular shape
+    df_bld = df_bld[check_building_shape(df_bld)]
     # extract the buildings with the tag of data
-    building_base = df_bld[pd.notnull(df_bld[task])]
-    building_task = dict(building_base[["uid", task]].values)
+    building_base = df_bld[pd.notnull(df_bld[x])]
+    building_task = dict(building_base[["uid", f"{x}"]].values)
     building_area = dict(building_base[["uid", "area"]].values)
     
-    # filter the building and category info
-    # step-1: try avoiding the tag of "~" and "#", if not enough, then keep them
-    cnt = 0
-    while True:
-        building_temp, category_temp = {}, {}
-        for category, uids in categorized_uid.items():
-            category_temp[category] = []
-            for uid in uids:
-                tag = building_task[uid]
-                if tag.startswith("#"):
-                    pass  # always keep the samples with "#" tags
-                if tag.startswith("~"):
-                    if random.random() <= 1 - 0.005 * (2 ** cnt):
-                        continue  # randomly remove queried samples
-                category_temp[category].append(uid)
-                building_temp[uid] = tag
-        if len(building_temp) >= total_samples:
+    # filter out the buildings with rare original category
+    category_sort = {}
+    for i, row in df_prj.iterrows():
+        original, standard = row["original"], row["standard"]
+        ratio = float(row["ratio"])
+        if standard != "unknown" and ratio != 0:
+            if standard not in category_sort:
+                category_sort[standard] = []
+            category_sort[standard].append((original, ratio))
+    for k, v in category_sort.items():
+        category_sort[k] = sorted(v, key = lambda x: x[1], reverse = True)
+    category_sort = dict(sorted(category_sort.items()))
+    # select the main categories based on the ratio
+    category_main, s = {}, 0
+    for i in range(max([len(v) for v in category_sort.values()])):
+        category_main[i] = []
+        for v in category_sort.values():
+            if i < len(v):
+                category_main[i].append(v[i][0])
+                s += v[i][1]
+        if s >= 0.65:
             break
-        else:
-            assert cnt < 10, "Not enough samples after filtering!"
-            cnt += 1
-    # step-2: filter out the buildings with small area and extreme area
+    # merge the main categories into a single list
+    category_list = [i for v in category_main.values() for i in v]
+    # extract the buildings with the main categories
+    building_temp, category_temp = {}, {}
+    for category, uids in categorized_uid.items():
+        if category not in category_temp:
+            category_temp[category] = []
+        for uid in uids:
+            tag = building_task.get(uid, None)
+            if uid not in building_task or tag not in category_list:
+                continue
+            category_temp[category].append(uid)
+            building_temp[uid] = tag
+
+    # filter out the buildings with out-of-sample area
     building_info, category_info = {}, {}
     for cat, uids in category_temp.items():
+        if not uids:
+            continue
         if cat not in category_info:
             category_info[cat] = []
         area_lst = [float(building_area[uid]) for uid in uids]
-        area_min = np.percentile(area_lst, 30)
-        area_max = np.percentile(area_lst, 70)
+        area_min = np.percentile(area_lst, 25)
+        area_max = np.percentile(area_lst, 75)
         for uid in uids:
             area = float(building_area[uid])
             if area_min <= area <= area_max:
                 building_info[uid] = building_temp[uid]
                 category_info[cat].append(uid)
+    category_info = {k: v for k, v in category_info.items() if v}
     
     # dataset division
     r_train, r_valid = np.array(division.split(":"), float) / 100
-    assert r_train + r_valid == 1, "Invalid division!"
-
-    # sampling the data
-    sampled = balanced_sampling(category_info, total_samples)
     # create the dataset
-    dataset = split_train_valid(sampled, building_info, r_train, r_valid)
+    dataset = split_train_valid(
+        category_info, building_info, r_train, r_valid, total_samples
+    )
     
     # get the uid for processing
     uid_processing = []
@@ -115,6 +139,10 @@ def setup_labeled_dataset(config, args, task):
         for k, v in info.items():
             uid_processing += list(v.keys())
     uid_processing = sorted(list(set(uid_processing)))
+    uid_training = {i for v in dataset["train"].values() for i in v}
+
+    # share augmentation seeds across map services
+    seed_augmentation = {i: random.getrandbits(64) for i in uid_processing}
     
     # copy and augment the image files
     shutil.rmtree(fp_img, ignore_errors = True)
@@ -127,8 +155,11 @@ def setup_labeled_dataset(config, args, task):
             fp_dst = os.path.join(fp_img, mps, var + ".png")
             # data augmentation
             assert os.path.exists(fp_src), f"Image not found: {fp_src}"
+            if var not in uid_training:
+                shutil.copyfile(fp_src, fp_dst)
+                continue
             img = cv.imread(fp_src)
-            img = image_augmentation(img)
+            img = image_augmentation(img, seed = seed_augmentation[var])
             # save the augmented image
             cv.imwrite(fp_dst, img)
     
@@ -140,19 +171,33 @@ def setup_labeled_dataset(config, args, task):
 
 # ----------------------------------------------------------------------- #
 # balanced sampling
-def balanced_sampling(category_info, total_samples):
+def balanced_sampling(category_info, total_samples, oversample = True):
     # get the key and value
     num_informed = {k: len(v) for k, v in category_info.items()}
+    assert total_samples >= 0, "Invalid sample count!"
+    if total_samples == 0:
+        return {k: [] for k in category_info}
+    assert sum(num_informed.values()) > 0, "No valid building samples!"
+    if not oversample:
+        assert total_samples <= sum(num_informed.values()), \
+            "Not enough unique buildings for validation!"
     num_modified = {k: np.power(v, 0.25) for k, v in num_informed.items()}
     num_required = {k: int(v / sum(num_modified.values()) * total_samples)
                     for k, v in num_modified.items()}
+    if not oversample:
+        num_required = {k: min(v, num_informed[k])
+                        for k, v in num_required.items()}
     # adjust the number of samples for each category
-    if total_samples > sum(num_required.values()):
-        # add the remaining samples to the categories with more samples
-        sorted_key = sorted(num_informed.items(), key = lambda kv: kv[1], 
-                            reverse = True)
-        for n in range(total_samples - sum(num_required.values())):
-            num_required[sorted_key[n][0]] += 1
+    sorted_key = sorted(num_informed.items(), key = lambda kv: kv[1],
+                        reverse = True)
+    remaining = total_samples - sum(num_required.values())
+    while remaining > 0:
+        for k, v in sorted_key:
+            if v > 0 and (oversample or num_required[k] < v):
+                num_required[k] += 1
+                remaining -= 1
+                if remaining == 0:
+                    break
     # sampling
     sampled = {}
     for k, v in category_info.items():
@@ -165,62 +210,53 @@ def balanced_sampling(category_info, total_samples):
 
 # ----------------------------------------------------------------------- #
 # split the training and validation data
-def split_train_valid(sampled, building_info, r_train, r_valid):
-    # initialize
-    dataset_train, dataset_valid = {}, {}
-    r_train_of_sample = r_train / (r_train + r_valid)
-    r_valid_of_sample = r_valid / (r_train + r_valid)
+def split_train_valid(category_info, building_info, r_train, r_valid,
+                      total_samples):
     # number of samples
-    n_samples = sum([len(i) for i in sampled.values()])
-    # distinguish repeated samples (due to oversampling)
-    renamed = {}
-    for k, v in sampled.items():
-        renamed[k] = []
-        for i in list(set(v)):
-            renamed[k] += [f"{i}@V{c}" for c in range(v.count(i))]
-    # split the data
-    for k, v in renamed.items():
-        n = int(np.around(len(v) * r_train_of_sample))
+    assert total_samples >= 2, "At least two samples are required!"
+    assert 0 < r_train < 1 and 0 < r_valid < 1 and \
+        np.isclose(r_train + r_valid, 1, rtol = 0, atol = 1e-12), \
+        "Invalid division!"
+    n_train = min(max(int(np.around(total_samples * r_train)), 1),
+                  total_samples - 1)
+    n_valid = total_samples - n_train
+    # reserve at least one building per category for training
+    category_info = {k: sorted(set(v)) for k, v in category_info.items()}
+    for v in category_info.values():
         random.shuffle(v)
-        dataset_train[k] = {i: str(building_info[i.split("@")[0]]) 
-                            for i in v[:n]}
-        dataset_valid[k] = {i: str(building_info[i.split("@")[0]]) 
-                            for i in v[n:]}
-    # adjust the splitting ratios
-    while True:
-        n_train = sum([len(i) for i in dataset_train.values()])
-        n_valid = sum([len(i) for i in dataset_valid.values()])
-        if n_train / n_valid != r_train / r_valid:
-            if n_train / n_samples > r_train_of_sample:
-                # randomly select a sample from train and move to valid
-                k = random.choice(list(dataset_train.keys()))
-                v = random.choice(list(dataset_train[k].keys()))
-                if len(dataset_train[k]) > 1:  # at least one sample
-                    dataset_valid[k][v] = dataset_train[k].pop(v)
-            if n_valid / n_samples > r_valid_of_sample:
-                # randomly select a sample from valid and move to train
-                k = random.choice(list(dataset_valid.keys()))
-                v = random.choice(list(dataset_valid[k].keys()))
-                if len(dataset_valid[k]) > 1:  # at least one sample
-                    dataset_train[k][v] = dataset_valid[k].pop(v)
-        else:
-            break
-    # save
-    dataset = {"train": dataset_train, "valid": dataset_valid}
+    category_valid = {k: v[:-1] for k, v in category_info.items()}
+    sampled_valid = balanced_sampling(category_valid, n_valid,
+                                      oversample = False)
+    # oversample training buildings after validation selection
+    uid_valid = {i for v in sampled_valid.values() for i in v}
+    category_train = {k: [i for i in v if i not in uid_valid]
+                      for k, v in category_info.items()}
+    sampled_train = balanced_sampling(category_train, n_train)
+    # distinguish repeated training samples
+    dataset = {}
+    for stage, sampled in [("train", sampled_train), ("valid", sampled_valid)]:
+        dataset[stage] = {}
+        for k, v in sampled.items():
+            dataset[stage][k] = {}
+            for i in sorted(set(v)):
+                for c in range(v.count(i)):
+                    dataset[stage][k][f"{i}@V{c}"] = str(building_info[i])
     return dataset
 
 
 # ----------------------------------------------------------------------- #
 # image augmentation
-def image_augmentation(image):
+def image_augmentation(image, seed = None):
+
+    rng = random if seed is None else random.Random(seed)
     
     # random flip
-    if random.random() < 0.5:
-        image = cv.flip(image, random.choice([-1, 0, 1]))
+    if rng.random() < 0.5:
+        image = cv.flip(image, rng.choice([-1, 0, 1]))
     
     # random rotation
     h, w = image.shape[:2]
-    angle = random.uniform(-7.5, 7.5)
+    angle = rng.uniform(-7.5, 7.5)
     M = cv.getRotationMatrix2D((w / 2, h / 2), angle, 1)
     image = cv.warpAffine(image, M, (w, h))
     # center crop to remove black borders
@@ -234,15 +270,15 @@ def image_augmentation(image):
         image = cv.resize(image, (w, h)) # resize back to original dimensions
     
     # random color jitter
-    if random.random() < 0.5:
+    if rng.random() < 0.5:
         hsv = cv.cvtColor(image, cv.COLOR_BGR2HSV)
         h, s, v = cv.split(hsv)
         # adjust saturation
-        s = cv.add(s, random.randint(-30, 30))
+        s = cv.add(s, rng.randint(-30, 30))
         s[s > 255] = 255
         s[s < 0] = 0
         # adjust value (brightness)
-        v = cv.add(v, random.randint(-30, 30))
+        v = cv.add(v, rng.randint(-30, 30))
         v[v > 255] = 255
         v[v < 0] = 0
         final_hsv = cv.merge((h, s, v))
@@ -265,7 +301,7 @@ def parse_option(config):
     parser.add_argument("--division", type = str, default = "80:20",
                         help = "division of training and validation set")
     parser.add_argument("--map_services", type = str, nargs = "+", 
-                        default = ["ESRI"],
+                        default = ["ESRI", "Google"],
                         help = "map service provider")
     
     # parse the arguments and return
@@ -283,10 +319,7 @@ if __name__ == "__main__":
     # parse the command line arguments
     args = parse_option(config)
 
-    # seed
-    random.seed(0)
-
     # main function
-    setup_labeled_dataset(config, args, task = "use_type")
-    setup_labeled_dataset(config, args, task = "construction_year")
-    setup_labeled_dataset(config, args, task = "height")
+    setup_labeled_dataset(config, args, "use_type")
+    setup_labeled_dataset(config, args, "construction_year")
+    setup_labeled_dataset(config, args, "height")

@@ -1,0 +1,12 @@
+description,code,class_hs,convection_hs,Qhsmax_Wm2,dThs_C,Tshs0_ahu_C,dThs0_ahu_C,Th_sup_air_ahu_C,Tshs0_aru_C,dThs0_aru_C,Th_sup_air_aru_C,Tshs0_shu_C,dThs0_shu_C,reference
+No space-heating service; match NONE supply,HVAC_HEATING_AS0,NONE,0,0,0,,,,,,,,,K008;K012
+Retained or updated 70/55 C radiator; gas/electric boiler compatible,HVAC_HEATING_AS1,RADIATOR,1,500,-0.1,,,,,,,70,15,K008;K012
+Hydronic warm-air terminal; 45/35 C coil and 36 C supply air,HVAC_HEATING_AS2,CENTRAL_AC,1,500,-1.1,45,10,20,45,10,36,,,K008;K012
+Air-air heating via CENTRAL_AC; virtual 45/35 C coils; 36 C circulation air,HVAC_HEATING_AS3,CENTRAL_AC,1,500,-1.1,45,10,20,45,10,36,,,K008;K012
+Low-temperature hydronic fan coil; 40/35 C water; 30 C recirculation air,HVAC_HEATING_AS4,CENTRAL_AC,1,500,-1.1,40,5,20,40,5,30,,,K023
+CENTRAL_AC; 28 C design supply air; sized emission/airflow representative,HVAC_HEATING_AS5,CENTRAL_AC,1,500,-1.1,45,10,28,45,10,28,,,K008;K012;K024
+CENTRAL_AC; 28 C design supply air; sized emission/airflow representative,HVAC_HEATING_AS6,CENTRAL_AC,1,500,-1.1,45,10,28,45,10,28,,,K008;K012;K024
+CENTRAL_AC; 36 C design supply air; sized emission/airflow representative,HVAC_HEATING_AS7,CENTRAL_AC,1,500,-1.1,45,10,36,45,10,36,,,K008;K012;K024
+CENTRAL_AC; 36 C design supply air; sized emission/airflow representative,HVAC_HEATING_AS8,CENTRAL_AC,1,500,-1.1,45,10,36,45,10,36,,,K008;K012;K024
+CENTRAL_AC; 40 C design supply air; sized emission/airflow representative,HVAC_HEATING_AS9,CENTRAL_AC,1,500,-1.1,45,10,40,45,10,40,,,K008;K012;K024
+Hydronic floor heating 40/35 C; HP3 or boiler with mixing control,HVAC_HEATING_AS10,FLOOR_HEATING,0.5,150,-0.9,,,,,,,40,5,K008;K012

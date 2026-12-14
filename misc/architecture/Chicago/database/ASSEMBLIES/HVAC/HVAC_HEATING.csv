@@ -1,0 +1,9 @@
+description,code,class_hs,convection_hs,Qhsmax_Wm2,dThs_C,Tshs0_ahu_C,dThs0_ahu_C,Th_sup_air_ahu_C,Tshs0_aru_C,dThs0_aru_C,Th_sup_air_aru_C,Tshs0_shu_C,dThs0_shu_C,reference
+No space-heating terminal,HVAC_HEATING_AS0,NONE,0.0,0,0.0,,,,,,,,,K011
+Legacy radiator sensible proxy; 82/71 C water design matched to selected hot-water boiler,HVAC_HEATING_AS1,RADIATOR,1.0,500,0.15,,,,,,,82,11,K011;K024
+Retained or renewed hydronic radiator; 70/55 C reference water,HVAC_HEATING_AS2,RADIATOR,1.0,500,-0.1,,,,,,,70.0,15.0,K011
+Sized low-temperature water radiator; 55/45 C design; original or renewed emitter,HVAC_HEATING_AS3,RADIATOR,1.0,500,-0.1,,,,,,,55,10,K011;K023
+"Low-temperature floor terminal; 35/30 C water, compatible with HP3",HVAC_HEATING_AS4,FLOOR_HEATING,0.5,150,-0.9,,,,,,,35,5.0,K011
+"Warm-air surrogate for gas furnace or air-air HP; virtual 50/40 C coil, 36 C air",HVAC_HEATING_AS5,CENTRAL_AC,1.0,500,-1.1,50,10,36.0,50,10,36.0,,,K011
+CENTRAL_AC; 40 C design supply air; sized emission/airflow representative,HVAC_HEATING_AS6,CENTRAL_AC,1.0,500,-1.1,50,10,40,50,10,40,,,K011;K023
+"Hydronic air coil, 45/40 C real water, 36 C air, 2025 renewed terminal",HVAC_HEATING_AS7,CENTRAL_AC,1.0,500,-1.1,45,5,36,45,5,36,,,K011;K023;K026

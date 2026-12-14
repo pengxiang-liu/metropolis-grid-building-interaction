@@ -1,0 +1,5 @@
+description,code,shading_location,rf_sh,shading_setpoint_Wm2,reference
+No additional movable shading; geometry shading remains separate,SHADING_AS0,interior,1,300,K008;K011
+Interior Venetian blind; reference optical factor and 300 W/m2 threshold,SHADING_AS1,interior,0.15,300,K008;K011
+Interior roller blind; reference optical factor and 300 W/m2 threshold,SHADING_AS2,interior,0.08,300,K008;K011
+Exterior adjustable blind; optical factor is an engineering proxy,SHADING_AS3,exterior,0.15,300,K008;K011

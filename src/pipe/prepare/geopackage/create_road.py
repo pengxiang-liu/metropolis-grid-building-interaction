@@ -30,7 +30,7 @@ def create_road(config, args, processing, pqt):
     fp_dir = os.path.join(config.get("path", "data"), city)
     fp_col = os.path.join(fp_dir, "collection")
     fp_bnd = os.path.join(fp_col, "boundary", "district")
-    fp_pkg = os.path.join(fp_col, "osm", "geofabrik", "road.gpkg")
+    fp_pkg = os.path.join(fp_col, "osm", "geopackage", "road.gpkg")
     fp_dmp = os.path.join(fp_dir, "preparation", "geopackage")
     fp_out = os.path.join(fp_dmp, "road.gpkg")
     for f in [fp_tmp, fp_dmp]:
@@ -41,7 +41,8 @@ def create_road(config, args, processing, pqt):
         return
 
     # process each district
-    districts = [i.split(".")[0] for i in os.listdir(fp_bnd)]
+    districts = sorted([os.path.splitext(i)[0] for i in os.listdir(fp_bnd)
+                        if i.endswith(".geojson")])
     layers = []
     for n, d in enumerate(districts):
         print(f"Processing district - {d} ({n + 1}/{len(districts)}):")
@@ -91,6 +92,7 @@ if __name__ == "__main__":
     sys.path.append(config.get("qgis", "sys_plugins"))
     sys.path.append(config.get("qgis", "usr_plugins"))
     sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    from pyqgistool import shutdown_qgis
     
     # set temporary folder to store the intermediate files
     for v in ["TMP", "TEMP", "TMPDIR"]:
@@ -100,21 +102,21 @@ if __name__ == "__main__":
     QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
     # create a reference to the QgsApplication without the GUI.
     qgis_app = QgsApplication([], False)
-    # load providers
-    qgis_app.initQgis()
+    try:
+        # load providers
+        qgis_app.initQgis()
 
-    # load processing framework
-    import processing
-    from processing.core.Processing import Processing
-    Processing.initialize()
+        # load processing framework
+        import processing
+        from processing.core.Processing import Processing
+        Processing.initialize()
 
-    # import pyqgistool module
-    import pyqgistool as pqt
-    # import pandas after QGIS initialization
-    import pandas as pd
+        # import pyqgistool module
+        import pyqgistool as pqt
+        # import pandas after QGIS initialization
+        import pandas as pd
 
-    # main function
-    create_road(config, args, processing, pqt)
-
-    # remove the provider and layer registries from memory
-    qgis_app.exitQgis()
+        # main function
+        create_road(config, args, processing, pqt)
+    finally:
+        shutdown_qgis(qgis_app)

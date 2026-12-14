@@ -1,0 +1,12 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No heating supply,SUPPLY_HEATING_AS0,-,-,-,NONE,K009
+Light-diesel boiler 0.88 NCV; hydronic reference installation,SUPPLY_HEATING_AS1,BO2,-,-,BUILDING,K009
+Condensing light-diesel boiler 0.93 NCV; update reference,SUPPLY_HEATING_AS2,BO9,-,-,BUILDING,K009
+Electric resistance hot-water source; hydronic emitter required,SUPPLY_HEATING_AS3,BO5,-,-,BUILDING,K009
+Air-air heat pump HSPF 4.236; warm-air surrogate; paired AC1,SUPPLY_HEATING_AS4,HP4,-,-,BUILDING,K009
+Air-air heat pump HSPF 5.4184; warm-air surrogate; paired AC5,SUPPLY_HEATING_AS5,HP5,-,-,BUILDING,K009
+Building heating; HP8; documented performance and service boundary,SUPPLY_HEATING_AS6,HP8,-,-,BUILDING,K009;K021
+Building heating; HP7; documented performance and service boundary,SUPPLY_HEATING_AS7,HP7,-,-,BUILDING,K009;K021
+"Hydronic heating, HP9, 2025 representative",SUPPLY_HEATING_AS8,HP9,-,-,BUILDING,K009;K021;K023
+"Hydronic heating, HP10, 2025 representative",SUPPLY_HEATING_AS9,HP10,-,-,BUILDING,K009;K021;K023
+"Hydronic heating, HP11, 2025 representative",SUPPLY_HEATING_AS10,HP11,-,-,BUILDING,K009;K021;K023

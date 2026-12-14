@@ -1,6 +1,6 @@
 # ----------------------------------------------------------------------- #
 # MIT license
-# Copyright (c) 2026, 
+# Copyright (c) 2026,
 # Data Analytics and Computational Intelligence (DACI) Laboratory,
 # Department of Data Science, College of Computing,
 # City University of Hong Kong,
@@ -15,6 +15,7 @@ file.
 import torch
 
 from .model_resnet import *
+from .model_swin import *
 from .model_vae import *
 from .model_mubex import *
 
@@ -22,6 +23,16 @@ from .model_mubex import *
 # ----------------------------------------------------------------------- #
 # create the model
 def create_model(cfg):
+    """
+    Create a model and optionally load its pretrained weights.
+    Args:
+    - cfg (dict): Backbone, model mapping and pretrained weight
+      settings.
+    Returns:
+    - torch.nn.Module: Configured prediction model.
+    Raises:
+    - ValueError: The configured model name resolves to a non-callable.
+    """
     
     # check feasibility
     model_name = cfg["network"]["model_zoo"][cfg["basic"]["backbone"]]

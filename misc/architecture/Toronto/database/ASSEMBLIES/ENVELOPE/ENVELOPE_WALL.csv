@@ -1,0 +1,11 @@
+description,code,U_wall,a_wall,e_wall,r_wall,GHG_wall_kgCO2m2,GHG_biogenic_wall_kgCO2m2,Service_Life_wall,reference
+"COM early curtain-wall opaque spandrel; 1 mm metal skins, 50 mm cavity; uninsulated",WALL_AS1,5,0.6,0.95,0.4,112,0.0,30,K008;K009
+"RES/COM postwar original concrete wall 200 mm, plaster 13 mm; no insulation",WALL_AS2,2.7256,0.6,0.95,0.4,112,0.0,30,K008;K009
+"RES/COM pre-1941 original solid brick 300 mm, plaster 13 mm; no insulation",WALL_AS3,1.5604,0.68,0.92,0.32,57,0.0,30,K008;K009
+"RES/COM 1997-2004 gas-heated original brick 100 mm, concrete 150 mm, wool 57.3 mm",WALL_AS4,0.5556,0.68,0.92,0.32,57,0.0,30,K008;K009
+"RES/COM 1978-82 original brick 100 mm, concrete 150 mm, wool 61.6 mm",WALL_AS5,0.5263,0.68,0.92,0.32,57,0.0,30,K008;K009
+"RES/COM 2005-16 original brick 100 mm, concrete 150 mm, continuous wool 100 mm",WALL_AS6,0.358,0.68,0.92,0.32,57,0.0,30,K008;K009
+"RES/COM 1983-96 original brick 100 mm, concrete 150 mm, wool 108.9 mm",WALL_AS7,0.3333,0.68,0.92,0.32,57,0.0,30,K008;K009
+"COM recent original brick 100 mm, concrete 150 mm, continuous wool 119.9 mm",WALL_AS8,0.307,0.68,0.92,0.32,57,0.0,30,K008;K009
+"RES recent original brick 100 mm, concrete 150 mm, continuous wool 137.4 mm",WALL_AS9,0.273,0.68,0.92,0.32,57,0.0,30,K008;K009
+Internal masonry partition reference; not an external heat-transfer surface,WALL_AS10,3.2,0.6,0.95,0.4,34,0.0,30,K008;K009

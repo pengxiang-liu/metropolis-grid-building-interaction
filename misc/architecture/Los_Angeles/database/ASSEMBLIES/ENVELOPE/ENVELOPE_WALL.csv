@@ -1,0 +1,15 @@
+description,code,U_wall,a_wall,e_wall,r_wall,GHG_wall_kgCO2m2,GHG_biogenic_wall_kgCO2m2,Service_Life_wall,reference
+"COM mid-century concrete infill 200 mm, plaster 13 mm; no original insulation",WALL_AS1,2.7633,0.6,0.9,0.4,112,0.0,30,K008
+"COM early solid brick 230 mm, plaster 13 mm; no original insulation",WALL_AS2,1.835,0.6,0.9,0.4,112,0.0,30,K008
+"RES pre-code stucco frame; 19 mm render, 89 mm empty cavity, 13 mm plaster",WALL_AS3,1.5663,0.6,0.9,0.4,112,0.0,30,K008
+"COM early solid brick 330 mm, plaster 13 mm; no original insulation",WALL_AS4,1.4819,0.6,0.9,0.4,112,0.0,30,K008
+"RES early timber frame; 19 mm wood siding, 89 mm empty cavity, 13 mm plaster",WALL_AS5,1.2745,0.6,0.9,0.4,112,0.0,30,K008
+"COM concrete wall 200 mm, plaster 13 mm; original mineral wool 38 mm, nominal R-5",WALL_AS6,0.8049,0.6,0.9,0.4,112,0.0,30,K008
+"COM concrete wall 200 mm, plaster 13 mm; original mineral wool 57 mm, nominal R-7.5",WALL_AS7,0.5943,0.6,0.9,0.4,112,0.0,30,K008
+"RES original stucco timber wall; 89 mm R-11 cavity insulation, 13 mm plaster",WALL_AS8,0.5932,0.6,0.9,0.4,112,0.0,30,K008
+"RES original stucco timber wall; 89 mm R-13 cavity insulation, 13 mm plaster",WALL_AS9,0.5429,0.6,0.9,0.4,112,0.0,30,K008
+"COM concrete wall 200 mm, plaster 13 mm; original mineral wool 72 mm, nominal R-9.5",WALL_AS10,0.4914,0.6,0.9,0.4,112,0.0,30,K008
+"RES original stucco timber wall; 140 mm R-19 cavity insulation, 13 mm plaster",WALL_AS11,0.3926,0.6,0.9,0.4,112,0.0,30,K008
+RES stucco frame; original 140 mm R-21 cavity and 38 mm R-5 continuous mineral wool,WALL_AS12,0.2735,0.6,0.9,0.4,112,0.0,30,K008
+Internal brick partition; reference thermal and embodied properties,WALL_AS13,3.2,0.6,0.95,0.4,34,0.0,30,K008
+Internal drywall partition; reference thermal and embodied properties,WALL_AS14,3.2,0.6,0.95,0.4,73,0.0,30,K008

@@ -12,13 +12,13 @@ pretrained_weights:
     backbone: ""
     model: ""
   resnet50:
-    backbone: ""
+    backbone: ".tmp/model/satlas-pretrain/sentinel2_resnet50_si_rgb.pth"
     model: ""
   resnet101:
     backbone: ""
     model: ""
   resnet152:
-    backbone: ""
+    backbone: ".tmp/model/satlas-pretrain/sentinel2_resnet152_si_rgb.pth"
     model: ""
 head:
   decode:

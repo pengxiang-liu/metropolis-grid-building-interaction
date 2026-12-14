@@ -1,0 +1,18 @@
+meta:
+  network: vae
+  dataset: footprint
+  stage: annotation
+basic:
+  task: regression
+  backbone: resnet_vae
+  latent_dims: 5
+  batch_size: 512
+  pretrain_backbone: false
+loss:
+  criterion: [reconstruction_loss]
+metric:
+  mean_squared_error:
+    mode: regression
+evaluation:
+  min: [MSE]
+  max: []

@@ -1,0 +1,4 @@
+description,code,shading_location,rf_sh,shading_setpoint_Wm2,reference
+No additional movable shading; geometric obstruction modelled separately,SHADING_AS0,interior,1.0,300,K010
+Interior venetian blinds; reference active factor and threshold,SHADING_AS1,interior,0.15,300,K010
+Interior roller blind; reference active factor and threshold,SHADING_AS2,interior,0.08,300,K010

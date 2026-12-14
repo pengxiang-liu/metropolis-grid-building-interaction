@@ -1,0 +1,12 @@
+description,code,U_win,G_win,e_win,F_F,GHG_win_kgCO2m2,GHG_biogenic_win_kgCO2m2,Service_Life_win,reference
+"COM original single clear glazing, metal frame without thermal break",WINDOW_AS1,7.3817,0.85,0.89,0.2,47,0,30,K009
+RES/COM original wood-frame single clear glazing; no storm-window retrofit,WINDOW_AS2,4.8,0.85,0.89,0.2,47,0,30,K009
+"RES/COM original double clear glazing, metal frame without thermal break",WINDOW_AS3,4.5994,0.75,0.89,0.2,62,0,30,K009
+"COM original double tinted glazing; metal frame, no thermal break",WINDOW_AS4,4.5994,0.5,0.89,0.2,62,0,30,K009
+COM original thermal-break metal double Low-E glazing; e=0.10 reference,WINDOW_AS5,2.7823,0.67,0.1,0.2,123,0,30,K009
+RES original wood/vinyl double clear glazing; later twentieth-century reference,WINDOW_AS6,2.7256,0.75,0.89,0.2,62,0,30,K009
+COM modern original fixed double Low-E window; CZ5 2018 design-limit proxy,WINDOW_AS7,2.1577,0.475,0.1,0.2,123,0,30,K009
+COM recent original fixed double Low-E window; CZ5 2021 design-limit proxy,WINDOW_AS8,2.0442,0.475,0.1,0.2,123,0,30,K009
+RES original wood/vinyl double Low-E argon glazing; e=0.10 reference,WINDOW_AS9,1.9306,0.67,0.1,0.2,123,0,30,K009
+RES modern original double Low-E window; CZ5 2018 design-limit proxy,WINDOW_AS10,1.7035,0.67,0.1,0.2,123,0,30,K009
+RES recent original double Low-E solar-control window; CZ5 2021 design proxy,WINDOW_AS11,1.7035,0.5,0.1,0.2,123,0,30,K009

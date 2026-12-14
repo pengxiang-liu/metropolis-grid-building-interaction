@@ -15,10 +15,42 @@ for the power-related features in the city.
 import os
 import configparser
 import argparse
+import logging
+import sys
 import time
 
 from qgis.core import *
+from qgis.PyQt.QtCore import qFormatLogMessage, qInstallMessageHandler
+from contextlib import contextmanager
 from tqdm import tqdm
+
+
+# ----------------------------------------------------------------------- #
+@contextmanager
+def quiet_quickosm():
+    """Silence QuickOSM logs during a synchronous run"""
+    logger = logging.getLogger("QuickOSM")
+    was_disabled = logger.disabled
+
+    def qt_message_handler(message_type, context, message):
+        if message.startswith("content-type missing in HTTP POST,"):
+            return
+        if message.startswith("Logged critical:") and "QuickOSM" in message:
+            return
+        if previous_handler is not None:
+            previous_handler(message_type, context, message)
+        else:
+            sys.stderr.write(
+                qFormatLogMessage(message_type, context, message) + "\n"
+            )
+
+    previous_handler = qInstallMessageHandler(qt_message_handler)
+    logger.disabled = True
+    try:
+        yield
+    finally:
+        logger.disabled = was_disabled
+        qInstallMessageHandler(previous_handler)
 
 
 # ----------------------------------------------------------------------- #
@@ -41,12 +73,11 @@ def crawl_quickosm(config, args, processing, pqt):
     area = df_row["geocode_area"]
     
     # download the data
-    tasks = ["line", "cable"]
+    tasks = ["line", "cable", "tower", "substation"]
     for task in tqdm(tasks):
         fp_out = os.path.join(fp_dmp, f"{task}.gpkg")
         if not os.path.exists(fp_out):
             download_by_area(processing, pqt, area, task, fp_out)
-            time.sleep(2)
         else:
             print(f"Power {task} data have already been collected.")
 
@@ -55,24 +86,23 @@ def crawl_quickosm(config, args, processing, pqt):
 # download by area
 def download_by_area(processing, pqt, area, task, fp_out):
 
-    # print the info
-    print(f"Downloading {fp_out}...")
     # run the crawl with retry mechanism
     total_attempts = 0
     while True:
         try:
-            processing.run("quickosm:downloadosmdatainareaquery", {
-                'KEY': "power",
-                'VALUE': task,
-                'TYPE_MULTI_REQUEST': '',
-                'AREA': area,
-                'TIMEOUT': 25,
-                'SERVER': 'https://overpass-api.de/api/interpreter',
-                'FILE': fp_out
-            })
+            with quiet_quickosm():
+                processing.run("quickosm:downloadosmdatainareaquery", {
+                    'KEY': "power",
+                    'VALUE': task,
+                    'TYPE_MULTI_REQUEST': '',
+                    'AREA': area,
+                    'TIMEOUT': 25,
+                    'SERVER': 'https://overpass-api.de/api/interpreter',
+                    'FILE': fp_out
+                }, feedback = QgsProcessingFeedback(False))
             break
         except Exception as e:
-            time.sleep(2)
+            time.sleep(10)
             total_attempts += 1
             if total_attempts >= 15:
                 raise ValueError("Max attempts reached.")
@@ -106,10 +136,10 @@ if __name__ == "__main__":
     args = parse_option(config)
 
     # modify system path
-    import sys
     sys.path.append(config.get("qgis", "sys_plugins"))
     sys.path.append(config.get("qgis", "usr_plugins"))
     sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    from pyqgistool import shutdown_qgis
     
     # set temporary folder to store the intermediate files
     for v in ["TMP", "TEMP", "TMPDIR"]:
@@ -119,24 +149,24 @@ if __name__ == "__main__":
     QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
     # create a reference to the QgsApplication without the GUI.
     qgis_app = QgsApplication([], False)
-    # load providers
-    qgis_app.initQgis()
+    try:
+        # load providers
+        qgis_app.initQgis()
 
-    # load processing framework and add the quickosm provider
-    import processing
-    from QuickOSM.quick_osm_processing.provider import Provider
-    provider = Provider()
-    QgsApplication.processingRegistry().addProvider(provider)
-    from processing.core.Processing import Processing
-    Processing.initialize()
+        # load processing framework and add the quickosm provider
+        import processing
+        from QuickOSM.quick_osm_processing.provider import Provider
+        provider = Provider()
+        QgsApplication.processingRegistry().addProvider(provider)
+        from processing.core.Processing import Processing
+        Processing.initialize()
 
-    # import pyqgistool module
-    import pyqgistool as pqt
-    # import pandas after QGIS initialization
-    import pandas as pd
+        # import pyqgistool module
+        import pyqgistool as pqt
+        # import pandas after QGIS initialization
+        import pandas as pd
 
-    # main function
-    crawl_quickosm(config, args, processing, pqt)
-
-    # remove the provider and layer registries from memory
-    qgis_app.exitQgis()
+        # main function
+        crawl_quickosm(config, args, processing, pqt)
+    finally:
+        shutdown_qgis(qgis_app)

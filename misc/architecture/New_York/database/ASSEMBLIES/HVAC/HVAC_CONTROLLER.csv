@@ -1,0 +1,4 @@
+description,code,dT_Qhs,dT_Qcs,reference
+Conventional retained thermostat control; reference temperature corrections,HVAC_CONTROLLER_AS1,2.5,-2.5,K011
+Renewed PI control; reference temperature corrections,HVAC_CONTROLLER_AS2,1.2,-1.2,K011
+Renewed tuned PI control; reference temperature corrections,HVAC_CONTROLLER_AS3,0.9,-0.9,K011

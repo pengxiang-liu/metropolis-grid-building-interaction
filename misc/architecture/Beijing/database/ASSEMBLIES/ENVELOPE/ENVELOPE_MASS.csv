@@ -1,0 +1,4 @@
+description,code,Cm_Af,reference
+Light internal thermal-mass reference grade,CONSTRUCTION_AS1,110000,K008;K011
+Medium internal thermal-mass reference grade,CONSTRUCTION_AS2,165000,K008;K011
+Heavy internal thermal-mass reference grade,CONSTRUCTION_AS3,300000,K008;K011

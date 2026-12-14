@@ -1,10 +1,15 @@
 model_zoo:
   resnet: "mubex_resnet"
+  swin: "mubex_swin"
 pretrained_weights:
   mubex_resnet:
-    backbone_ut: "data/TBD/annotation/checkpoints/resnet-metropolis_TBD_ut/latest/model_best.pth"
-    backbone_cy: "data/TBD/annotation/checkpoints/resnet-metropolis_TBD_cy/latest/model_best.pth"
-    backbone_ht: "data/TBD/annotation/checkpoints/resnet-metropolis_TBD_ht/latest/model_best.pth"
+    backbone_ut: "data/{city}/annotation/checkpoints/resnet-{city_slug}-ut/{map_service}/latest/model_best.pth"
+    backbone_cy: "data/{city}/annotation/checkpoints/resnet-{city_slug}-cy/{map_service}/latest/model_best.pth"
+    backbone_ht: "data/{city}/annotation/checkpoints/resnet-{city_slug}-ht/{map_service}/latest/model_best.pth"
+  mubex_swin:
+    backbone_ut: "data/{city}/annotation/checkpoints/swin-{city_slug}-ut/{map_service}/latest/model_best.pth"
+    backbone_cy: "data/{city}/annotation/checkpoints/swin-{city_slug}-cy/{map_service}/latest/model_best.pth"
+    backbone_ht: "data/{city}/annotation/checkpoints/swin-{city_slug}-ht/{map_service}/latest/model_best.pth"
 callbacks:
   switch_layer.tau: [0.10, 0.05]
 head:

@@ -1,0 +1,6 @@
+description,code,class_hs,convection_hs,Qhsmax_Wm2,dThs_C,Tshs0_ahu_C,dThs0_ahu_C,Th_sup_air_ahu_C,Tshs0_aru_C,dThs0_aru_C,Th_sup_air_aru_C,Tshs0_shu_C,dThs0_shu_C,reference
+No installed space-heating terminal,HVAC_HEATING_AS0,NONE,0.0,0,0.0,,,,,,,,,K009;K013
+CENTRAL_AC; 28 C design supply air; sized emission/airflow representative,HVAC_HEATING_AS1,CENTRAL_AC,1.0,500,-1.1,50,10,28,50,10,28,,,K009;K013;K026
+"Updated air-air heating surrogate; air 36 C, virtual water 50/40 C; HP4/HP5/HP6",HVAC_HEATING_AS2,CENTRAL_AC,1.0,500,-1.1,50,10,36.0,50,10,36.0,,,K009;K013
+"Hydronic AHU/ARU heating 45/38 C, air 36 C; HP7 or electric boiler",HVAC_HEATING_AS3,CENTRAL_AC,1.0,500,-1.1,45,7,36.0,45,7,36.0,,,K009;K013
+CENTRAL_AC; 40 C design supply air; sized emission/airflow representative,HVAC_HEATING_AS4,CENTRAL_AC,1.0,500,-1.1,50,10,40,50,10,40,,,K009;K013;K026

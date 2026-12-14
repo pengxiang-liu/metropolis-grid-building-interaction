@@ -1,0 +1,5 @@
+description,code,class_dhw,Tsww0_C,Qwwmax_Wm2,reference
+No domestic hot-water service,HVAC_HOTWATER_AS0,NONE,0,0,K011
+45C point-of-use hot water; not a hot-water storage sanitation model,HVAC_HOTWATER_AS1,MEDIUM_TEMP,45,500,K011
+55C heat-pump-only hot water; HP4 rating endpoint; no high-temperature boost,HVAC_HOTWATER_AS2,HIGH_TEMP,55,500,K011
+60C tropical hot-water storage/distribution reference; local hygiene design still required,HVAC_HOTWATER_AS3,HIGH_TEMP,60,500,K011

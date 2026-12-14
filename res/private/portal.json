@@ -1,0 +1,25 @@
+{
+    "tianditu": {
+        "k1": "",
+        "k2": "",
+        "k3": "",
+        "k4": "",
+        "k5": ""
+    },
+    "cdsapi": {
+        "url": "",
+        "key": ""
+    },
+    "carto": {
+        "api": ""
+    },
+    "socrata": {
+        "api_key_id": "",
+        "api_key_secret": "",
+        "app_token": ""
+    },
+    "onemap": {
+        "email": "",
+        "password": ""
+    }
+}

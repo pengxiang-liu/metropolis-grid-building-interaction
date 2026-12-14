@@ -1,0 +1,3 @@
+description,code,feedstock,scale,efficiency,reference
+No electricity supply; explicit absent-service option,SUPPLY_ELECTRICITY_AS0,NONE,NONE,0,K007;K011
+Purchased Victorian grid electricity; 2024-25 factor proxy in GRID,SUPPLY_ELECTRICITY_AS1,GRID,BUILDING,0.99,K007;K011

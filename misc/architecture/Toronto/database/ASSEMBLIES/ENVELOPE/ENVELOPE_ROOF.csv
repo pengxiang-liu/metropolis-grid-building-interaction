@@ -1,0 +1,8 @@
+description,code,U_roof,a_roof,e_roof,r_roof,GHG_roof_kgCO2m2,GHG_biogenic_roof_kgCO2m2,Service_Life_roof,reference
+"RES/COM postwar concrete flat roof; deck 200 mm, plaster 13 mm, no insulation",ROOF_AS1,2.9684,0.85,0.94,0.15,113,0,60,K008;K009
+"RES/COM early flat timber roof; deck 25 mm, plaster 13 mm, no insulation",ROOF_AS2,2.2798,0.85,0.94,0.15,113,0,60,K008;K009
+"RES/COM 1978-82 original concrete 200 mm, rigid insulation 36.0 mm",ROOF_AS3,0.5263,0.85,0.94,0.15,113,0,60,K008;K009
+"RES/COM 1997-2004 gas-heated original concrete 200 mm, rigid insulation 40.6 mm",ROOF_AS4,0.4762,0.85,0.94,0.15,113,0,60,K008;K009
+"RES/COM 1983-96 original concrete 200 mm, rigid insulation 52.1 mm",ROOF_AS5,0.3846,0.85,0.94,0.15,113,0,60,K008;K009
+"RES/COM 2005-16 original concrete 200 mm, rigid insulation 91.2 mm",ROOF_AS6,0.2326,0.85,0.94,0.15,113,0,60,K008;K009
+"RES/COM recent original concrete roof 200 mm, above-deck rigid insulation 132.5 mm",ROOF_AS7,0.164,0.85,0.94,0.15,113,0,60,K008;K009

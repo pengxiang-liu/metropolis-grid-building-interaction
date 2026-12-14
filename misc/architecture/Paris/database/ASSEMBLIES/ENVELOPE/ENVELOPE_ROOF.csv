@@ -1,0 +1,11 @@
+description,code,U_roof,a_roof,e_roof,r_roof,GHG_roof_kgCO2m2,GHG_biogenic_roof_kgCO2m2,Service_Life_roof,reference
+"Timber pitched zinc roof; pre-1975, original insulation 0 mm",ROOF_AS1,2.5,0.3,0.09,0.7,112,0,60,K009
+"Concrete flat roof 200 mm; pre-1975, original insulation 0 mm",ROOF_AS2,2.5,0.6,0.94,0.4,112,0,60,K009
+"Concrete flat roof 200 mm; 1975-1989, original insulation 50 mm",ROOF_AS3,0.6061,0.6,0.94,0.4,112,0,60,K009
+"Concrete flat roof 200 mm; 1990-1999, original insulation 80 mm",ROOF_AS4,0.4167,0.6,0.94,0.4,112,0,60,K009
+"Concrete flat roof 200 mm; 2000-2009, original insulation 120 mm",ROOF_AS5,0.2941,0.6,0.94,0.4,112,0,60,K009
+"Timber pitched tile roof; 2000-2009, original insulation 120 mm",ROOF_AS6,0.2941,0.55,0.91,0.45,112,0,60,K009
+"Concrete flat roof 200 mm; 2010-2019, original insulation 200 mm",ROOF_AS7,0.1852,0.6,0.94,0.4,112,0,60,K009
+"Timber pitched tile roof; 2010-2019, original insulation 200 mm",ROOF_AS8,0.1852,0.55,0.91,0.45,112,0,60,K009
+"Concrete flat roof 200 mm; 2020-2025, original insulation 280 mm",ROOF_AS9,0.1351,0.6,0.94,0.4,112,0,60,K009
+"Timber pitched tile roof; 2020-2025, original insulation 280 mm",ROOF_AS10,0.1351,0.55,0.91,0.45,112,0,60,K009

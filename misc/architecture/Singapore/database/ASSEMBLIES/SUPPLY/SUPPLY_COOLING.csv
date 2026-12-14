@@ -1,0 +1,19 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No space-cooling supply,SUPPLY_COOLING_AS0,-,-,-,NONE,K012
+Room split DX; reference seasonal COP 3.7,SUPPLY_COOLING_AS1,AC1,-,-,BUILDING,K012
+Room split DX; 2024 retail CSPF 6.32 proxy,SUPPLY_COOLING_AS2,AC3,-,-,BUILDING,K012
+Ducted split DX; reference seasonal COP 3.5,SUPPLY_COOLING_AS3,AC2,-,-,BUILDING,K012
+VRF constant-efficiency equivalent; IEER 4.35 proxy,SUPPLY_COOLING_AS4,AC4,-,-,BUILDING,K012
+Air-cooled chilled water; rated COP 3.17 includes condenser fans,SUPPLY_COOLING_AS5,CH3,-,-,BUILDING,K012
+Air-cooled chilled water; rated COP 3.30 includes condenser fans,SUPPLY_COOLING_AS6,CH4,-,-,BUILDING,K012
+Water-cooled chilled water; effective COP 4.7 plus wet tower,SUPPLY_COOLING_AS7,CH2,-,CT1,BUILDING,K012
+Water-cooled chilled water; effective COP 6.3 plus wet tower,SUPPLY_COOLING_AS8,CH1,-,CT1,BUILDING,K012
+Room single-split DX; 2024 retail CSPF 6.93; nominal 2480 W unit,SUPPLY_COOLING_AS9,AC5,-,-,BUILDING,K012;K021
+Room single-split DX; 2024 retail CSPF 7.47; nominal 2620 W unit,SUPPLY_COOLING_AS10,AC6,-,-,BUILDING,K012;K021
+Building cs service; CH5; declared representative performance proxy,SUPPLY_COOLING_AS11,CH5,-,CT1,BUILDING,K012;K024
+Building cooling; AC7; documented performance and service boundary,SUPPLY_COOLING_AS12,AC7,-,-,BUILDING,K012;K025
+Building cooling; AC8; documented performance and service boundary,SUPPLY_COOLING_AS13,AC8,-,-,BUILDING,K012;K025
+Building cooling; AC9; documented performance and service boundary,SUPPLY_COOLING_AS14,AC9,-,-,BUILDING,K012;K025
+Building cooling; CH6; documented performance and service boundary,SUPPLY_COOLING_AS15,CH6,-,CT1,BUILDING,K012;K024;K025
+Building cooling; CH7; documented performance and service boundary,SUPPLY_COOLING_AS16,CH7,-,CT1,BUILDING,K012;K024;K025
+Building cooling; CH8; documented performance and service boundary,SUPPLY_COOLING_AS17,CH8,-,CT1,BUILDING,K012;K024;K025

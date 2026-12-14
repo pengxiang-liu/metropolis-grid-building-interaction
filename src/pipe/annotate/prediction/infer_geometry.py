@@ -15,6 +15,7 @@ well-trained machine learning models.
 import os
 import torch
 import yaml
+import json
 import cv2 as cv
 import pandas as pd
 
@@ -27,12 +28,12 @@ from torchvision.transforms import transforms as T
 # dataset for inference
 class building_dataset(Dataset):
 
-    def __init__(self, uid_collection, fp_fpt):
+    def __init__(self, uid_collection, fp_fpt, image_size = 64):
         super(building_dataset, self).__init__()
         self.uid_collection = uid_collection
         self.fp_fpt = fp_fpt
         self.transform = T.Compose([
-            T.ToTensor(), T.Resize(28)
+            T.ToTensor(), T.Resize((image_size, image_size))
         ])
 
     def __len__(self):
@@ -48,42 +49,40 @@ class building_dataset(Dataset):
 
 # ----------------------------------------------------------------------- #
 # infer latent feature
-def infer_footprint_feature(config, args, network, uid_collection):
+def infer_footprint_feature(config, args, network, uid_collection, mps):
 
     # get the arguments
     city = args.city  # city
-    map_feature = args.map_feature  # map feature provider
-    # set the task name
-    task = "footprint"  # task name
+    name = args.models["fp"]["network"]
+    # set the attribute
+    attr = "footprint"  # attribute
     # set the path
     fp_dir = os.path.join(config.get("path", "data"), city)
     fp_ckp = os.path.join(fp_dir, "annotation", "checkpoints",
-                          f"vae-metropolis_{city.lower()}_fp", "latest")
+                          f"{name}-{city.lower()}-fp", mps, "latest")
     fp_pre = os.path.join(fp_dir, "preparation")
-    fp_fpt = os.path.join(fp_pre, "imagery", "footprint", map_feature)
+    fp_fpt = os.path.join(fp_pre, "imagery", "footprint", mps)
     fp_dmp = os.path.join(fp_dir, "annotation", "prediction")
-    fp_out = os.path.join(fp_dmp, f"{task}.csv")
+    fp_out = os.path.join(fp_dmp, f"{attr}.csv")
     for f in [fp_dmp]:
         if not os.path.exists(f):
             os.makedirs(f)
     if os.path.exists(fp_out):
-        print(f"Inference for {task} already exists")
+        print(f"Inference for {attr} already exists")
         return
     
-    # set the device
+    # load the model and set the batch size
     device = determine_device()
-    batch_size = determine_batch_size(device)
+    model = load_model(network, fp_ckp, device)
+    batch_size = determine_batch_size(device, args.models["fp"])
 
     # create the dataset and dataloader
-    dataset = building_dataset(uid_collection, fp_fpt)
+    dataset = building_dataset(uid_collection, fp_fpt, model.image_size)
     dataloader = DataLoader(
         dataset, batch_size = batch_size, shuffle = False, 
         num_workers = 4, pin_memory = False
     )
     
-    # load the model
-    model = load_model(network, fp_ckp, device)
-
     # infer the construction year of the buildings
     data = []
     with torch.inference_mode():
@@ -113,6 +112,9 @@ def load_model(network, fp_ckp, device):
     # load the configuration file
     with open(fp_cfg, "r") as f:
         cfg = yaml.load(f, Loader = yaml.FullLoader)
+    # restore trained weights without loading pretrained weights again
+    cfg["basic"]["pretrain_backbone"] = False
+    cfg["basic"]["pretrain_model"] = False
     # load the model
     ckpt = torch.load(fp_pth, map_location = "cpu", weights_only = True)
     # load the model
@@ -148,17 +150,31 @@ def determine_device():
 
 
 # ----------------------------------------------------------------------- #
-# determine batch size based on the available GPU memory
-def determine_batch_size(device):
-    free_memory, _ = torch.cuda.mem_get_info(device)
-    free_memory = round(free_memory / (1024 ** 3))  # convert to GB
-    match free_memory:
-        case _ if free_memory <= 8:
-            batch_size = 32
-        case _ if free_memory <= 16:
-            batch_size = 64
-        case _ if free_memory <= 24:
-            batch_size = 128
-        case _:
-            batch_size = 256
-    return batch_size
+# determine batch size from model settings and available GPU memory
+def determine_batch_size(device, model) -> int:
+    """Estimate an inference batch size while reserving 20% of total GPU memory."""
+
+    # resolve the default backbone
+    network = model["network"]
+    backbone = model.get("backbone")
+    if backbone is None:
+        backbone = "resnet_vae"
+    # extra fixed and per-sample memory in GiB; model weights are already loaded
+    # FP32 encoder inference, grayscale 64 x 64, tested on RTX 4060
+    memory_table = {
+        ("vae", "resnet_vae"): (0.25, 0.001),
+        ("vae", "vanilla_vae"): (0.25, 0.0001)
+    }
+    key = (network, backbone)
+    if key not in memory_table:
+        raise ValueError(f"Unknown model: {network} - {backbone}")
+    # reserve 20% of total GPU memory
+    free_memory, total_memory = torch.cuda.mem_get_info(device)
+    available_memory = (free_memory - total_memory * 0.2) / (1024 ** 3)
+    fixed_memory, sample_memory = memory_table[key]
+    batch_size = min(256, int((available_memory - fixed_memory) / sample_memory))
+    if batch_size < 1:
+        raise RuntimeError(
+            f"Insufficient GPU memory for {network} - {backbone} on {device}."
+        )
+    return 2 ** (batch_size.bit_length() - 1)

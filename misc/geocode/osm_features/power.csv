@@ -1,21 +1,23 @@
-﻿key,value,description
-power,cable,"An insulated cable carrying electrical power, such as transmission or distribution cables located underground and undersea cables"
-power,catenary_mast,A pole supporting the overhead wires used to supply electricity to vehicles equipped with a pantograph such as trams and trains.
-power,compensator,A static power device used to ensure power quality and electrical network resilience.
-power,connection,A free-standing electrical connection between two or more power lines or cables.
-power,converter,"A device to convert power between alternating and direct current electrical power: often, but not only, over high voltage networks"
-power,generator,"A device which converts one form of energy to another, for example, an electrical generator."
-power,heliostat,A mirror of a heliostat device
-power,insulator,An electrical insulator which connects a power line to a support structure and prevents grounding.
-power,inverter,A device to convert power from direct current to alternating current.
-power,line,"High-voltage power lines used for power transmission, usually supported by towers or pylons"
-power,minor_line,"Minor power lines forming the distribution grid, usually carried by poles."
-power,plant,"An industrial facility where power (electricity, useful heat, biogas) is produced by individual power generator units."
-power,pole,"A single pole supporting power lines, often a wood, steel, or concrete mast designed to carry minor power lines."
-power,portal,"A supporting structure for power lines, composed of vertical legs with cables between them attached to a horizontal crossarm."
-power,substation,"A facility which controls the flow of electricity in a power network with transformers, switchgear or compensators."
-power,switch,A device which allows electrical network operators to power up & down lines and transformers in substations or along the power grid.
-power,switchgear,"A switchgear, which comprises one or more busbar assemblies and a number of bays each connecting a circuit to the busbar assembly."
-power,terminal,"A point of connection where an overhead power line ends on a building or wall; for example, when connecting it to an indoor substation."
-power,tower,A tower or pylon carrying high voltage electricity cables. Often constructed from steel latticework but tubular or solid pylons are also used.
-power,transformer,A device for stepping up or down electric voltage. Large power transformers are typically located inside substations
+﻿key,value,comment,photo
+power,cable,"An insulated cable carrying electrical power, such as transmission or distribution cables located underground and undersea cables",https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Power_to_the_People_-_geograph.org.uk_-_560240.jpg/120px-Power_to_the_People_-_geograph.org.uk_-_560240.jpg
+power,catenary_mast,A pole supporting the overhead wires used to supply electricity to vehicles equipped with a pantograph such as trams and trains.,https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Stahl-Oberleitungsmast_Deutsche_Bahn.jpg/120px-Stahl-Oberleitungsmast_Deutsche_Bahn.jpg
+power,compensator,A static power device used to ensure power quality and electrical network resilience.,https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/NoxonReactor.jpg/120px-NoxonReactor.jpg
+power,connection,"A free-standing electrical connection between two or more power lines or cables, not on power tower/pole/portal etc.",https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/D%C3%BClmen%2C_Umspannstation_--_2014_--_0005.jpg/120px-D%C3%BClmen%2C_Umspannstation_--_2014_--_0005.jpg
+power,converter,"A device to convert power between alternating and direct current electrical power: often, but not only, over high voltage networks",https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Pole_2_Thyristor_Valve.jpg/120px-Pole_2_Thyristor_Valve.jpg
+power,generator,"A device which converts one form of energy to another, for example, an electrical generator.",https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Eoliennes_Gaspesie.jpg/120px-Eoliennes_Gaspesie.jpg
+power,heliostat,A mirror of a heliostat device,https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Heliostat.jpg/120px-Heliostat.jpg
+power,insulator,An electrical insulator which connects a power line to a support structure and prevents grounding.,https://wiki.openstreetmap.org/w/images/thumb/4/48/Power_insulator.png/120px-Power_insulator.png
+power,inverter,A device to convert power from direct current to alternating current.,https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Ely_000233_166402_510764_4578_%2836775932636%29.jpg/120px-Ely_000233_166402_510764_4578_%2836775932636%29.jpg
+power,line,"High-voltage power lines used for power transmission, usually supported by towers or pylons",https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Freileitung-Biblis.jpg/120px-Freileitung-Biblis.jpg
+line,busbar,"Identifies a power line as a busbar, the central connection in a substation",https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/110kV-Sammelschienen.jpg/120px-110kV-Sammelschienen.jpg
+line,bay,A power line within a substation which connects a circuit to a busbar.,
+power,minor_line,"Minor power lines forming the distribution grid, usually carried by poles.",https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/SSE_Power_Distribution_11kv_power_lines_-_geograph.org.uk_-_5221535.jpg/120px-SSE_Power_Distribution_11kv_power_lines_-_geograph.org.uk_-_5221535.jpg
+power,plant,"An industrial facility where power (electricity, useful heat, biogas) is produced by individual power generator units.",https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Three_mile_island_062010.jpg/120px-Three_mile_island_062010.jpg
+power,pole,"A single pole supporting power lines, often a wood, steel, or concrete mast designed to carry minor power lines.",https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/07335jfPuregold_Estero_Maypajo_Market_J._P._Rizal_Mabini_Streets_Casili_Bridge_Caloocan_Cityfvf_26.jpg/120px-07335jfPuregold_Estero_Maypajo_Market_J._P._Rizal_Mabini_Streets_Casili_Bridge_Caloocan_Cityfvf_26.jpg
+power,portal,"A supporting structure for power lines, composed of vertical legs with cables between them attached to a horizontal crossarm.",https://wiki.openstreetmap.org/w/images/thumb/7/7c/Power_substation_portal.jpg/120px-Power_substation_portal.jpg
+power,substation,"A facility which controls the flow of electricity in a power network with transformers, switchgear or compensators.",https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Legacy_National_Grid_Substation_-_geograph.org.uk_-_39134.jpg/120px-Legacy_National_Grid_Substation_-_geograph.org.uk_-_39134.jpg
+power,switch,A device which allows electrical network operators to power up & down lines and transformers in substations or along the power grid.,https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Hochspannungsschalter.JPG/120px-Hochspannungsschalter.JPG
+power,switchgear,"A switchgear, which comprises one or more busbar assemblies and a number of bays each connecting a circuit to the busbar assembly.",https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Kernkraftwerk_Grafenrheinfeld_14.jpg/120px-Kernkraftwerk_Grafenrheinfeld_14.jpg
+power,terminal,"A point of connection where an overhead power line ends on a building or wall; for example, when connecting it to an indoor substation.",https://wiki.openstreetmap.org/w/images/thumb/a/a6/Trafohaus.jpg/120px-Trafohaus.jpg
+power,tower,A tower or pylon carrying high voltage electricity cables. Often constructed from steel latticework but tubular or solid pylons are also used.,https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Electricity_pylon_DSCI0402.jpg/120px-Electricity_pylon_DSCI0402.jpg
+power,transformer,A device for stepping up or down electric voltage. Large power transformers are typically located inside substations,https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Trafostation_Alter_Hellweg_IMGP4722.jpg/120px-Trafostation_Alter_Hellweg_IMGP4722.jpg

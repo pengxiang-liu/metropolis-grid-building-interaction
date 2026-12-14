@@ -1,0 +1,5 @@
+no.,fuel,rated net capacity (MW),variable generation cost (2025 USD/MWh),start-up cost (2025 USD/start),shut-down cost (2025 USD/shutdown),reference
+1,oil,5,223.105,90.77,0,K001;K003;K004;K008;K014;K033
+2,oil,20,187.823,263.03,0,K001;K003;K004;K008;K014;K033
+3,oil,100,228.115,24360.49,0,K001;K003;K004;K008;K014;K033
+4,oil,300,210.640,73081.47,0,K001;K003;K004;K008;K014;K033

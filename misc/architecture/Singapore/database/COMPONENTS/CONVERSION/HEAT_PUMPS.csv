@@ -1,0 +1,12 @@
+description,code,type,cap_min,cap_max,unit,min_eff_rating_seasonal,V_power_supply,T_evap_design,T_cond_design,medium_evap_side,medium_cond_side,currency,a,b,c,d,e,LT_yr,O&M_%,IR_%,assumption,reference
+"Brine-air heat pump; retained reference candidate, not selected for Singapore representative systems",HP1,geothermal,0,40000,W,3.1,380,0,27,brine,air,USD-2015,0,197.11751662971176,0.49,0,0,20,1,5,,K001
+"Brine-air heat pump; retained reference candidate, not selected for Singapore representative systems",HP1,geothermal,40000,100000000,W,2.8,380,0,27,brine,air,USD-2015,0,197.11751662971176,0.49,0,0,20,1,5,,K001
+"Water-air heat pump; retained reference candidate, not selected for Singapore representative systems",HP2,water-source,0,21000,W,4.3,380,20,27,water,air,USD-2015,0,9.859201773835919,1,0,-0.547150776053215,25,5,6,,K001
+"Water-air heat pump; retained reference candidate, not selected for Singapore representative systems",HP2,water-source,21000,40000,W,4.3,380,20,27,water,air,USD-2015,0,9.859201773835919,1,0,-0.547150776053215,25,5,6,,K001
+"Water-air heat pump; retained reference candidate, not selected for Singapore representative systems",HP2,water-source,40000,75000,W,4,380,20,27,water,air,USD-2015,0,9.859201773835919,1,0,-0.547150776053215,25,5,6,,K001
+"Water-air heat pump; retained reference candidate, not selected for Singapore representative systems",HP2,water-source,75000,20000000,W,3.9,380,20,27,water,air,USD-2015,0,9.859201773835919,1,0,-0.547150776053215,25,5,6,,K001
+Air-water space-heating reference at 7/35 C; not a domestic-hot-water performance record,HP3,air-source,0,21000,W,2.2,230,7,35,air,water,USD-2015,0,7.7,1,0,0,25,5,6,cost,K001
+Air-water space-heating reference at 7/35 C; not a domestic-hot-water performance record,HP3,air-source,21000,40000,W,3.3,230,7,35,air,water,USD-2015,0,7.7,1,0,0,25,5,6,cost,K001
+Air-water space-heating reference at 7/35 C; not a domestic-hot-water performance record,HP3,air-source,40000,75000,W,3.3,230,7,35,air,water,USD-2015,0,7.7,1,0,0,25,5,6,cost,K001
+Air-water space-heating reference at 7/35 C; not a domestic-hot-water performance record,HP3,air-source,75000,10000000,W,3.2,230,7,35,air,water,USD-2015,0,7.7,1,0,0,25,5,6,cost,K001
+Air-water DHW heat pump; 15-55 C heat-up COP 4.2 used as a seasonal proxy,HP4,air-source,0,3680,W,4.2,230,20,35,air,water,USD-2015,0,7.7,1,0,0,25,5,6,"AOS CAHP efficiency mode: 3.68 kW heat/0.875 kW input, 20 DB/15 WB C air; water 15-55 C, mean 35 C; backup resistance excluded",K001;K005;K006

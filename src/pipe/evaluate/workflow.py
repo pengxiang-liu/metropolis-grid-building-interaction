@@ -33,26 +33,39 @@ def evaluate_performance(config, args, overwrite = True):
         return
     
     # run the evaluation pipeline
-    evaluate_morphology(config, args)
-    evaluate_envelope(config, args)
-    evaluate_technology(config, args)
-    evaluate_occupant(config, args)
     evaluate_accuracy(config, args)
+    evaluate_attribute(config, args)
+    evaluate_envelope(config, args)
+    evaluate_comfort(config, args)
+    evaluate_ablation(config, args)
 
 
 # ----------------------------------------------------------------------- #
-# evaluate the morphology
-def evaluate_morphology(config, args, out = "morphology"):
+# evaluate the accuracy
+def evaluate_accuracy(config, args, out = "accuracy"):
+    print("=" * 80, f"\nEvaluating {out} ...")
+    city = args.city
+    if city in ["Beijing", "Paris", "Shanghai", "Tokyo", "Toronto"]:
+        print(f"{city} is not supported for evaluation yet.")
+        return
+    script = f"eval_acc_{city.lower()}"
+    interp = "venv" if city == "Hong_Kong" else "qgis"
+    print(f"Step [1/1]: {script} ...")
+    run(config, args, f"/{out}/{script}.py", interp)
+
+
+# ----------------------------------------------------------------------- #
+# evaluate the attribute
+def evaluate_attribute(config, args, out = "attribute"):
     print("=" * 80, f"\nEvaluating {out} ...")
     # run the script pipeline
     script_pipeline = {
-        "init_instance": "qgis",
-        "init_simulation": "default",
-        "analyze_morphology": "default",
+        "eval_attribute": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
-        run(config, args, f"/morphology/{script}.py", interp)
+        run(config, args, f"/attribute/{script}.py", interp,
+            prototype = args.prototype)
 
 
 # ----------------------------------------------------------------------- #
@@ -61,62 +74,39 @@ def evaluate_envelope(config, args, out = "envelope"):
     print("=" * 80, f"\nEvaluating {out} ...")
     # run the script pipeline
     script_pipeline = {
-        "init_instance": "qgis",
-        "init_simulation": "default",
-        "analyze_wall_u": "default",
-        "analyze_roof_u": "default",
-        "analyze_window_u": "default",
-        "analyze_window_shgc": "default",
-        "analyze_heating_cop": "default",
-        "analyze_cooling_cop": "default",
+        "eval_envelope": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
-        run(config, args, f"/envelope/{script}.py", interp)
+        run(config, args, f"/envelope/{script}.py", interp,
+            prototype = args.prototype)
 
 
 # ----------------------------------------------------------------------- #
-# evaluate the technology
-def evaluate_technology(config, args, out = "technology"):
+# evaluate comfort-related HVAC configurations and efficiencies
+def evaluate_comfort(config, args, out = "comfort"):
     print("=" * 80, f"\nEvaluating {out} ...")
     # run the script pipeline
     script_pipeline = {
-        "init_instance": "qgis",
-        "init_simulation": "default",
-        "analyze_hvac": "default",
+        "eval_comfort": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
-        run(config, args, f"/technology/{script}.py", interp)
+        run(config, args, f"/comfort/{script}.py", interp,
+            prototype = args.prototype)
 
 
 # ----------------------------------------------------------------------- #
-# evaluate the occupant
-def evaluate_occupant(config, args, out = "occupant"):
+# evaluate ablation study
+def evaluate_ablation(config, args, out = "ablation"):
     print("=" * 80, f"\nEvaluating {out} ...")
     # run the script pipeline
     script_pipeline = {
-        "init_instance": "qgis",
-        "init_simulation": "default",
-        "analyze_occupant": "default",
+        "eval_ablation": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
-        run(config, args, f"/occupant/{script}.py", interp)
-
-
-# ----------------------------------------------------------------------- #
-# evaluate the accuracy
-def evaluate_accuracy(config, args, out = "accuracy"):
-    print("=" * 80, f"\nEvaluating {out} ...")
-    # run the script pipeline
-    script_pipeline = {
-        "building_annually": "qgis",
-        "building_hourly": "qgis",
-    }
-    for i, (script, interp) in enumerate(script_pipeline.items()):
-        print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
-        run(config, args, f"/accuracy/{script}.py", interp)
+        run(config, args, f"/ablation/{script}.py", interp)
 
 
 # ----------------------------------------------------------------------- #
@@ -125,13 +115,8 @@ def run(config, args, script, interp, **kwargs):
     # get the path of the current script
     fp = os.path.dirname(os.path.abspath(__file__))
     # match the interpreter
-    match interp:
-        case "default":
-            interpreter = "python"
-        case "qgis":
-            interpreter = config.get("qgis", "interpreter")
-        case _:
-            raise ValueError("Invalid interpreter: {}".format(interp))
+    assert interp in config.options("exec"), f"'{interp}' not found!"
+    interpreter = config.get("exec", interp)
     # construct the command
     cmd =  [interpreter, os.path.join(fp, *script.split('/'))]
     cmd += ['--city', args.city]
@@ -156,6 +141,8 @@ def parse_option(config):
     parser = argparse.ArgumentParser(description = "Argument Parser")
     parser.add_argument("--city", type = str, default = "Hong_Kong",
                         help = "city name")
+    parser.add_argument("--prototype", type = str, default = "PT2",
+                        help = "prototype name")
     
     # parse the arguments and return
     args = parser.parse_args()

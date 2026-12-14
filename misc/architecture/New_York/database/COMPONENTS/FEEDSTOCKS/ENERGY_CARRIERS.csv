@@ -1,0 +1,24 @@
+description,code,type,subtype,qualifier,unit_qual,mean_qual,feedstock_file,reference
+Hot air,T100A,thermal,air,temperature,°C,100,-,K001
+Warm air,T35A,thermal,air,temperature,°C,35,-,K001
+Room temperature air,T25A,thermal,air,temperature,°C,25,-,K001
+Cold air,T10A,thermal,air,temperature,°C,10,-,K001
+Cold brine,T0B,thermal,brine,temperature,°C,0,-,K001
+Hot water (high temperature),T100W,thermal,water,temperature,°C,100,-,K001
+Hot water (medium temperature),T60W,thermal,water,temperature,°C,60,-,K001
+Warm water (room temperature),T30W,thermal,water,temperature,°C,30,-,K001
+Fresh water,T20W,thermal,water,temperature,°C,20,-,K001
+Cold water,T10W,thermal,water,temperature,°C,10,-,K001
+Ice,T0W,thermal,water,temperature,°C,0,-,K001
+Electricity - alternate current (low voltage),E230AC,electrical,AC,voltage,V,230,GRID,K001;K002
+Electricity - alternate current (medium voltage),E22kAC,electrical,AC,voltage,V,22000,GRID,K001;K002
+Electricity - alternate current (high voltage),E66kAC,electrical,AC,voltage,V,66000,GRID,K001;K002
+Wood,Cwod,combustible,biofuel,chemical composition,-,-,WOOD,K001
+Wet biomass,Cwbm,combustible,biofuel,chemical composition,-,-,WETBIOMASS,K001
+Dry biomass,Cdbm,combustible,biofuel,chemical composition,-,-,DRYBIOMASS,K001
+Coal,Ccoa,combustible,fossil,chemical composition,-,-,COAL,K001
+Oil,Coil,combustible,fossil,chemical composition,-,-,OIL,K001;K003
+Natural gas,Cgas,combustible,fossil,chemical composition,-,-,NATURALGAS,K001;K003
+Biogas,Cbig,combustible,biofuel,chemical composition,-,-,BIOGAS,K001
+Hydrogen,Chyd,combustible,biofuel,chemical composition,-,-,HYDROGEN,K001
+"115 V AC appliance rating reference, nominal 120 V branch-circuit supply",E115AC,electrical,AC,voltage,V,115,GRID,K001;K002;K025

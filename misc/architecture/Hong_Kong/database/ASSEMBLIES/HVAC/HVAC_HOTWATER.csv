@@ -1,0 +1,5 @@
+description,code,class_dhw,Tsww0_C,Qwwmax_Wm2,reference
+No domestic hot-water terminal,HVAC_HOTWATER_AS0,NONE,0,0,K008
+Local instantaneous DHW 45 C; no storage; service-temperature proxy,HVAC_HOTWATER_AS1,MEDIUM_TEMP,45,500,K008
+Stored and distributed DHW 60 C; mixing handled outside this table,HVAC_HOTWATER_AS2,HIGH_TEMP,60,500,K008
+DHW heat-pump cold-feed recovery at 65 C; no hot-return COP claim,HVAC_HOTWATER_AS3,HIGH_TEMP,65,500,K008

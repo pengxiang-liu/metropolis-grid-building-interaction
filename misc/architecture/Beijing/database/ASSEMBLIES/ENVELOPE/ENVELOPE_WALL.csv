@@ -1,0 +1,10 @@
+description,code,U_wall,a_wall,e_wall,r_wall,GHG_wall_kgCO2m2,GHG_biogenic_wall_kgCO2m2,Service_Life_wall,reference
+Original 200 mm RC; no board insulation,WALL_AS1,3.2472,0.6,0.95,0.4,112,0,30,K008;K009
+Original 240 mm clay brick; no board insulation,WALL_AS2,2.0437,0.3,0.84,0.7,112,0,30,K008;K009
+Original 370 mm clay brick; no board insulation,WALL_AS3,1.5389,0.3,0.84,0.7,112,0,30,K008;K009
+Original 370 mm clay brick + 20 mm EPS,WALL_AS4,0.8786,0.3,0.84,0.7,112,0,30,K008;K009
+Original 200 mm RC + 60 mm EPS; bridge-adjusted U,WALL_AS5,0.6768,0.6,0.95,0.4,112,0,30,K008;K009
+Original 200 mm RC + 100 mm EPS; bridge-adjusted U,WALL_AS6,0.4364,0.6,0.95,0.4,112,0,30,K008;K009
+Original 200 mm RC + 130 mm EPS; bridge-adjusted U,WALL_AS7,0.348,0.6,0.95,0.4,112,0,30,K008;K009
+Original 200 mm RC + 170 mm EPS; bridge-adjusted U,WALL_AS8,0.276,0.6,0.95,0.4,112,0,30,K008;K009
+Internal brick partition; reference U; not an external wall,WALL_AS9,3.2,0.6,0.95,0.4,34,0,30,K008;K009

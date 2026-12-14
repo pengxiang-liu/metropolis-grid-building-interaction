@@ -1,0 +1,23 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No cooling supply,SUPPLY_COOLING_AS0,-,-,-,NONE,K012
+AC7 Window or split DX cooling; installed-state proxy; BUILDING,SUPPLY_COOLING_AS1,AC7,-,-,BUILDING,K012
+AC8 Window or split DX cooling; installed-state proxy; BUILDING,SUPPLY_COOLING_AS2,AC8,-,-,BUILDING,K012
+AC2 Window or split DX cooling; installed-state proxy; BUILDING,SUPPLY_COOLING_AS3,AC2,-,-,BUILDING,K012
+AC3 Window or split DX cooling; installed-state proxy; BUILDING,SUPPLY_COOLING_AS4,AC3,-,-,BUILDING,K012
+AC4 Window or split DX cooling; installed-state proxy; BUILDING,SUPPLY_COOLING_AS5,AC4,-,-,BUILDING,K012
+AC1 Window or split DX cooling; installed-state proxy; BUILDING,SUPPLY_COOLING_AS6,AC1,-,-,BUILDING,K012
+AC5 Window or split DX cooling; installed-state proxy; BUILDING,SUPPLY_COOLING_AS7,AC5,-,-,BUILDING,K012
+AC6 Window or split DX cooling; installed-state proxy; BUILDING,SUPPLY_COOLING_AS8,AC6,-,-,BUILDING,K012
+CH3 Air-cooled chiller; no cooling tower; BUILDING,SUPPLY_COOLING_AS9,CH3,-,-,BUILDING,K012
+CH4 Air-cooled chiller; no cooling tower; BUILDING,SUPPLY_COOLING_AS10,CH4,-,-,BUILDING,K012
+CH5 Air-cooled chiller; no cooling tower; BUILDING,SUPPLY_COOLING_AS11,CH5,-,-,BUILDING,K012
+CH2 water-cooled chiller with CT1 tower; separate tower electricity; BUILDING,SUPPLY_COOLING_AS12,CH2,-,CT1,BUILDING,K012
+CH6 water-cooled chiller with CT1 tower; separate tower electricity; BUILDING,SUPPLY_COOLING_AS13,CH6,-,CT1,BUILDING,K012
+CH1 water-cooled chiller with CT1 tower; separate tower electricity; BUILDING,SUPPLY_COOLING_AS14,CH1,-,CT1,BUILDING,K012
+CH7 water-cooled chiller with CT1 tower; separate tower electricity; BUILDING,SUPPLY_COOLING_AS15,CH7,-,CT1,BUILDING,K012
+Building cs service; AC9; declared representative performance proxy,SUPPLY_COOLING_AS16,AC9,-,-,BUILDING,K012;K023
+Building cs service; AC10; declared representative performance proxy,SUPPLY_COOLING_AS17,AC10,-,-,BUILDING,K012;K023
+"Commercial packaged DX cooling, AC11, 2025 representative",SUPPLY_COOLING_AS18,AC11,-,-,BUILDING,K012;K026
+"Commercial packaged DX cooling, AC12, 2025 representative",SUPPLY_COOLING_AS19,AC12,-,-,BUILDING,K012;K026
+"Commercial packaged DX cooling, AC13, 2025 representative",SUPPLY_COOLING_AS20,AC13,-,-,BUILDING,K012;K026
+"Ducted air-air heat-pump cooling, AC14 paired with HP10, 2025 representative",SUPPLY_COOLING_AS21,AC14,-,-,BUILDING,K028

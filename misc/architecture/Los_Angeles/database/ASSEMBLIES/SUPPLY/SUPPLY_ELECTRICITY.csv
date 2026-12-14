@@ -1,0 +1,3 @@
+description,code,feedstock,scale,efficiency,reference
+No electricity supply,SUPPLY_ELECTRICITY_AS0,NONE,NONE,0.0,K012
+"Purchased LADWP grid electricity; 2025 PCL proxy in FEEDSTOCKS, no green-contract deduction",SUPPLY_ELECTRICITY_AS1,GRID,BUILDING,0.99,K012

@@ -12,6 +12,7 @@ This script collects the raw data for the project.
 """
 
 import os
+import sys
 import configparser
 import argparse
 import subprocess
@@ -36,8 +37,8 @@ def collect_raw_data(config, args, overwrite = True):
     # run the collection pipeline
     collect_boundary(config, args)
     collect_osm(config, args)
-    collect_tianditu(config, args)
-    collect_bing(config, args)
+    collect_auxiliary(config, args)
+    collect_estate(config, args)
     collect_imagery(config, args)
     collect_power(config, args)
     collect_elevation(config, args)
@@ -73,7 +74,7 @@ def collect_osm(config, args, out = "osm"):
     fp_dir = os.path.join(config.get("path", "data"), args.city)
     fp_dst = os.path.join(fp_dir, "collection", "osm")
     errors = []
-    for f in ["geofabrik", "overpass", "property", "position"]:
+    for f in ["geopackage", "osmium", "wikipedia", "website"]:
         fp = os.path.join(fp_dst, f)
         if not os.path.exists(fp) or len(os.listdir(fp)) == 0:
             errors.append(f)
@@ -83,9 +84,10 @@ def collect_osm(config, args, out = "osm"):
     # run the script pipeline
     script_pipeline = {
         "retrieve_geofabrik": "qgis",
-        "query_overpass": "qgis",
-        "query_property": "qgis",
-        "query_position": "qgis",
+        "query_geopackage": "qgis",
+        "query_osmium": "qgis",
+        "crawl_wikipedia": "qgis",
+        "crawl_website": "qgis",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -93,25 +95,18 @@ def collect_osm(config, args, out = "osm"):
 
 
 # ----------------------------------------------------------------------- #
-# collect Tianditu data
-def collect_tianditu(config, args, out = "tianditu"):
+# collect city-specific auxiliary data
+def collect_auxiliary(config, args, out = "auxiliary"):
     print("=" * 80, f"\nCollecting {out} ...")
     # check if the final output already exists
     fp_dir = os.path.join(config.get("path", "data"), args.city)
-    fp_bnd = os.path.join(fp_dir, "collection", "boundary", "district")
-    fp_dst = os.path.join(fp_dir, "collection", "tianditu")
-    errors = []
-    for d in os.listdir(fp_bnd):
-        fp = os.path.join(fp_dst, "building", d.split(".")[0] + ".gpkg")
-        if not os.path.exists(fp):
-            errors.append(d)
-    if len(errors) == 0:
-        print("Tianditu data already exists.")
+    fp_dst = os.path.join(fp_dir, "collection", "auxiliary")
+    if os.path.exists(fp_dst) and len(os.listdir(fp_dst)) > 0:
+        print("Auxiliary data already exists.")
         return
     # run the script pipeline
     script_pipeline = {
-        "download_vector_tile": "qgis",
-        "refactor_building": "qgis",
+        f"proc_{args.city.lower()}": "qgis",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -119,25 +114,20 @@ def collect_tianditu(config, args, out = "tianditu"):
 
 
 # ----------------------------------------------------------------------- #
-# collect Bing data
-def collect_bing(config, args, out = "bing"):
+# collect city-specific real estate data
+def collect_estate(config, args, out = "estate"):
     print("=" * 80, f"\nCollecting {out} ...")
     # check if the final output already exists
     fp_dir = os.path.join(config.get("path", "data"), args.city)
-    fp_bnd = os.path.join(fp_dir, "collection", "boundary", "district")
-    fp_dst = os.path.join(fp_dir, "collection", "bing", "building")
-    errors = []
-    for d in os.listdir(fp_bnd):
-        fp = os.path.join(fp_dst, d.split(".")[0] + ".gpkg")
-        if not os.path.exists(fp):
-            errors.append(d)
-    if len(errors) == 0:
-        print("Bing data already exists.")
+    fp_dst = os.path.join(fp_dir, "collection", "estate")
+    if os.path.exists(fp_dst) and len(os.listdir(fp_dst)) > 0:
+        print("Real estate data already exists.")
         return
     # run the script pipeline
     script_pipeline = {
-        "download_region_data": "qgis",
-        "refactor_building": "qgis",
+        "crawl_atlas": "qgis",
+        "crawl_anjuke": "venv",
+        "crawl_baidu": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -165,7 +155,7 @@ def collect_imagery(config, args, out = "imagery"):
         return
     # run the script pipeline
     script_pipeline = {
-        "get_satellite_imagery": "default",
+        "get_satellite_imagery": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -177,15 +167,12 @@ def collect_imagery(config, args, out = "imagery"):
 def collect_power(config, args, out = "power"):
     print("=" * 80, f"\nCollecting {out} ...")
     # check if the final output already exists
-    fp_fts = os.path.join(config.get("path", "misc"), "osm_map_features")
     fp_dir = os.path.join(config.get("path", "data"), args.city)
-    fp_csv = os.path.join(fp_fts, "power.csv")
     fp_osm = os.path.join(fp_dir, "collection", "power", "quickosm")
     fp_wri = os.path.join(fp_dir, "collection", "power", "wri")
     fp_pkg = os.path.join(fp_wri, "global_power_plant_database.gpkg")
-    df_csv = pd.read_csv(fp_csv)
     errors = []
-    for i in df_csv["value"]:
+    for i in ["line", "cable", "tower", "substation"]:
         if not os.path.exists(os.path.join(fp_osm, f"{i}.gpkg")):
             errors.append(i)
     if not os.path.exists(fp_pkg):
@@ -230,13 +217,18 @@ def collect_weather(config, args, out = "weather"):
     # check if the final output already exists
     fp_dir = os.path.join(config.get("path", "data"), args.city)
     fp_dmp = os.path.join(fp_dir, "collection", "weather")
-    fp_out = os.path.join(fp_dmp, f"{args.city} (TMY).epw")
-    if os.path.exists(fp_out):
+    if all(
+        os.path.exists(fp) for fp in 
+        [os.path.join(fp_dmp, f"{args.city}.epw")] + 
+        [os.path.join(fp_dmp, "era5", f"{args.city}_{y}.csv") 
+         for y in range(2011, 2026)]
+    ):
         print("Weather data already exists.")
         return
     # run the script pipeline
     script_pipeline = {
         "request_one_building": "qgis",
+        "request_era5": "venv",
     }
     for i, (script, interp) in enumerate(script_pipeline.items()):
         print(f"Step [{i + 1}/{len(script_pipeline)}]: {script} ...")
@@ -249,13 +241,8 @@ def run(config, args, script, interp, **kwargs):
     # get the path of the current script
     fp = os.path.dirname(os.path.abspath(__file__))
     # match the interpreter
-    match interp:
-        case "default":
-            interpreter = "python"
-        case "qgis":
-            interpreter = config.get("qgis", "interpreter")
-        case _:
-            raise ValueError("Invalid interpreter: {}".format(interp))
+    assert interp in config.options("exec"), f"'{interp}' not found!"
+    interpreter = config.get("exec", interp)
     # construct the command
     cmd =  [interpreter, os.path.join(fp, *script.split('/'))]
     cmd += ['--city', args.city]
@@ -282,7 +269,8 @@ def parse_option(config):
                         help = "city name")
     parser.add_argument("--spacing", type = int, default = 1000,
                         help = "H/V spacing of each cell in meters")
-    parser.add_argument("--map_service", type = str, default = ["ESRI"], nargs = "+",
+    parser.add_argument("--map_services", type = str, nargs = "+", 
+                        default = ["ESRI", "Google"],
                         help = "map service provider")
     
     # parse the arguments and return

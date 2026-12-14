@@ -1,0 +1,4 @@
+description,code,n50,reference
+Leaky original envelope; closed-window n50=6 h-1 representative,TIGHTNESS_AS1,6,K010
+Moderately leaky original envelope; closed-window n50=4 h-1,TIGHTNESS_AS2,4,K010
+Tighter original envelope; closed-window n50=2 h-1,TIGHTNESS_AS3,2,K010

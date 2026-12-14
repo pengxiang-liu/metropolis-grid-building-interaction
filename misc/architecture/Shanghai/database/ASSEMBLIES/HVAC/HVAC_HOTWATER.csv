@@ -1,0 +1,4 @@
+description,code,class_dhw,Tsww0_C,Qwwmax_Wm2,reference
+No domestic-hot-water service; match NONE supply,HVAC_HOTWATER_AS0,NONE,0,0,K008;K012
+Building hot water at 60 C; storage/distribution service; usage in USE,HVAC_HOTWATER_AS1,HIGH_TEMP,60,500,K008;K012
+Building hot water at 45 C; direct-use service; no sanitation claim,HVAC_HOTWATER_AS2,MEDIUM_TEMP,45,500,K008;K012

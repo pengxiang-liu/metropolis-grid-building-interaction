@@ -27,12 +27,15 @@ def extract_grid(config, args, processing, pqt):
     city = args.city
     threshold = args.threshold
     # set the path
-    fp_car = os.path.join(config.get("path", "misc"), "power", 
-                          "carbon.xlsx")
+    fp_ref = os.path.join(config.get("path", "misc"), "architecture", city, 
+                          "database", "COMPONENTS", "FEEDSTOCKS", 
+                          "FEEDSTOCKS_LIBRARY", "GRID.csv")
+    fp_dmd = os.path.join(config.get("path", "misc"), "electric",
+                          "database", "country")
     fp_cit = os.path.join(config.get("path", "misc"), "cities.csv")
     fp_dir = os.path.join(config.get("path", "data"), city)
     fp_src = os.path.join(fp_dir, "preparation", "geopackage")
-    fp_pkg = os.path.join(fp_src, "power.gpkg|layername=line")
+    fp_pkg = os.path.join(fp_src, "power.gpkg")
     fp_dmp = os.path.join(fp_dir, "preparation", "parameter")
     fp_out = os.path.join(fp_dmp, "grid.csv")
     for f in [fp_dmp]:
@@ -42,37 +45,69 @@ def extract_grid(config, args, processing, pqt):
         print("Parameters for grid have already been extracted.")
         return
     
-    # get the country/region information of the city
-    df_cit = pd.read_csv(fp_cit)
-    cr = df_cit[df_cit["city_ascii"] == city]["country/region"].iloc[0]
-    # read the carbon intensity data
-    df_car = pd.read_excel(fp_car)
-    ci = df_car[df_car["Region"] == cr]["Carbon Intensity"].values[0]
-    ci = float(ci.split(" ")[0]) / 1e3  # gCO2eq/kWh to tCO2/MWh
+    # read the demand-side costs
+    cities = pd.read_csv(fp_cit)
+    region = cities[cities["city_ascii"] == city]["country/region"].iloc[0]
+    country, region = {
+        "China": ("China", "mainland china"),
+        "Hong Kong": ("China", "hong kong"),
+    }.get(region, (region, "national"))
+    fn = os.path.join(country.replace(" ", "_"), "demand.csv")
+    demand = pd.read_csv(os.path.join(fp_dmd, fn))
+    demand = demand[demand["applicable region"] == region].iloc[0]
+    cost_dsm = demand["incentive payment (2025 USD/MWh)"]
+    cost_cut = demand["load-shedding penalty (2025 USD/MWh)"]
+
+    # read the daily mean grid emission factor and market price
+    if not os.path.exists(fp_ref):
+        raise FileNotFoundError(
+            f"Grid data for {city} not found: {fp_ref}"
+        )
+    df_ref = pd.read_csv(fp_ref)
+    fields = ["GHG_kgCO2MJ", "Opex_var_buy_USD2015kWh"]
+    values = df_ref[fields]
+    if values.empty or values.isna().any().any():
+        raise ValueError(f"Incomplete grid data for {city}: {fp_ref}")
+    ci = round(values[fields[0]].mean() * 3.6, 4)  # kg/MJ to t/MWh
+    # convert the market price from 2015 USD/kWh to 2025 USD/MWh
+    cost_mkt = round(values[fields[1]].mean() * 1000 * 321.943 / 237.017, 4)
     
-    # load the grid layer
+    # load the overhead line and underground cable layers
     data = []
-    vlayer = QgsVectorLayer(fp_pkg, "temporary", "ogr")
-    if vlayer.featureCount() != 0:
-        for f in tqdm(vlayer.getFeatures(), total = vlayer.featureCount()):
+    count = 0
+    for source in ["line", "cable"]:
+        uri = fp_pkg + f"|layername={source}"
+        vlayer = QgsVectorLayer(uri, "temporary", "ogr")
+        if not vlayer.isValid():
+            raise ValueError(f"Invalid grid layer: {uri}")
+        count += vlayer.featureCount()
+        features = vlayer.getFeatures()
+        for f in tqdm(features, total = vlayer.featureCount()):
             if float(f["capacity (MW)"]) >= threshold:
                 data.append({
                     "uid": f["uid"],  # unique identifier
                     "fuel": "grid",  # national utility grid
-                    "capacity (MW)": float(f["capacity (MW)"]) * float(f["circuit"]),  # capacity in MW
-                    "cost ($/MWh)": 1e3,  # assumed high cost to discourage usage
-                    "carbon_intensity (tCO2/MWh)": ci,  # carbon intensity
+                    "capacity (MW)": float(f["capacity (MW)"]),
+                    "cost_mkt ($/MWh)": cost_mkt,  # market price
+                    "cost_dsm ($/MWh)": cost_dsm,  # demand-side management cost
+                    "cost_cut ($/MWh)": cost_cut,  # load-shedding penalty
+                    "carbon_intensity (tCO2/MWh)": ci,
                 })
-    else:
-        data.append({
-            "uid": "utility_grid",  # unique identifier
-            "fuel": "grid",  # national utility grid
-            "capacity (MW)": 1e6,  # assumed very large capacity
-            "cost ($/MWh)": 1e3,  # assumed high cost to discourage usage
-            "carbon_intensity (tCO2/MWh)": ci,  # carbon intensity
-        })
+    # add utility grid as a backup source
+    data.append({
+        "uid": "utility_grid",  # unique identifier
+        "fuel": "grid",  # national utility grid
+        "capacity (MW)": 1e6,  # assumed very large capacity
+        "cost_mkt ($/MWh)": cost_mkt * 1.5,  # market price
+        "cost_dsm ($/MWh)": cost_dsm,  # demand-side management cost
+        "cost_cut ($/MWh)": cost_cut,  # load-shedding penalty
+        "carbon_intensity (tCO2/MWh)": ci,  # carbon intensity
+    })
     # convert the data into a dataframe and store as csv file
-    df = pd.DataFrame(data)
+    fields = ["uid", "fuel", "capacity (MW)", "cost_mkt ($/MWh)",
+              "cost_dsm ($/MWh)", "cost_cut ($/MWh)",
+              "carbon_intensity (tCO2/MWh)"]
+    df = pd.DataFrame(data, columns = fields)
     df.to_csv(fp_out, index = True)
 
 
@@ -107,6 +142,7 @@ if __name__ == "__main__":
     sys.path.append(config.get("qgis", "sys_plugins"))
     sys.path.append(config.get("qgis", "usr_plugins"))
     sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    from pyqgistool import shutdown_qgis
     
     # set temporary folder to store the intermediate files
     for v in ["TMP", "TEMP", "TMPDIR"]:
@@ -116,21 +152,21 @@ if __name__ == "__main__":
     QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
     # create a reference to the QgsApplication without the GUI.
     qgis_app = QgsApplication([], False)
-    # load providers
-    qgis_app.initQgis()
+    try:
+        # load providers
+        qgis_app.initQgis()
 
-    # load processing framework
-    import processing
-    from processing.core.Processing import Processing
-    Processing.initialize()
+        # load processing framework
+        import processing
+        from processing.core.Processing import Processing
+        Processing.initialize()
 
-    # import pyqgistool module
-    import pyqgistool as pqt
-    # import pandas after QGIS initialization
-    import pandas as pd
+        # import pyqgistool module
+        import pyqgistool as pqt
+        # import pandas after QGIS initialization
+        import pandas as pd
 
-    # main function
-    extract_grid(config, args, processing, pqt)
-
-    # remove the provider and layer registries from memory
-    qgis_app.exitQgis()
+        # main function
+        extract_grid(config, args, processing, pqt)
+    finally:
+        shutdown_qgis(qgis_app)

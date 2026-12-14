@@ -1,0 +1,4 @@
+description,code,MECH_VENT,WIN_VENT,HEAT_REC,NIGHT_FLSH,ECONOMIZER,reference
+Window ventilation; no automatic night flushing or economizer,HVAC_VENTILATION_AS1,False,True,False,False,False,K007;K010
+"Mechanical outdoor-air ventilation; no heat recovery, night flush or economizer",HVAC_VENTILATION_AS2,True,False,False,False,False,K007;K010
+Mechanical outdoor air with heat recovery; no night flushing or economizer,HVAC_VENTILATION_AS3,True,False,True,False,False,K007;K010

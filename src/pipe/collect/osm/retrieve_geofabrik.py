@@ -8,19 +8,18 @@
 # ----------------------------------------------------------------------- #
 
 """
-This script downloads the OpenStreetMap data from Geofabrik database, and
-extracts the data for each city based on the boundary.
+This script downloads the OpenStreetMap data (both in .gpkg and .pbf 
+formats) from Geofabrik database.
 """
 
 import os
 import configparser
 import argparse
-import tempfile
 import hashlib
 
 from qgis.core import *
 from tqdm import tqdm
-from zipfile import ZipFile
+from urllib.error import HTTPError
 from urllib.request import urlopen, urlretrieve
 
 
@@ -30,83 +29,73 @@ def retrieve_geofabrik(config, args, processing, pqt):
 
     # get the argument
     city = args.city
-    # set the path
+    # get the Geofabrik download link for the city
     fp_csv = os.path.join(config.get("path", "misc"), "cities.csv")
-
-    # read the city info
     df_csv = pd.read_csv(fp_csv)
     df_row = df_csv[df_csv["city_ascii"] == city].iloc[0]
-
-    # get the geofabrik info
     link = df_row["geofabrik_links"]
-    url = "https://download.geofabrik.de/" + link + "-latest-free.shp"
+    url_base = "https://download.geofabrik.de/" + link
+    url_pkg = url_base + "-latest-free.gpkg.zip"
+    url_pbf = url_base + "-latest.osm.pbf"
     link_split = link.split("/")
     continent, country_or_region = link_split[0], link_split[1]
-    zipfile_name = "-".join(link_split[1:])
+    file_name = link_split[-1]
     # set the path
-    fp_cor = os.path.join(config.get("path", ".tmp"), "download", 
-                          "geofabrik", continent, country_or_region)
-    fp_tmp = os.path.join(config.get("path", ".tmp"), "trash", 
-                          next(tempfile._get_candidate_names()))
-    fp_dir = os.path.join(config.get("path", "data"), city)
-    fp_zip = os.path.join(fp_cor, zipfile_name + ".zip")
-    fp_col = os.path.join(fp_dir, "collection")
-    fp_bnd = os.path.join(fp_col, "boundary", f"{city}.geojson")
-    fp_dmp = os.path.join(fp_col, "osm", "geofabrik")
-    for f in [fp_cor, fp_tmp, fp_dmp]:
+    fp_dmp = os.path.join(
+        config.get("path", ".tmp"), "download",
+        "geofabrik", continent, country_or_region
+    )
+    fp_zip = os.path.join(fp_dmp, f"{file_name}-latest-free.gpkg.zip")
+    fp_pbf = os.path.join(fp_dmp, f"{file_name}-latest.osm.pbf")
+    for f in [fp_dmp]:
         if not os.path.exists(f):
             os.makedirs(f)
-    
-    # define the extraction pipeline
-    pipeline = {
-        "buildings_a": "building",  # building
-        "landuse_a": "land_use",  # land use
-        "pois_a": "area_of_interest",  # area of interest
-        "pofw_a": "place_of_worship",  # place of worship
-        "pois": "point_of_interest",  # point of interest
-        "traffic_a": "traffic",  # traffic
-        "transport_a": "transport",  # transport
-        "roads": "road",  # road
-    }
 
-    # check
-    check = [os.path.exists(os.path.join(fp_dmp, f"{v}.gpkg")) 
-             for v in pipeline.values()]
-    if all(check):
+    # check the processed outputs
+    if all([os.path.exists(i) for i in [fp_pbf, fp_zip]]):
         print("Geofabrik data have already been collected.")
         return
-    
+
     # get the raw data
-    get_geofabrik_data(url, fp_zip, update_to_latest = False)
-    # extraction pipeline
-    for k, v in pipeline.items():
-        extract_features(processing, fp_tmp, fp_zip, fp_bnd, fp_dmp, k, v)
+    if not os.path.exists(fp_pbf):
+        get_geofabrik_data(url_pbf, fp_pbf, update_to_latest = False)
+    if not os.path.exists(fp_zip):
+        get_geofabrik_data(url_pkg, fp_zip, update_to_latest = False)
 
 
 # ----------------------------------------------------------------------- #
-# get the raw data
-def get_geofabrik_data(url, fp_zip, update_to_latest = False):
+# get a raw data file
+def get_geofabrik_data(url, fp_out, update_to_latest = False):
     
-    # urls for .md5 and .zip files
-    url_md5, url_zip = url + ".zip.md5", url + ".zip"
-    # download .md5 file
-    md5_check = urlopen(url_md5).read().decode('utf-8').split()[0]
-    # download .zip file
-    if os.path.exists(fp_zip):
-        with open(fp_zip, "rb") as f:
-            md5_local = hashlib.md5(f.read()).hexdigest()
+    # GeoPackage archives do not always have an accompanying checksum file.
+    try:
+        md5_check = urlopen(url + ".md5").read().decode("utf-8").split()[0]
+    except HTTPError as e:
+        if e.code != 404:
+            raise
+        md5_check = None
+
+    if os.path.exists(fp_out):
+        if md5_check is None:
+            print("File already exists; no remote checksum is available.")
+            return
+        md5_hash = hashlib.md5()
+        with open(fp_out, "rb") as f:
+            for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                md5_hash.update(chunk)
+        md5_local = md5_hash.hexdigest()
         if md5_local == md5_check:
             print("File is up-to-date.")
         else:
             if update_to_latest:
                 print("File is outdated, start updating...")
-                os.remove(fp_zip)
-                download(url_zip, fp_zip)
+                os.remove(fp_out)
+                download(url, fp_out)
             else:
                 print("File is outdated, but update is disabled.")
     else:
         print("File does not exist, start downloading...")
-        download(url_zip, fp_zip)
+        download(url, fp_out)
 
 
 # ----------------------------------------------------------------------- #
@@ -121,33 +110,6 @@ def download(url, fp_out):
     with tqdm_wget(unit = "B", unit_scale = True, unit_divisor = 1024,
                    miniters = 1) as tw:
         urlretrieve(url, fp_out, reporthook = tw.update_to, data = None)
-
-
-# ----------------------------------------------------------------------- #
-# extract features from the raw data
-def extract_features(processing, fp_tmp, fp_zip, fp_bnd, fp_dmp, k, v):
-
-    # set the path
-    fp_out = os.path.join(fp_dmp, f"{v}.gpkg")
-    if os.path.exists(fp_out):
-        print(f"{v} already exists, skip extraction.")
-        return
-    # extract the .zip file
-    with ZipFile(fp_zip, "r") as z:
-        for f in z.namelist():
-            if f.startswith(f"gis_osm_{k}_free_1"):
-                z.extract(f, fp_tmp)
-    # create the spatial index
-    processing.run("native:createspatialindex", {
-        "INPUT": os.path.join(fp_tmp, f"gis_osm_{k}_free_1.shp"),
-    })
-    # extract by location
-    processing.run("native:extractbylocation", {
-        "INPUT": os.path.join(fp_tmp, f"gis_osm_{k}_free_1.shp"),
-        "PREDICATE": [6],
-        "INTERSECT": fp_bnd,
-        "OUTPUT": fp_out
-    })
 
 
 # ----------------------------------------------------------------------- #
@@ -179,6 +141,7 @@ if __name__ == "__main__":
     sys.path.append(config.get("qgis", "sys_plugins"))
     sys.path.append(config.get("qgis", "usr_plugins"))
     sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    from pyqgistool import shutdown_qgis
     
     # set temporary folder to store the intermediate files
     for v in ["TMP", "TEMP", "TMPDIR"]:
@@ -188,21 +151,21 @@ if __name__ == "__main__":
     QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
     # create a reference to the QgsApplication without the GUI.
     qgis_app = QgsApplication([], False)
-    # load providers
-    qgis_app.initQgis()
+    try:
+        # load providers
+        qgis_app.initQgis()
 
-    # load processing framework
-    import processing
-    from processing.core.Processing import Processing
-    Processing.initialize()
+        # load processing framework
+        import processing
+        from processing.core.Processing import Processing
+        Processing.initialize()
 
-    # import pyqgistool module
-    import pyqgistool as pqt
-    # import pandas after QGIS initialization
-    import pandas as pd
+        # import pyqgistool module
+        import pyqgistool as pqt
+        # import pandas after QGIS initialization
+        import pandas as pd
 
-    # main function
-    retrieve_geofabrik(config, args, processing, pqt)
-
-    # remove the provider and layer registries from memory
-    qgis_app.exitQgis()
+        # main function
+        retrieve_geofabrik(config, args, processing, pqt)
+    finally:
+        shutdown_qgis(qgis_app)

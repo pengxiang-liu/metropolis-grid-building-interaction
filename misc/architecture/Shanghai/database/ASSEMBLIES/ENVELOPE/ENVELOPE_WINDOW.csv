@@ -1,0 +1,8 @@
+description,code,U_win,G_win,e_win,F_F,GHG_win_kgCO2m2,GHG_biogenic_win_kgCO2m2,Service_Life_win,reference
+Original single clear glass; 1983 COM baseline whole-window U proxy,WINDOW_AS1,6.4,0.85,0.89,0.2,47,0,30,K008;K010
+Original single clear glazing; older RES/COM reference window,WINDOW_AS2,4.8,0.85,0.89,0.2,47,0,30,K008;K010
+Original double clear glazing; reference whole-window U and glass g,WINDOW_AS3,3.1,0.75,0.89,0.2,62,0,30,K008;K010
+Original double solar-control glazing; U/whole SHGC design proxies; equivalent glass g,WINDOW_AS4,2.6,0.5,0.02,0.2,123,0,30,K008;K010
+Original 6 mm solar Low-E / 12.7 mm argon / 6 mm clear; 30% WWR U proxy,WINDOW_AS5,2.01,0.272,0.02,0.2,123,0,30,K008;K010
+Original double Low-E glazing; RES design-limit U with reference glass g,WINDOW_AS6,2,0.67,0.02,0.2,123,0,30,K008;K010
+Original double Low-E glazing; higher-insulation RES design-limit U proxy,WINDOW_AS7,1.8,0.67,0.02,0.2,123,0,30,K008;K010

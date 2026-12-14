@@ -1,0 +1,3 @@
+description,code,U_base,GHG_floor_kgCO2m2,GHG_biogenic_floor_kgCO2m2,Service_Life_floor,reference
+Internal concrete floor; U reference is not an exterior-floor boundary,FLOOR_AS1,2.9,113,0,30,K007
+RES/COM uninsulated concrete base or basement slab; SG reference,FLOOR_AS2,2.9,248,0,60,K007

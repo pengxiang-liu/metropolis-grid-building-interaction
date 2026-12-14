@@ -1,0 +1,14 @@
+description,code,U_win,G_win,e_win,F_F,GHG_win_kgCO2m2,GHG_biogenic_win_kgCO2m2,Service_Life_win,reference
+"COM original single tinted glass, metal frame; solar-control engineering proxy",WINDOW_AS1,7.3817,0.5,0.89,0.2,47,0,30,K009
+"COM original single clear glass, unbroken metal frame; DOE whole-window U proxy",WINDOW_AS2,7.3817,0.85,0.89,0.2,47,0,30,K009
+"RES pre-1978 reference single metal window; California baseline U 1.16 IP, SHGC 0.76",WINDOW_AS3,6.5868,0.95,0.89,0.2,47,0,30,K009
+"RES original single clear glass, wood frame; DOE whole-window U proxy",WINDOW_AS4,6.0757,0.85,0.89,0.2,47,0,30,K009
+"RES 1978-1991 reference double metal window; California baseline U 0.79 IP, SHGC 0.70",WINDOW_AS5,4.4858,0.875,0.89,0.2,62,0,30,K009
+"COM original double clear glass, thermally broken metal frame; DOE U proxy",WINDOW_AS6,3.5205,0.75,0.89,0.2,62,0,30,K009
+"RES 1992-2010 reference double Low-E vinyl window; California baseline U 0.55 IP, SHGC 0.40",WINDOW_AS7,3.123,0.5,0.02,0.2,123,0,30,K009
+"RES original double clear glass, wood or vinyl frame; DOE U proxy",WINDOW_AS8,2.7256,0.75,0.89,0.2,62,0,30,K009
+"COM original double Low-E argon glass, broken metal frame; DOE U and solar-control proxy",WINDOW_AS9,2.612,0.5,0.02,0.2,123,0,30,K009
+"COM modern fixed Low-E window; U 0.36 IP, SHGC=RSHGC 0.25 with no overhang; CZ8 proxy",WINDOW_AS10,2.0442,0.3125,0.02,0.2,123,0,30,K009
+"RES original double Low-E argon glass, wood or vinyl frame; DOE U proxy",WINDOW_AS11,1.9306,0.67,0.02,0.2,123,0,30,K009
+"RES original code-era double Low-E window; whole U 0.32 IP, SHGC 0.25 design proxy",WINDOW_AS12,1.817,0.3125,0.02,0.2,123,0,30,K009
+"RES 2020-on original double Low-E window; whole U 0.30 IP, SHGC 0.23 design proxy",WINDOW_AS13,1.7035,0.2875,0.02,0.2,123,0,30,K009

@@ -1,0 +1,2 @@
+description,code,class_hs,convection_hs,Qhsmax_Wm2,dThs_C,Tshs0_ahu_C,dThs0_ahu_C,Th_sup_air_ahu_C,Tshs0_aru_C,dThs0_aru_C,Th_sup_air_aru_C,Tshs0_shu_C,dThs0_shu_C,reference
+No regular space-heating service in Singapore,HVAC_HEATING_AS0,NONE,0,0,0,,,,,,,,,K011

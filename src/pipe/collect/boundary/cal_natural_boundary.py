@@ -14,10 +14,42 @@ This script calculates the natural boundary for each city.
 import os
 import configparser
 import argparse
+import logging
 import shutil
+import sys
 import time
 
 from qgis.core import *
+from qgis.PyQt.QtCore import qFormatLogMessage, qInstallMessageHandler
+from contextlib import contextmanager
+
+
+# ----------------------------------------------------------------------- #
+@contextmanager
+def quiet_quickosm():
+    """Silence QuickOSM logs during a synchronous run"""
+    logger = logging.getLogger("QuickOSM")
+    was_disabled = logger.disabled
+
+    def qt_message_handler(message_type, context, message):
+        if message.startswith("content-type missing in HTTP POST,"):
+            return
+        if message.startswith("Logged critical:") and "QuickOSM" in message:
+            return
+        if previous_handler is not None:
+            previous_handler(message_type, context, message)
+        else:
+            sys.stderr.write(
+                qFormatLogMessage(message_type, context, message) + "\n"
+            )
+
+    previous_handler = qInstallMessageHandler(qt_message_handler)
+    logger.disabled = True
+    try:
+        yield
+    finally:
+        logger.disabled = was_disabled
+        qInstallMessageHandler(previous_handler)
 
 
 # ----------------------------------------------------------------------- #
@@ -70,9 +102,19 @@ def download_necessary_data(config, processing, pqt, df_row, fp_tmp):
         ["natural", "water"]
     ]
     for key, val in query_info:
-        total_attempts = 0
-        while True:
-            try:
+        fp_out = os.path.join(fp_tmp, f"{key}_{val}.gpkg")
+        download_by_area(processing, geocode_area, key, val, fp_out)
+        time.sleep(5)
+
+
+# ----------------------------------------------------------------------- #
+# download by area
+def download_by_area(processing, geocode_area, key, val, fp_out):
+    """Download one OSM query with silent logging and retries."""
+    total_attempts = 0
+    while True:
+        try:
+            with quiet_quickosm():
                 processing.run("quickosm:downloadosmdatainareaquery", {
                     'KEY': key,
                     'VALUE': val,
@@ -80,16 +122,14 @@ def download_necessary_data(config, processing, pqt, df_row, fp_tmp):
                     'AREA': geocode_area,
                     'TIMEOUT': 25,
                     'SERVER': 'https://overpass-api.de/api/interpreter',
-                    'FILE': os.path.join(fp_tmp, f"{key}_{val}.gpkg")
-                })
-                break
-            except Exception as e:
-                print(f"Error occurred: {e}. Retrying...")
-                time.sleep(2 * (total_attempts + 1))
-                total_attempts += 1
-                if total_attempts >= 10:
-                    raise ValueError("Max attempts reached.")
-        time.sleep(5)
+                    'FILE': fp_out
+                }, feedback = QgsProcessingFeedback(False))
+            break
+        except Exception:
+            time.sleep(2 * (total_attempts + 1))
+            total_attempts += 1
+            if total_attempts >= 10:
+                raise ValueError("Max attempts reached.")
 
 
 # ----------------------------------------------------------------------- #
@@ -356,12 +396,21 @@ def remove_ocean_area(config, processing, pqt, df_row, fp_tmp):
         fp_bno
     )
 
+    # polygonize coastline lines
+    fn = "natural_coastline"
+    fp_ncl = os.path.join(fp_tmp, f"{fn}.gpkg|layername={fn}_lines")
+    fp_ncp = os.path.join(fp_tmp, f"{fn}_polygonized.gpkg")
+    processing.run("native:polygonize", {
+        'INPUT': fp_ncl,
+        'OUTPUT': fp_ncp
+    })
+
     # merge coastline polygons
     fn = "natural_coastline"
     fp_ncm = os.path.join(fp_tmp, f"{fn}.gpkg|layername={fn}_multipolygons")
     fp_bnm = os.path.join(fp_tmp, "boundary_no_ocean_merged.gpkg")
     processing.run("native:mergevectorlayers", {
-        'LAYERS': [fp_bno, fp_ncm], 
+        'LAYERS': [fp_bno, fp_ncp, fp_ncm], 
         'OUTPUT': fp_bnm
     })
 
@@ -426,10 +475,10 @@ if __name__ == "__main__":
     args = parse_option(config)
 
     # modify system path
-    import sys
     sys.path.append(config.get("qgis", "sys_plugins"))
     sys.path.append(config.get("qgis", "usr_plugins"))
     sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    from pyqgistool import shutdown_qgis
     
     # set temporary folder to store the intermediate files
     for v in ["TMP", "TEMP", "TMPDIR"]:
@@ -439,24 +488,24 @@ if __name__ == "__main__":
     QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
     # create a reference to the QgsApplication without the GUI.
     qgis_app = QgsApplication([], False)
-    # load providers
-    qgis_app.initQgis()
+    try:
+        # load providers
+        qgis_app.initQgis()
 
-    # load processing framework and add the quickosm provider
-    import processing
-    from QuickOSM.quick_osm_processing.provider import Provider
-    provider = Provider()
-    QgsApplication.processingRegistry().addProvider(provider)
-    from processing.core.Processing import Processing
-    Processing.initialize()
+        # load processing framework and add the quickosm provider
+        import processing
+        from QuickOSM.quick_osm_processing.provider import Provider
+        provider = Provider()
+        QgsApplication.processingRegistry().addProvider(provider)
+        from processing.core.Processing import Processing
+        Processing.initialize()
 
-    # import pyqgistool module
-    import pyqgistool as pqt
-    # import pandas after QGIS initialization
-    import pandas as pd
+        # import pyqgistool module
+        import pyqgistool as pqt
+        # import pandas after QGIS initialization
+        import pandas as pd
 
-    # main function
-    cal_natural_boundary(config, args, processing, pqt)
-
-    # remove the provider and layer registries from memory
-    qgis_app.exitQgis()
+        # main function
+        cal_natural_boundary(config, args, processing, pqt)
+    finally:
+        shutdown_qgis(qgis_app)

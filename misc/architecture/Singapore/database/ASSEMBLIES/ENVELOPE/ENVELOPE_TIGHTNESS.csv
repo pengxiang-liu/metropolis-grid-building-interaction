@@ -1,0 +1,4 @@
+description,code,n50,reference
+Closed-window infiltration reference; n50=6 per hour at 50 Pa,TIGHTNESS_AS1,6,K010
+Closed-window infiltration reference; n50=3 per hour at 50 Pa,TIGHTNESS_AS2,3,K010
+Closed-window infiltration reference; n50=1 per hour at 50 Pa,TIGHTNESS_AS3,1,K010

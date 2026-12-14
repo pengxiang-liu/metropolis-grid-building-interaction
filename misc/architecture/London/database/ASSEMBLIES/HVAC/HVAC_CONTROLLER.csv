@@ -1,0 +1,4 @@
+description,code,dT_Qhs,dT_Qcs,reference
+Basic room control; reference temperature correction,HVAC_CONTROLLER_AS1,2.5,-2.5,K007;K012
+PI room control; reference temperature correction,HVAC_CONTROLLER_AS2,1.2,-1.2,K007;K012
+Tuned PI room control; reference temperature correction,HVAC_CONTROLLER_AS3,0.9,-0.9,K007;K012

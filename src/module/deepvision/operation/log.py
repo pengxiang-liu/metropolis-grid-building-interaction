@@ -1,6 +1,6 @@
 # ----------------------------------------------------------------------- #
 # MIT license
-# Copyright (c) 2026, 
+# Copyright (c) 2026,
 # Data Analytics and Computational Intelligence (DACI) Laboratory,
 # Department of Data Science, College of Computing,
 # City University of Hong Kong,
@@ -16,19 +16,25 @@ import time
 import datetime
 import torch
 
-import torch.distributed as dist
 from collections import defaultdict, deque
 
 
 # ----------------------------------------------------------------------- #
 # class of the metric logger
 class MetricLogger(object):
+    """Track named metrics and print iteration progress."""
 
     def __init__(self, delimiter="\t"):
+        """
+        Initialize the metric collection and separator.
+        Args:
+        - delimiter (str): Separator between formatted metric values.
+        """
         self.meters = defaultdict(SmoothedValue)
         self.delimiter = delimiter
 
     def update(self, **kwargs):
+        """Append scalar values to the named meters."""
         for k, v in kwargs.items():
             if isinstance(v, torch.Tensor):
                 v = v.item()
@@ -36,6 +42,7 @@ class MetricLogger(object):
             self.meters[k].update(v)
 
     def __getattr__(self, attr):
+        """Look up a named meter or instance attribute."""
         if attr in self.meters:
             return self.meters[attr]
         if attr in self.__dict__:
@@ -44,6 +51,7 @@ class MetricLogger(object):
             type(self).__name__, attr))
 
     def __str__(self):
+        """Join the formatted metric values."""
         loss_str = []
         for name, meter in self.meters.items():
             loss_str.append(
@@ -51,14 +59,12 @@ class MetricLogger(object):
             )
         return self.delimiter.join(loss_str)
 
-    def synchronize_between_processes(self):
-        for meter in self.meters.values():
-            meter.synchronize_between_processes()
-
     def add_meter(self, name, meter):
+        """Register a meter under a name."""
         self.meters[name] = meter
 
     def log_every(self, iterable, device, print_freq, header = None):
+        """Yield batches while printing timing and metrics."""
         i = 0
         if not header:
             header = ''
@@ -116,8 +122,15 @@ class MetricLogger(object):
 # Track a series of values and provide access to smoothed values over a
 # window or the global series average
 class SmoothedValue(object):
+    """Track window statistics and a global weighted average."""
 
     def __init__(self, window_size = 20, fmt = None):
+        """
+        Initialize the rolling window and totals.
+        Args:
+        - window_size (int): Maximum number of recent values to retain.
+        - fmt (str or None): Format string for reporting statistics.
+        """
         if fmt is None:
             fmt = "{value:.4f} ({global_avg:.4f})"
         self.deque = deque(maxlen = window_size)
@@ -126,45 +139,40 @@ class SmoothedValue(object):
         self.fmt = fmt
 
     def update(self, value, n=1):
+        """Append a value and update its weighted total."""
         self.deque.append(value)
         self.count += n
         self.total += value * n
 
-    def synchronize_between_processes(self):
-        # Warning: does not synchronize the deque!
-        if not is_dist_avail_and_initialized():
-            return
-        t = torch.tensor([self.count, self.total], 
-                         dtype = torch.float64, device = 'cuda')
-        dist.barrier()
-        dist.all_reduce(t)
-        t = t.tolist()
-        self.count = int(t[0])
-        self.total = t[1]
-
     @property
     def median(self):
+        """Return the median of the rolling window."""
         d = torch.tensor(list(self.deque))
         return d.median().item()
 
     @property
     def avg(self):
+        """Return the average of the rolling window."""
         d = torch.tensor(list(self.deque), dtype = torch.float32)
         return d.mean().item()
 
     @property
     def global_avg(self):
+        """Return the average across all observations."""
         return self.total / self.count
 
     @property
     def max(self):
+        """Return the largest value in the rolling window."""
         return max(self.deque)
 
     @property
     def value(self):
+        """Return the most recently recorded value."""
         return self.deque[-1]
 
     def __str__(self):
+        """Format the current window and global statistics."""
         return self.fmt.format(
             median = self.median,
             avg = self.avg,
@@ -174,20 +182,18 @@ class SmoothedValue(object):
 
 
 # ----------------------------------------------------------------------- #
-# check the distributed environment
-def is_dist_avail_and_initialized():
-    if not dist.is_available():
-        return False
-    if not dist.is_initialized():
-        return False
-    return True
-
-
-# ----------------------------------------------------------------------- #
 # print the configurations
 def print_configs(cfg):
+    """
+    Print selected model settings as a table.
+    Args:
+    - cfg: Configuration with model.num_classes and model.backbone.
+    """
 
+    # ----------------------------------------------------------------------- #
+    # Print named settings in table rows.
     def formatted_output(**kwargs):
+        """Print named settings in table rows."""
         print("Configurations: ")
         print("-" * 75)
         print("|%20s | %50s|" % ("keys", "values"))

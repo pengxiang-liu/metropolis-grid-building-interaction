@@ -1,0 +1,5 @@
+description,code,U_base,GHG_floor_kgCO2m2,GHG_biogenic_floor_kgCO2m2,Service_Life_floor,reference
+RES/COM original concrete base 150 mm; original insulation 0 mm; soil separate,FLOOR_AS1,3.4084,248,0,60,K008;K011
+RES/COM original concrete base 150 mm; original insulation 50 mm; soil separate,FLOOR_AS2,0.6867,248,0,60,K008;K011
+RES/COM original concrete base 150 mm; original insulation 100 mm; soil separate,FLOOR_AS3,0.3818,248,0,60,K008;K011
+Internal concrete floor reference; not an external ground surface,FLOOR_AS4,2.9,113,0,30,K008;K011

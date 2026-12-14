@@ -1,7 +1,11 @@
 model_zoo:
   vanilla_vae: "vanilla_vae"
+  resnet_vae: "resnet_vae"
 pretrained_weights:
   vanilla_vae:
+    backbone: ""
+    model: ""
+  resnet_vae:
     backbone: ""
     model: ""
 head:

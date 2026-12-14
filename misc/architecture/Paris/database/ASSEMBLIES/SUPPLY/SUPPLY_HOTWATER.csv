@@ -1,0 +1,10 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No hotwater supply,SUPPLY_HOTWATER_AS0,-,-,-,NONE,K013
+Standard gas hot-water boiler; BUILDING,SUPPLY_HOTWATER_AS1,BO1,-,-,BUILDING,K013
+Low-temperature gas boiler; BUILDING,SUPPLY_HOTWATER_AS2,BO7,-,-,BUILDING,K013
+1981-2015 condensing gas boiler; BUILDING,SUPPLY_HOTWATER_AS3,BO3,-,-,BUILDING,K013
+Condensing gas boiler; BUILDING,SUPPLY_HOTWATER_AS4,BO8,-,-,BUILDING,K013
+Existing fossil heating-oil boiler; BUILDING,SUPPLY_HOTWATER_AS5,BO2,-,-,BUILDING,K013
+Existing condensing oil boiler; BUILDING,SUPPLY_HOTWATER_AS6,BO9,-,-,BUILDING,K013
+electrical boiler; BUILDING,SUPPLY_HOTWATER_AS7,BO5,-,-,BUILDING,K013
+DHW heat pump; A7/W9-65 rated COP proxy; separate cold-feed tank; BUILDING,SUPPLY_HOTWATER_AS8,HP9,-,-,BUILDING,K013

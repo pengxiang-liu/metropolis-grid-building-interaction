@@ -1,142 +1,141 @@
-﻿key,value,description
-amenity,bar,"Bar is a purpose-built commercial establishment that sells alcoholic drinks to be consumed on the premises. They are characterised by a noisy and vibrant atmosphere, similar to a party and usually don't sell food. See also the description of the tags amenity=pub;bar;restaurant for a distinction between these."
-amenity,biergarten,"Biergarten or beer garden is an open-air area where alcoholic beverages along with food is prepared and served. See also the description of the tags amenity=pub;bar;restaurant. A biergarten can commonly be found attached to a beer hall, pub, bar, or restaurant. In this case, you can use biergarten=yes additional to amenity=pub;bar;restaurant."
-amenity,cafe,"Cafe is generally an informal place that offers casual meals and beverages; typically, the focus is on coffee or tea. Also known as a coffeehouse/shop, bistro or sidewalk cafe. The kind of food served may be mapped with the tags cuisine=* and diet:*=*. See also the tags amenity=restaurant;bar;fast_food."
-amenity,fast_food,Fast food restaurant (see also amenity=restaurant). The kind of food served can be tagged with cuisine=* and diet:*=*.
-amenity,food_court,"An area with several different restaurant food counters and a shared eating area. Commonly found in malls, airports, etc."
-amenity,ice_cream,Ice cream shop or ice cream parlour. A place that sells ice cream and frozen yoghurt over the counter
-amenity,pub,A place selling beer and other alcoholic drinks; may also provide food or accommodation (UK). See description of amenity=bar and amenity=pub for distinction between bar and pub
-amenity,restaurant,"Restaurant (not fast food, see amenity=fast_food). The kind of food served can be tagged with cuisine=* and diet:*=*."
-amenity,college,Campus or buildings of an institute of Further Education (aka continuing education)
-amenity,dancing_school,A dancing school or dance studio
-amenity,driving_school,Driving School which offers motor vehicle driving lessons
-amenity,first_aid_school,A place where people can go for first aid courses.
-amenity,kindergarten,"For children too young for a regular school (also known as preschool, playschool or nursery school), in some countries including afternoon supervision of primary school children."
-amenity,language_school,Language School: an educational institution where one studies a foreign language.
-amenity,library,"A public library (municipal, university, …) to borrow books from."
-amenity,surf_school,A surf school is an establishment that teaches surfing.
-amenity,toy_library,"A place to borrow games and toys, or play with them on site."
-amenity,research_institute,An establishment endowed for doing research.
-amenity,training,Public place where you can get training.
-amenity,music_school,"A music school, an educational institution specialized in the study, training, and research of music."
-amenity,school,"School and grounds - primary, middle and secondary schools"
-amenity,traffic_park,Juvenile traffic schools
-amenity,university,A university campus: an institute of higher education
-amenity,bicycle_parking,Parking for bicycles
-amenity,bicycle_repair_station,"General tools for self-service bicycle repairs, usually on the roadside; no service"
-amenity,bicycle_rental,Rent a bicycle
-amenity,bicycle_wash,Clean a bicycle
-amenity,boat_rental,Rent a Boat
-amenity,boat_storage,A place to store boats out of the water.
-amenity,boat_sharing,Share a Boat
-amenity,bus_station,May also be tagged as public_transport=station.
-amenity,car_rental,Rent a car
-amenity,car_sharing,Share a car
-amenity,car_wash,Wash a car
-amenity,compressed_air,"A device to inflate tires/tyres (e.g. motorcar, bicycle)"
-amenity,vehicle_inspection,Government vehicle inspection
-amenity,charging_station,Charging facility for electric vehicles
-amenity,driver_training,A place for driving training on a closed course
-amenity,ferry_terminal,Ferry terminal/stop. A place where people/cars/etc. can board and leave a ferry.
-amenity,fuel,Petrol station; gas station; marine fuel; … Streets to petrol stations are often tagged highway=service.
-amenity,grit_bin,A container that holds grit or a mixture of salt and grit.
-amenity,motorcycle_parking,Parking for motorcycles
-amenity,parking,Parking area for vehicles. Streets on car parking are often tagged highway=service and service=parking_aisle.
-amenity,parking_entrance,An entrance or exit to an underground or multi-storey parking facility. Group multiple parking entrances together with a relation using the tags type=site and site=parking
-amenity,parking_space,A single parking space within a car park. Parking spaces should be mapped within an amenity=parking area. Group multiple parking spaces together with a relation using the tags type=site and site=parking
-amenity,taxi,A place where taxis wait for passengers.
-amenity,weighbridge,A large weight scale to weigh vehicles and goods
-amenity,atm,Automated teller machine (ATM) or cashpoint: a device that provides the clients of a financial institution with access to financial transactions.
-amenity,payment_terminal,Self-service payment kiosk/terminal
-amenity,bank,"Bank or credit union: a financial establishment where customers can deposit and withdraw money, take loans, make investments and transfer funds."
-amenity,bureau_de_change,"Bureau de change, money changer, currency exchange, Wechsel, cambio – a place to change foreign bank notes and travellers cheques."
-amenity,money_transfer,"A place that offers money transfers, especially cash to cash"
-amenity,payment_centre,"A non-bank place, where people can pay bills of public and private services and taxes."
-amenity,baby_hatch,"A place where a baby can be, out of necessity, anonymously left to be safely cared for and perhaps adopted."
-amenity,clinic,A medium-sized medical facility or health centre.
-amenity,dentist,A dentist practice / surgery.
-amenity,doctors,A doctor's practice / surgery.
-amenity,hospital,A hospital providing in-patient medical treatment. Often used in conjunction with emergency=* to note whether the medical centre has emergency facilities (A&E (brit.) or ER (am.))
-amenity,nursing_home,Discouraged tag for a home for disabled or elderly persons who need permanent care. Use amenity=social_facility + social_facility=nursing_home now.
-amenity,pharmacy,Pharmacy: a shop where a pharmacist sells medications
-amenity,social_facility,"A facility that provides social services: group & nursing homes, workshops for the disabled, homeless shelters, etc."
-amenity,veterinary,"A place where a veterinary surgeon, also known as a veterinarian or vet, practices."
-amenity,arts_centre,A venue where a variety of arts are performed or conducted
-amenity,brothel,An establishment specifically dedicated to prostitution
-amenity,casino,"A gambling venue with at least one table game(e.g. roulette, blackjack) that takes bets on sporting and other events at agreed upon odds."
-amenity,cinema,A place where films are shown (US: movie theater)
-amenity,community_centre,"A place mostly used for local events, festivities and group activities; including special interest and special age groups. ."
-amenity,conference_centre,A large building that is used to hold a convention
-amenity,events_venue,A building specifically used for organising events
-amenity,exhibition_centre,An exhibition centre
-amenity,fountain,A fountain for cultural / decorational / recreational purposes.
-amenity,gambling,"A place for gambling, not being a shop=bookmaker, shop=lottery, amenity=casino, or leisure=adult_gaming_centre."
-amenity,love_hotel,A love hotel is a type of short-stay hotel operated primarily for the purpose of allowing guests privacy for sexual activities.
-amenity,music_venue,An indoor place to hear contemporary live music.
-amenity,nightclub,"A place to drink and dance (nightclub). The German word is ""Disco"" or ""Discothek"". Please don't confuse this with the German ""Nachtclub"" which is most likely amenity=stripclub."
-amenity,planetarium,A planetarium.
-amenity,public_bookcase,A street furniture containing books. Take one or leave one.
-amenity,social_centre,A place for free and not-for-profit activities.
-amenity,stage,A raised platform for performers.
-amenity,stripclub,A place that offers striptease or lapdancing (for sexual services use amenity=brothel).
-amenity,studio,TV radio or recording studio
-amenity,swingerclub,A club where people meet to have a party and group sex.
-amenity,theatre,"A theatre or opera house where live performances occur, such as plays, musicals and formal concerts. Use amenity=cinema for movie theaters."
-amenity,courthouse,"A building home to a court of law, where justice is dispensed"
-amenity,fire_station,A station of a fire brigade
-amenity,police,A police station where police officers patrol from and that is a first point of contact for civilians
-amenity,post_box,A box for the reception of mail. Alternative mail-carriers can be tagged via operator=*
-amenity,post_depot,"Post depot or delivery office, where letters and parcels are collected and sorted prior to delivery."
-amenity,post_office,Post office building with postal services
-amenity,prison,A prison or jail where people are incarcerated before trial or after conviction
-amenity,ranger_station,"National Park visitor headquarters: official park visitor facility with police, visitor information, permit services, etc"
-amenity,townhall,"Building where the administration of a village, town or city may be located, or just a community meeting place"
-Facilities,,
-amenity,bbq,"BBQ or Barbecue is a permanently built grill for cooking food, which is most typically used outdoors by the public. For example these may be found in city parks or at beaches. Use the tag fuel=* to specify the source of heating, such as fuel=wood;electric;charcoal. For mapping nearby table and chairs, see also the tag tourism=picnic_site. For mapping campfires and firepits, instead use the tag leisure=firepit."
-amenity,bench,A bench to sit down and relax a bit
-amenity,check_in,Place where passengers can get their boarding passes before travel (typically found in airports).
-amenity,dog_toilet,Area designated for dogs to urinate and excrete.
-amenity,dressing_room,Area designated for changing clothes.
-amenity,drinking_water,"Drinking water is a place where humans can obtain potable water for consumption. Typically, the water is used for only drinking. Also known as a drinking fountain or bubbler."
-amenity,give_box,A small facility where people drop off and pick up various types of items in the sense of free sharing and reuse.
-amenity,lounge,"A comfortable waiting area for customers, usually found in airports and other transportation hubs. Typically has extra amenities or sustenance."
-amenity,mailroom,A mailroom for receiving packages or letters.
-amenity,parcel_locker,Machine for picking up and sending parcels
-amenity,shelter,A small shelter against bad weather conditions. To additionally describe the kind of shelter use shelter_type=*.
-amenity,shower,Public shower.
-amenity,telephone,Public telephone
-amenity,toilets,Public toilets (might require a fee)
-amenity,water_point,Place where you can get large amounts of drinking water
-amenity,watering_place,Place where water is contained and animals can drink
-amenity,sanitary_dump_station,A place for depositing human waste from a toilet holding tank.
-amenity,recycling,"Recycling facilities (bottle banks, etc.). Combine with recycling_type=container for containers or recycling_type=centre for recycling centres."
-amenity,waste_basket,A single small container for depositing garbage that is easily accessible for pedestrians.
-amenity,waste_disposal,"A medium or large disposal bin, typically for bagged up household or industrial waste."
-amenity,waste_transfer_station,"A waste transfer station is a location that accepts, consolidates and transfers waste in bulk."
-amenity,animal_boarding,"A facility where you, paying a fee, can bring your animal for a limited period of time (e.g. for holidays)"
-amenity,animal_breeding,"A facility where animals are bred, usually to sell them"
-amenity,animal_shelter,A shelter that recovers animals in trouble
-amenity,animal_training,A facility used for non-competitive animal training
-amenity,baking_oven,"An oven used for baking bread and similar, for example inside a building=bakehouse."
-amenity,clock,A public visible clock
-amenity,crematorium,A place where dead human bodies are burnt
-amenity,dive_centre,A dive center is the base location where sports divers usually start scuba diving or make dive guided trips at new locations.
-amenity,funeral_hall,"A place for holding a funeral ceremony, other than a place of worship."
-amenity,grave_yard,"A (smaller) place of burial, often you'll find a church nearby. Large places should be landuse=cemetery instead."
-amenity,hunting_stand,A hunting stand: an open or enclosed platform used by hunters to place themselves at an elevated height above the terrain
-amenity,internet_cafe,A place whose principal role is providing internet services to the public.
-amenity,kitchen,A public kitchen in a facility to use by everyone or customers
-amenity,kneipp_water_cure,Outdoor foot bath facility. Usually this is a pool with cold water and handrail. Popular in German speaking countries.
-amenity,lounger,An object for people to lie down.
-amenity,marketplace,A marketplace where goods and services are traded daily or weekly.
-amenity,monastery,Monastery is the location of a monastery or a building in which monks and nuns live.
-amenity,mortuary,"A morgue or funeral home, used for the storage of human corpses."
-amenity,photo_booth,A stand to create instant photos.
-amenity,place_of_mourning,"A room or building where families and friends can come, before the funeral, and view the body of the person who has died."
-amenity,place_of_worship,"A church, mosque, or temple, etc. Note that you also need religion=*, usually denomination=* and preferably name=* as well as amenity=place_of_worship. See the article for details."
-amenity,public_bath,"A location where the public may bathe in common, etc. japanese onsen, turkish bath, hot spring"
-amenity,public_building,A generic public building. Don't use! See office=government.
-amenity,refugee_site,A human settlement sheltering refugees or internally displaced persons
-amenity,vending_machine,"A machine selling goods – food, tickets, newspapers, etc. Add type of goods using vending=*"
-amenity,hydrant,"Similar to a fire_hydrant=*, but for gardening and other municipal purposes other than fire extinction"
-amenity,user defined,All commonly used values according to Taginfo
+﻿key,value,comment,photo
+amenity,bar,"Bar is a purpose-built commercial establishment that sells alcoholic drinks to be consumed on the premises. They are characterised by a noisy and vibrant atmosphere, similar to a party and usually don't sell food. See also the description of the tags amenity=pub;bar;restaurant for a distinction between these.",https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Bar_MXCT.JPG/250px-Bar_MXCT.JPG
+amenity,biergarten,"Biergarten or beer garden is an open-air area where alcoholic beverages along with food is prepared and served. See also the description of the tags amenity=pub;bar;restaurant. A biergarten can commonly be found attached to a beer hall, pub, bar, or restaurant. In this case, you can use biergarten=yes additional to amenity=pub;bar;restaurant.",https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Hofbr%C3%A4ukeller_Arkaden.JPG/250px-Hofbr%C3%A4ukeller_Arkaden.JPG
+amenity,cafe,"Cafe is generally an informal place that offers casual meals and beverages; typically, the focus is on coffee or tea. Also known as a coffeehouse/shop, bistro or sidewalk cafe. The kind of food served may be mapped with the tags cuisine=* and diet:*=*. See also the tags amenity=restaurant;bar;fast_food.",https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Klagenfurt_W%C3%B6rthersee_Strandbad_Cafe_Sunset_Bar_11102008_65.jpg/250px-Klagenfurt_W%C3%B6rthersee_Strandbad_Cafe_Sunset_Bar_11102008_65.jpg
+amenity,fast_food,Fast food restaurant (see also amenity=restaurant). The kind of food served can be tagged with cuisine=* and diet:*=*.,https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Burger_king_kamen.jpg/250px-Burger_king_kamen.jpg
+amenity,food_court,"An area with several different restaurant food counters and a shared eating area. Commonly found in malls, airports, etc.",https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/FoodCourtVaughanMills.JPG/250px-FoodCourtVaughanMills.JPG
+amenity,ice_cream,Ice cream shop or ice cream parlour. A place that sells ice cream and frozen yoghurt over the counter,https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Ribnitzer_Hafenfest%2C_Ribnitz-Damgarten_%28P1060946%29.jpg/250px-Ribnitzer_Hafenfest%2C_Ribnitz-Damgarten_%28P1060946%29.jpg
+amenity,pub,A place selling beer and other alcoholic drinks; may also provide food or accommodation (UK). See description of amenity=bar and amenity=pub for distinction between bar and pub,https://wiki.openstreetmap.org/w/images/thumb/2/2e/Pub.jpg/250px-Pub.jpg
+amenity,restaurant,"Restaurant (not fast food, see amenity=fast_food). The kind of food served can be tagged with cuisine=* and diet:*=*.",https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Caprice_Restaurant.JPG/250px-Caprice_Restaurant.JPG
+amenity,college,Campus or buildings of an institute of Further Education (aka continuing education),https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Cambridge_Regional_College_main_entrance.jpg/250px-Cambridge_Regional_College_main_entrance.jpg
+amenity,dancing_school,A dancing school or dance studio,https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Dancing_lesson_16507650.jpg/250px-Dancing_lesson_16507650.jpg
+amenity,driving_school,Driving School which offers motor vehicle driving lessons,https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Fahrschulauto_VW_Austria_St_Johann.JPG/250px-Fahrschulauto_VW_Austria_St_Johann.JPG
+amenity,first_aid_school,A place where people can go for first aid courses.,
+amenity,kindergarten,"For children too young for a regular school (also known as preschool, playschool or nursery school), in some countries including afternoon supervision of primary school children.",https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Story_Time.jpg/250px-Story_Time.jpg
+amenity,language_school,Language School: an educational institution where one studies a foreign language.,https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Sede_de_Berlitz_al_norte_de_Bogot%C3%A1.jpeg/250px-Sede_de_Berlitz_al_norte_de_Bogot%C3%A1.jpeg
+amenity,library,"A public library (municipal, university, …) to borrow books from.",https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Guantanamo_captives%27_library_a.jpg/250px-Guantanamo_captives%27_library_a.jpg
+amenity,surf_school,A surf school is an establishment that teaches surfing.,https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Surfing_School_at_Chapel_Porth_%282784337863%29.jpg/250px-Surfing_School_at_Chapel_Porth_%282784337863%29.jpg
+amenity,toy_library,"A place to borrow games and toys, or play with them on site.",https://wiki.openstreetmap.org/w/images/thumb/f/f0/Toy_Library_storage.jpg/250px-Toy_Library_storage.jpg
+amenity,research_institute,An establishment endowed for doing research.,https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Aerial_View_of_Glenn_Research_Center_at_Lewis_Field_-_GPN-2000-002008.jpg/250px-Aerial_View_of_Glenn_Research_Center_at_Lewis_Field_-_GPN-2000-002008.jpg
+amenity,training,Public place where you can get training.,https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Sede_de_Berlitz_al_norte_de_Bogot%C3%A1.jpeg/250px-Sede_de_Berlitz_al_norte_de_Bogot%C3%A1.jpeg
+amenity,music_school,"A music school, an educational institution specialized in the study, training, and research of music.",https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Music_school_from_Rabnita_%281980%29._%289196267787%29.jpg/250px-Music_school_from_Rabnita_%281980%29._%289196267787%29.jpg
+amenity,school,"School and grounds - primary, middle and secondary schools",https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Williamstown_school.jpg/250px-Williamstown_school.jpg
+amenity,traffic_park,Juvenile traffic schools,https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Lasten_ajoharjoittelu_rata_Nordenski%C3%B6ldinkatu_-_panoramio.jpg/250px-Lasten_ajoharjoittelu_rata_Nordenski%C3%B6ldinkatu_-_panoramio.jpg
+amenity,university,A university campus: an institute of higher education,https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Brock_University_campus.JPG/250px-Brock_University_campus.JPG
+amenity,bicycle_parking,Parking for bicycles,https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/AAhoops.jpg/250px-AAhoops.jpg
+amenity,bicycle_repair_station,"General tools for self-service bicycle repairs, usually on the roadside; no service...",https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/BikeRepairMonterrey.JPG/250px-BikeRepairMonterrey.JPG
+amenity,bicycle_rental,Rent a bicycle,https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Rental_Row_%283561666697%29.jpg/250px-Rental_Row_%283561666697%29.jpg
+amenity,bicycle_wash,Clean a bicycle,https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Sankt_Gallenkirch-Valiserabahn_lower_station-Bicycle_wash_system-01ASD.jpg/250px-Sankt_Gallenkirch-Valiserabahn_lower_station-Bicycle_wash_system-01ASD.jpg
+amenity,boat_rental,Rent a Boat,https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/M%C3%BCnster%2C_Boote_am_Aasee_--_2016_--_2375.jpg/250px-M%C3%BCnster%2C_Boote_am_Aasee_--_2016_--_2375.jpg
+amenity,boat_storage,A place to store boats out of the water.,https://upload.wikimedia.org/wikipedia/commons/d/d6/Boats.jpg
+amenity,boat_sharing,Share a Boat,https://wiki.openstreetmap.org/w/images/thumb/3/35/A_Boat_To_Share.jpg/250px-A_Boat_To_Share.jpg
+amenity,bus_station,May also be tagged as public_transport=station.,https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Manchester_Piccadilly_Bus_Station.jpg/250px-Manchester_Piccadilly_Bus_Station.jpg
+amenity,car_rental,Rent a car,https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Hertz_car_rental_office_Livonia_Michigan.JPG/250px-Hertz_car_rental_office_Livonia_Michigan.JPG
+amenity,car_sharing,Share a car,https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/ShattuckBackMM1144C.jpg/250px-ShattuckBackMM1144C.jpg
+amenity,car_wash,Wash a car,https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Wuppertal_-_Friedrich-Engels-Allee_130_02_ies.jpg/250px-Wuppertal_-_Friedrich-Engels-Allee_130_02_ies.jpg
+amenity,compressed_air,"A device to inflate tires/tyres (e.g. motorcar, bicycle)",https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Air_compressor_Berlin_Pl%C3%A4nterwald.jpg/250px-Air_compressor_Berlin_Pl%C3%A4nterwald.jpg
+amenity,vehicle_inspection,Government vehicle inspection,https://wiki.openstreetmap.org/w/images/thumb/b/b9/T%C3%9CV_S%C3%9CD-Hauptuntersuchung.jpeg/250px-T%C3%9CV_S%C3%9CD-Hauptuntersuchung.jpeg
+amenity,charging_station,Charging facility for electric vehicles,https://wiki.openstreetmap.org/w/images/thumb/6/6b/Evpost.jpg/250px-Evpost.jpg
+amenity,driver_training,A place for driving training on a closed course,https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Skid_pan_at_Mercedes-Benz_World_-_Flickr_-_Supermac1961.jpg/250px-Skid_pan_at_Mercedes-Benz_World_-_Flickr_-_Supermac1961.jpg
+amenity,ferry_terminal,Ferry terminal/stop. A place where people/cars/etc. can board and leave a ferry.,https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ferry_Reet.jpg/250px-Ferry_Reet.jpg
+amenity,fuel,Petrol station; gas station; marine fuel; … Streets to petrol stations are often tagged highway=service.,https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Preem_Karlskrona.jpg/250px-Preem_Karlskrona.jpg
+amenity,grit_bin,A container that holds grit or a mixture of salt and grit.,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Grit_Bin.jpg/250px-Grit_Bin.jpg
+amenity,motorcycle_parking,Parking for motorcycles,https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Motorradparkplatz_Gifhorn_M%C3%BChlenmuseum.jpg/250px-Motorradparkplatz_Gifhorn_M%C3%BChlenmuseum.jpg
+amenity,parking,Parking area for vehicles. Streets on car parking are often tagged highway=service and service=parking_aisle.,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/P3030027ParkingLot_wb.jpg/250px-P3030027ParkingLot_wb.jpg
+amenity,parking_entrance,An entrance or exit to an underground or multi-storey parking facility. Group multiple parking entrances together with a relation using the tags type=site and site=parking,https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Christian_Wirth_-_Tiefgarage_Hauptplatz.jpg/250px-Christian_Wirth_-_Tiefgarage_Hauptplatz.jpg
+amenity,parking_space,A single parking space within a car park. Parking spaces should be mapped within an amenity=parking area. Group multiple parking spaces together with a relation using the tags type=site and site=parking,https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Israel_Batch_2_%28149%29.JPG/250px-Israel_Batch_2_%28149%29.JPG
+amenity,taxi,A place where taxis wait for passengers.,https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Hong_Kong_Taxi_-_1-12-2006_-_Shatin_Taxi_Stand.jpg/250px-Hong_Kong_Taxi_-_1-12-2006_-_Shatin_Taxi_Stand.jpg
+amenity,weighbridge,A large weight scale to weigh vehicles and goods,https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Lorry_on_weighbridge%2C_Douglas%2C_Isle_of_Man_-_geograph.org.uk_-_352285.jpg/250px-Lorry_on_weighbridge%2C_Douglas%2C_Isle_of_Man_-_geograph.org.uk_-_352285.jpg
+amenity,atm,Automated teller machine (ATM) or cashpoint: a device that provides the clients of a financial institution with access to financial transactions.,https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/ATM_750x1300.jpg/250px-ATM_750x1300.jpg
+amenity,payment_terminal,Self-service payment kiosk/terminal,https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/2018-07-21_Payment_terminal_in_Kyiv%2C_Ukraine.jpg/250px-2018-07-21_Payment_terminal_in_Kyiv%2C_Ukraine.jpg
+amenity,bank,"Bank or credit union: a financial establishment where customers can deposit and withdraw money, take loans, make investments and transfer funds.",https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Commonwealth_Bank_branch_office.jpg/250px-Commonwealth_Bank_branch_office.jpg
+amenity,bureau_de_change,"Bureau de change, money changer, currency exchange, Wechsel, cambio – a place to change foreign bank notes and travellers cheques.",https://wiki.openstreetmap.org/w/images/thumb/c/c0/Bureau_de_change_electronic_sign.jpg/250px-Bureau_de_change_electronic_sign.jpg
+amenity,money_transfer,"A place that offers money transfers, especially cash to cash",https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Dortmund%2C_Western_Union_Br%C3%BCckstra%C3%9Fe.jpg/250px-Dortmund%2C_Western_Union_Br%C3%BCckstra%C3%9Fe.jpg
+amenity,payment_centre,"A non-bank place, where people can pay bills of public and private services and taxes.",https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Payment_service_center_at_ZBAA_T3_Arrivals_%2820240207140327%29.jpg/250px-Payment_service_center_at_ZBAA_T3_Arrivals_%2820240207140327%29.jpg
+amenity,baby_hatch,"A place where a baby can be, out of necessity, anonymously left to be safely cared for and perhaps adopted.",https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Babybox_-_venkovn%C3%AD_strana.jpg/250px-Babybox_-_venkovn%C3%AD_strana.jpg
+amenity,clinic,A medium-sized medical facility or health centre.,https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Bristol_%2C_Central_Health_Clinic_-_geograph.org.uk_-_1360619.jpg/250px-Bristol_%2C_Central_Health_Clinic_-_geograph.org.uk_-_1360619.jpg
+amenity,dentist,A dentist practice / surgery.,https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Military_dentists_in_Guatemala.jpg/250px-Military_dentists_in_Guatemala.jpg
+amenity,doctors,A doctor's practice / surgery.,https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Doctors_stethoscope_2.jpg/250px-Doctors_stethoscope_2.jpg
+amenity,hospital,A hospital providing in-patient medical treatment. Often used in conjunction with emergency=* to note whether the medical centre has emergency facilities (A&E (brit.) or ER (am.)),https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Guantanamo_captive%27s_hospital_beds_-c.jpg/250px-Guantanamo_captive%27s_hospital_beds_-c.jpg
+amenity,nursing_home,Discouraged tag for a home for disabled or elderly persons who need permanent care. Use amenity=social_facility + social_facility=nursing_home now.,https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Hora_Svate_Kateriny_-_nursing_home.jpg/250px-Hora_Svate_Kateriny_-_nursing_home.jpg
+amenity,pharmacy,Pharmacy: a shop where a pharmacist sells medications dispensing=yes/no - availability of prescription-only medications,https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Boots_The_Chemist_At_Gunwharf_Quays.jpg/250px-Boots_The_Chemist_At_Gunwharf_Quays.jpg
+amenity,social_facility,"A facility that provides social services: group & nursing homes, workshops for the disabled, homeless shelters, etc.",https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Salvation_Army_Citadel%2C_Hill_Street_%2C_Newport_-_geograph.org.uk_-_1585015.jpg/250px-Salvation_Army_Citadel%2C_Hill_Street_%2C_Newport_-_geograph.org.uk_-_1585015.jpg
+amenity,veterinary,"A place where a veterinary surgeon, also known as a veterinarian or vet, practices.",https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Veterinary_Surgeon.jpg/250px-Veterinary_Surgeon.jpg
+amenity,arts_centre,A venue where a variety of arts are performed or conducted,https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Alhamra_Art_Centre.JPG/250px-Alhamra_Art_Centre.JPG
+amenity,brothel,An establishment specifically dedicated to prostitution,https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Walletjes_001.jpg/250px-Walletjes_001.jpg
+amenity,casino,"A gambling venue with at least one table game(e.g. roulette, blackjack) that takes bets on sporting and other events at agreed upon odds.",https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Sahara_Hotel_and_Casino.jpg/250px-Sahara_Hotel_and_Casino.jpg
+amenity,cinema,A place where films are shown (US: movie theater),https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Palace_cin%C3%A9ma_beaumont.JPG/250px-Palace_cin%C3%A9ma_beaumont.JPG
+amenity,community_centre,"A place mostly used for local events, festivities and group activities; including special interest and special age groups. .",https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Greasby_Community_Centre.JPG/250px-Greasby_Community_Centre.JPG
+amenity,conference_centre,A large building that is used to hold a convention,https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Irving_Convention_Center_Exterior.JPG/250px-Irving_Convention_Center_Exterior.JPG
+amenity,events_venue,A building specifically used for organising events,https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Ludwigsfelde_asv2021-03_img08_Klubhaus.jpg/250px-Ludwigsfelde_asv2021-03_img08_Klubhaus.jpg
+amenity,exhibition_centre,An exhibition centre,https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Shanghai_new_international_expo_centre.jpg/250px-Shanghai_new_international_expo_centre.jpg
+amenity,fountain,A fountain for cultural / decorational / recreational purposes.,https://wiki.openstreetmap.org/w/images/thumb/e/e8/Fountain_at_Milan_citadel.JPG/250px-Fountain_at_Milan_citadel.JPG
+amenity,gambling,"A place for gambling, not being a shop=bookmaker, shop=lottery, amenity=casino, or leisure=adult_gaming_centre. Games that are covered by this definition include bingo and pachinko.",https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Bingo_cards.jpg/250px-Bingo_cards.jpg
+amenity,love_hotel,A love hotel is a type of short-stay hotel operated primarily for the purpose of allowing guests privacy for sexual activities.,https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Hotel_portodiMare_Himeji.jpg/250px-Hotel_portodiMare_Himeji.jpg
+amenity,music_venue,An indoor place to hear contemporary live music.,https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Vaihn2013.jpg/250px-Vaihn2013.jpg
+amenity,nightclub,"A place to drink and dance (nightclub). The German word is ""Disco"" or ""Discothek"". Please don't confuse this with the German ""Nachtclub"" which is most likely amenity=stripclub.",https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Gatecrasher.jpg/250px-Gatecrasher.jpg
+amenity,planetarium,A planetarium.,https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Planetarium_WPKiW.jpg/250px-Planetarium_WPKiW.jpg
+amenity,public_bookcase,A street furniture containing books. Take one or leave one.,https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Hannover%2C_public_bookcase.jpg/250px-Hannover%2C_public_bookcase.jpg
+amenity,social_centre,A place for free and not-for-profit activities.,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Governor_Hotel%2C_Rotary_Club_of_Portland_plaque.JPG/250px-Governor_Hotel%2C_Rotary_Club_of_Portland_plaque.JPG
+amenity,stage,A raised platform for performers.,https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Jyv%C3%A4skyl%C3%A4_-_stage.jpg/250px-Jyv%C3%A4skyl%C3%A4_-_stage.jpg
+amenity,stripclub,A place that offers striptease or lapdancing (for sexual services use amenity=brothel).,https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Seattle_-_Deja_Vu_01.jpg/250px-Seattle_-_Deja_Vu_01.jpg
+amenity,studio,TV radio or recording studio,https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/DOUG.jpg/250px-DOUG.jpg
+amenity,swingerclub,A club where people meet to have a party and group sex.,https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Swingerclub_C%C3%A4sars_Palace._Spr%C3%B6ckh%C3%B6vel.JPG/250px-Swingerclub_C%C3%A4sars_Palace._Spr%C3%B6ckh%C3%B6vel.JPG
+amenity,theatre,"A theatre or opera house where live performances occur, such as plays, musicals and formal concerts. Use amenity=cinema for movie theaters.",https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/PL_-_Wroc%C5%82aw_-_Teatr_Lalek_-_Kroton_001.jpg/250px-PL_-_Wroc%C5%82aw_-_Teatr_Lalek_-_Kroton_001.jpg
+amenity,courthouse,"A building home to a court of law, where justice is dispensed",https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Franklinctycrthsapalchicola01.jpg/250px-Franklinctycrthsapalchicola01.jpg
+amenity,fire_station,A station of a fire brigade,https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Admiral_Street_Fire_Station_Providence_RI.jpg/250px-Admiral_Street_Fire_Station_Providence_RI.jpg
+amenity,police,A police station where police officers patrol from and that is a first point of contact for civilians,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Polizeiautos_Davidwache.jpg/250px-Polizeiautos_Davidwache.jpg
+amenity,post_box,A box for the reception of mail. Alternative mail-carriers can be tagged via operator=*,https://wiki.openstreetmap.org/w/images/thumb/5/55/Post_Box.JPG/250px-Post_Box.JPG
+amenity,post_depot,"Post depot or delivery office, where letters and parcels are collected and sorted prior to delivery.",https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Post_office_delivery_office%2C_Mablethorpe_-_geograph.org.uk_-_1186977.jpg/250px-Post_office_delivery_office%2C_Mablethorpe_-_geograph.org.uk_-_1186977.jpg
+amenity,post_office,Post office building with postal services,https://wiki.openstreetmap.org/w/images/thumb/d/da/Crop_from_Po%C5%A1ta_Praha_025.jpg/250px-Crop_from_Po%C5%A1ta_Praha_025.jpg
+amenity,prison,A prison or jail where people are incarcerated before trial or after conviction,https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Osaka_keimusho.jpg/250px-Osaka_keimusho.jpg
+amenity,ranger_station,"National Park visitor headquarters: official park visitor facility with police, visitor information, permit services, etc",https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Talkeetna_Ranger_Station.jpg/250px-Talkeetna_Ranger_Station.jpg
+amenity,townhall,"Building where the administration of a village, town or city may be located, or just a community meeting place",https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/TownHall-Ljubljana.JPG/250px-TownHall-Ljubljana.JPG
+amenity,bbq,"BBQ or Barbecue is a permanently built grill for cooking food, which is most typically used outdoors by the public. For example these may be found in city parks or at beaches. Use the tag fuel=* to specify the source of heating, such as fuel=wood;electric;charcoal. For mapping nearby table and chairs, see also the tag tourism=picnic_site. For mapping campfires and firepits, instead use the tag leisure=firepit.",https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Grillplatzusa.jpg/250px-Grillplatzusa.jpg
+amenity,bench,A bench to sit down and relax a bit,https://wiki.openstreetmap.org/w/images/thumb/f/fe/Bench.jpg/250px-Bench.jpg
+amenity,check_in,Place where passengers can get their boarding passes before travel (typically found in airports).,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/VTBS-Thai_Check-In-Counters.JPG/250px-VTBS-Thai_Check-In-Counters.JPG
+amenity,dog_toilet,Area designated for dogs to urinate and excrete.,https://wiki.openstreetmap.org/w/images/thumb/e/ef/Dog-toilet.jpg/250px-Dog-toilet.jpg
+amenity,dressing_room,Area designated for changing clothes.,https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Korpilahti_beach_-_changing_room.jpg/250px-Korpilahti_beach_-_changing_room.jpg
+amenity,drinking_water,"Drinking water is a place where humans can obtain potable water for consumption. Typically, the water is used for only drinking. Also known as a drinking fountain or bubbler.",https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Basler_Trinkwasser_1341.jpg/250px-Basler_Trinkwasser_1341.jpg
+amenity,give_box,A small facility where people drop off and pick up various types of items in the sense of free sharing and reuse.,https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/GiveBox_an_der_Schwarztorstrasse_96_im_Januar_2020.jpg/250px-GiveBox_an_der_Schwarztorstrasse_96_im_Januar_2020.jpg
+amenity,lounge,"A comfortable waiting area for customers, usually found in airports and other transportation hubs. Typically has extra amenities or sustenance.",https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/SM_Prestige_Lounge.jpg/250px-SM_Prestige_Lounge.jpg
+amenity,mailroom,A mailroom for receiving packages or letters.,https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Mailroom_of_the_New_York_Times_newspaper.8d22741v.jpg/250px-Mailroom_of_the_New_York_Times_newspaper.8d22741v.jpg
+amenity,parcel_locker,Machine for picking up and sending parcels,https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Polish_Packstation.jpg/250px-Polish_Packstation.jpg
+amenity,shelter,A small shelter against bad weather conditions. To additionally describe the kind of shelter use shelter_type=*.,https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/R%C3%A9union_Ma%C3%AFdo_kiosque_pique-nique.JPG/250px-R%C3%A9union_Ma%C3%AFdo_kiosque_pique-nique.JPG
+amenity,shower,Public shower.,https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/PL_road_sign_D-26d.svg/250px-PL_road_sign_D-26d.svg.png
+amenity,telephone,Public telephone,https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Red_telephone_box%2C_St_Paul%27s_Cathedral%2C_London%2C_England%2C_GB%2C_IMG_5182_edit.jpg/250px-Red_telephone_box%2C_St_Paul%27s_Cathedral%2C_London%2C_England%2C_GB%2C_IMG_5182_edit.jpg
+amenity,toilets,Public toilets (might require a fee),https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/WC-Anlage.jpg/250px-WC-Anlage.jpg
+amenity,water_point,Place where you can get large amounts of drinking water,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Aire_de_Valuejols.JPG/250px-Aire_de_Valuejols.JPG
+amenity,watering_place,Place where water is contained and animals can drink,https://wiki.openstreetmap.org/w/images/thumb/8/89/Drinking_Water_For_Humans_and_Animals.jpg/250px-Drinking_Water_For_Humans_and_Animals.jpg
+amenity,sanitary_dump_station,A place for depositing human waste from a toilet holding tank.,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Aire_de_Valuejols.JPG/250px-Aire_de_Valuejols.JPG
+amenity,recycling,"Recycling facilities (bottle banks, etc.). Combine with recycling_type=container for containers or recycling_type=centre for recycling centres.",https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Sorted_waste_containers_in_Derendingen.jpg/250px-Sorted_waste_containers_in_Derendingen.jpg
+amenity,waste_basket,A single small container for depositing garbage that is easily accessible for pedestrians.,https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Vuilnisbak-Lebbeke.JPG/250px-Vuilnisbak-Lebbeke.JPG
+amenity,waste_disposal,"A medium or large disposal bin, typically for bagged up household or industrial waste.",https://wiki.openstreetmap.org/w/images/thumb/6/6b/Waste_container.jpg/250px-Waste_container.jpg
+amenity,waste_transfer_station,"A waste transfer station is a location that accepts, consolidates and transfers waste in bulk.",
+amenity,animal_boarding,"A facility where you, paying a fee, can bring your animal for a limited period of time (e.g. for holidays)",https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Holmbyre_Cattery_-_geograph.org.uk_-_167661.jpg/250px-Holmbyre_Cattery_-_geograph.org.uk_-_167661.jpg
+amenity,animal_breeding,"A facility where animals are bred, usually to sell them",https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brickfields_Horse_Centre_-_geograph.org.uk_-_135890.jpg/250px-Brickfields_Horse_Centre_-_geograph.org.uk_-_135890.jpg
+amenity,animal_shelter,A shelter that recovers animals in trouble,https://wiki.openstreetmap.org/w/images/thumb/a/ad/Kennel_2.jpg/250px-Kennel_2.jpg
+amenity,animal_training,A facility used for non-competitive animal training,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/MTAPD_Canine_Training_Facility_%2826942355044%29.jpg/250px-MTAPD_Canine_Training_Facility_%2826942355044%29.jpg
+amenity,baking_oven,"An oven used for baking bread and similar, for example inside a building=bakehouse.",https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Backofen_Emstal.JPG/250px-Backofen_Emstal.JPG
+amenity,clock,A public visible clock,https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Houses_Of_Parliament_Clock_Tower_%28Big_Ben%29.jpg/250px-Houses_Of_Parliament_Clock_Tower_%28Big_Ben%29.jpg
+amenity,crematorium,A place where dead human bodies are burnt,https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bushbury_Crematorium_-_geograph.org.uk_-_259876.jpg/250px-Bushbury_Crematorium_-_geograph.org.uk_-_259876.jpg
+amenity,dive_centre,A dive center is the base location where sports divers usually start scuba diving or make dive guided trips at new locations.,https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Diving_Center_in_Marsalforn.JPG/250px-Diving_Center_in_Marsalforn.JPG
+amenity,funeral_hall,"A place for holding a funeral ceremony, other than a place of worship.",https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Okriftel_Trauerhalle_08_001.jpg/250px-Okriftel_Trauerhalle_08_001.jpg
+amenity,grave_yard,"A (smaller) place of burial, often you'll find a church nearby. Large places should be landuse=cemetery instead.",https://wiki.openstreetmap.org/w/images/thumb/1/1d/Odenbuell_Nordstrand_St_Vinzenz_IMGP2940_wp_crop.jpg/250px-Odenbuell_Nordstrand_St_Vinzenz_IMGP2940_wp_crop.jpg
+amenity,hunting_stand,A hunting stand: an open or enclosed platform used by hunters to place themselves at an elevated height above the terrain,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/A_rised_hide_closed_quadrat.jpg/250px-A_rised_hide_closed_quadrat.jpg
+amenity,internet_cafe,A place whose principal role is providing internet services to the public.,https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Cafe_internet_uninorte.JPG/250px-Cafe_internet_uninorte.JPG
+amenity,kitchen,A public kitchen in a facility to use by everyone or customers,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Montague_Burton_Residences_Kitchen.jpg/250px-Montague_Burton_Residences_Kitchen.jpg
+amenity,kneipp_water_cure,Outdoor foot bath facility. Usually this is a pool with cold water and handrail. Popular in German speaking countries.,https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Wassertreten_1.jpg/250px-Wassertreten_1.jpg
+amenity,lounger,An object for people to lie down.,https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Coul%C3%A9e_Verte_du_14%C3%A8me_%40_Paris_%2828484238796%29.jpg/250px-Coul%C3%A9e_Verte_du_14%C3%A8me_%40_Paris_%2828484238796%29.jpg
+amenity,marketplace,A marketplace where goods and services are traded daily or weekly.,https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Marche_berlin002.jpg/250px-Marche_berlin002.jpg
+amenity,monastery,Monastery is the location of a monastery or a building in which monks and nuns live.,https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Kloster_Eibingen01.JPG/250px-Kloster_Eibingen01.JPG
+amenity,mortuary,"A morgue or funeral home, used for the storage of human corpses.",https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/LOWE%27S_MORTUARY.jpg/250px-LOWE%27S_MORTUARY.jpg
+amenity,photo_booth,A stand to create instant photos.,https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Photomaton.jpg/250px-Photomaton.jpg
+amenity,place_of_mourning,"A room or building where families and friends can come, before the funeral, and view the body of the person who has died.",https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Fun%C3%A9rarium_de_Wasquehal.jpg/250px-Fun%C3%A9rarium_de_Wasquehal.jpg
+amenity,place_of_worship,"A church, mosque, or temple, etc. Note that you also need religion=*, usually denomination=* and preferably name=* as well as amenity=place_of_worship. See the article for details.",https://wiki.openstreetmap.org/w/images/thumb/d/db/Place_of_worship.png/250px-Place_of_worship.png
+amenity,public_bath,"A location where the public may bathe in common, etc. japanese onsen, turkish bath, hot spring",https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Blue_Lagoon_2012-08-23_%284%29.JPG/250px-Blue_Lagoon_2012-08-23_%284%29.JPG
+amenity,public_building,A generic public building. Don't use! See office=government.,
+amenity,refugee_site,A human settlement sheltering refugees or internally displaced persons,https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/An_Aerial_View_of_the_Za%27atri_Refugee_Camp.jpg/250px-An_Aerial_View_of_the_Za%27atri_Refugee_Camp.jpg
+amenity,vending_machine,"A machine selling goods – food, tickets, newspapers, etc. Add type of goods using vending=*",https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Vending_machines_at_Haeundae.jpg/250px-Vending_machines_at_Haeundae.jpg
+amenity,hydrant,"Similar to a fire_hydrant=*, but for gardening and other municipal purposes other than fire extinction",https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Vieille_borne_de_puisage.jpg/250px-Vieille_borne_de_puisage.jpg
+amenity,user defined,All commonly used values according to Taginfo,

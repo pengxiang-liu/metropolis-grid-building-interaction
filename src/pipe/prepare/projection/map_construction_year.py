@@ -53,12 +53,11 @@ def map_construction_year(config, args):
     # create the mapping rules
     mapping = []
     for i in tqdm(source):
-        x = i[1:] if (i.startswith("~") or i.startswith("#")) else i[0:5]
-        j = target.get(x, "unknown")
+        j = target.get(i, "unknown")
         mapping.append({
             "original": str(i),
             "standard": str(j),
-            "ratio": str(round(record.count(i) / len(record), 4))
+            "ratio": str(record.count(i) / len(record))
         })
     df = pd.DataFrame(mapping)
     df.to_csv(fp_out, index = True)

@@ -1,0 +1,4 @@
+description,code,MECH_VENT,WIN_VENT,HEAT_REC,NIGHT_FLSH,ECONOMIZER,reference
+Window fresh air; no mechanical fresh air or night flushing,HVAC_VENTILATION_AS1,False,True,False,False,False,K011
+"Mechanical fresh air; no default heat recovery, night flushing or economizer",HVAC_VENTILATION_AS2,True,False,False,False,False,K011
+Renewed mechanical fresh air with heat recovery; no night flushing or economizer,HVAC_VENTILATION_AS3,True,False,True,False,False,K011

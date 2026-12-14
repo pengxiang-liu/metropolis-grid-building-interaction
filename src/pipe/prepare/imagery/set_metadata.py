@@ -45,15 +45,16 @@ def set_metadata(config, args):
     # load the building parameter
     df_bld = pd.read_csv(fp_bld, index_col = 0, dtype = str)
     df_int = pd.read_csv(fp_int, index_col = 0, dtype = str)
+    df_int = df_int.set_index("uid")
+    assert df_int.index.is_unique, "Duplicate building UIDs in df_int."
 
     # get all the uids in the building parameter
     uid_collection = df_bld["uid"].tolist()
     # get the information of the pixel density
     info = {}
     for i, uid in enumerate(tqdm(uid_collection)):
-        dr_bld, dr_int = df_bld.iloc[i], df_int.iloc[i]
+        dr_bld, dr_int = df_bld.iloc[i], df_int.loc[uid]
         assert dr_bld["uid"] == uid, f"UID mismatch: {uid} in df_bld."
-        assert dr_int["uid"] == uid, f"UID mismatch: {uid} in df_int."
         info[uid] = {
             "index": int(i),  # index in the dataframe
             "lon": dr_bld["lon"],

@@ -1,0 +1,11 @@
+description,code,class_cs,convection_cs,Qcsmax_Wm2,dTcs_C,Tscs0_ahu_C,dTcs0_ahu_C,Tc_sup_air_ahu_C,Tscs0_aru_C,dTcs0_aru_C,Tc_sup_air_aru_C,Tscs0_scu_C,dTcs0_scu_C,reference
+No installed space-cooling terminal,HVAC_COOLING_AS0,NONE,0.0,0,0.0,,,,,,,,,K008
+DECENTRALIZED_AC; 18 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS1,DECENTRALIZED_AC,1.0,150,0.7,,,,6.5,9.0,18,,,K008;K020
+"Window or split DX cooling; virtual coil 6.5/15.5 C, supply air 16 C",HVAC_COOLING_AS2,DECENTRALIZED_AC,1.0,150,0.7,,,,6.5,9.0,16.0,,,K008
+Chilled-water fan coil 7/12 C; air 16 C; no dedicated AHU,HVAC_COOLING_AS3,DECENTRALIZED_AC,1.0,500,0.7,,,,7,5,16.0,,,K008
+DECENTRALIZED_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS4,DECENTRALIZED_AC,1.0,150,0.7,,,,6.5,5,13,,,K008;K020
+DECENTRALIZED_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS5,DECENTRALIZED_AC,1.0,500,0.7,,,,7,5,13,,,K008;K020
+CENTRAL_AC; 18 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS6,CENTRAL_AC,1.0,500,0.5,7,5,18,7,5,18,,,K008;K020
+CENTRAL_AC; 16 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS7,CENTRAL_AC,1.0,500,0.5,7,5,16,7,5,16,,,K008;K020
+Central chilled-water AHU/ARU 7/12 C; air 13 C; mechanical fresh air,HVAC_COOLING_AS8,CENTRAL_AC,1.0,500,0.5,7,5,13.0,7,5,13.0,,,K008
+Ducted split cooling; central air surrogate with virtual 6.5/15.5 C coil,HVAC_COOLING_AS9,CENTRAL_AC,1.0,500,0.5,6.5,9.0,13.0,6.5,9.0,13.0,,,K008

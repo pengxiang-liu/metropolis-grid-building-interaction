@@ -1,0 +1,11 @@
+no.,name,group,description
+1,assembly,A,"Group A occupancy includes buildings or structures used for the gathering of persons for purposes such as civic, social or religious functions, recreation, food or drink consumption, or awaiting transportation."
+2,business,B,"Group B occupancy includes buildings or structures used for office, professional or service-type transactions, including storage of records and accounts."
+3,educational,E,Group E occupancy includes buildings or structures used by six or more persons at any one time for educational purposes through the 12th grade.
+4,factory,F,"Group F occupancy includes buildings or structures used for assembling, disassembling, fabricating, finishing, manufacturing, packaging, repair or processing operations that are not classified as a Group H hazardous or Group S storage occupancy."
+5,high-hazard,H,"Group H occupancy includes buildings or structures involving the manufacturing, processing, generation or storage of materials that constitute a physical or health hazard."
+6,institutional,I,Group I occupancy includes buildings or structures in which care or supervision is provided to persons who are incapable of self-preservation without physical assistance or in which persons are detained for penal or correctional purposes or in which the liberty of the occupants is restricted.
+7,mercantile,M,"Group M occupancy includes buildings or structures used for the display and sale of merchandise, with stocks of goods, wares or merchandise incidental to such purposes and with access provided to the public."
+8,residential,R,Group R occupancy includes buildings or structures used for sleeping purposes when not classified as an Institutional Group I occupancy or when not regulated by the International Residential Code.
+9,storage,S,Group S occupancy includes buildings or structures used for storage that is not classified as a hazardous occupancy.
+10,utility,U,Group U occupancy includes buildings or structures of an accessory character and miscellaneous structures not classified in any specific occupancy.

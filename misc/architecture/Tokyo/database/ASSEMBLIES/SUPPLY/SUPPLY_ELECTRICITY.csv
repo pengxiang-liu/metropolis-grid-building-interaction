@@ -1,0 +1,3 @@
+description,code,feedstock,scale,efficiency,reference
+No electricity supply,SUPPLY_ELECTRICITY_AS0,NONE,NONE,0.0,K009;K014
+"Purchased grid electricity; current Tokyo GRID proxy, all construction ages",SUPPLY_ELECTRICITY_AS1,GRID,CITY,0.99,K009;K014

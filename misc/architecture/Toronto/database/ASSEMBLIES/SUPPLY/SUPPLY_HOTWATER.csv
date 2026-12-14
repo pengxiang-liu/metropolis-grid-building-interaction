@@ -1,0 +1,5 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No hotwater supply,SUPPLY_HOTWATER_AS0,-,-,-,NONE,K008;K013
+BO7 Gas hot-water source; tank and distribution losses separate; BUILDING,SUPPLY_HOTWATER_AS1,BO7,-,-,BUILDING,K008;K013
+BO8 Conditional condensing DHW preheat; cold return required; BUILDING,SUPPLY_HOTWATER_AS2,BO8,-,-,BUILDING,K008;K013
+BO5 Electric hot-water boiler; efficiency 0.99; tank losses separate; BUILDING,SUPPLY_HOTWATER_AS3,BO5,-,-,BUILDING,K008;K013

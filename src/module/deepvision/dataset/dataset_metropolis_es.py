@@ -1,6 +1,6 @@
 # ----------------------------------------------------------------------- #
 # MIT license
-# Copyright (c) 2026, 
+# Copyright (c) 2026,
 # Data Analytics and Computational Intelligence (DACI) Laboratory,
 # Department of Data Science, College of Computing,
 # City University of Hong Kong,
@@ -26,8 +26,15 @@ from deepvision.transform import classification as tr_reg
 # ----------------------------------------------------------------------- #
 # create dataset
 class metropolis_es_regression(Dataset):
+    """Load images and building attributes and energy profiles."""
 
     def __init__(self, cfg, stage = "train"):
+        """
+        Load sample paths, labels and stage transforms.
+        Args:
+        - cfg (dict): Task configuration with dataset settings.
+        - stage (str): Dataset split, "train" or "valid".
+        """
         super(metropolis_es_regression, self).__init__()
 
         # initialize
@@ -62,9 +69,11 @@ class metropolis_es_regression(Dataset):
         for i, cluster in info.items():
             fp = os.path.join(refer_dir, f"expert_{cluster['ind']}.npz")
             result = np.load(fp, allow_pickle = True)
-            vector = result["baseline"].item()
+            vector = result["typical"].item()
             refer.append(np.hstack((vector["grid"], vector["fuel"])))
-        self.extra_data["refer"] = np.array(refer)
+        self.extra_data["refer"] = torch.as_tensor(
+            np.array(refer), dtype = torch.float32
+        )
 
         # load the task
         with open(os.path.join(annot_dir, stage + ".json"), "r") as f:
@@ -73,7 +82,7 @@ class metropolis_es_regression(Dataset):
         for uid, attr in task.items():
             fp_img = os.path.join(image_dir, uid + ".png")
             fp_shp = os.path.join(shape_dir, uid + ".png")
-            fp_csv = os.path.join(usage_dir, uid, "baseline_scaled.csv")
+            fp_csv = os.path.join(usage_dir, uid, "typical_scaled.csv")
             df_csv = pd.read_csv(fp_csv, index_col = 0)
             self.input_data["image"].append(fp_img)
             self.input_data["shape"].append(fp_shp)
@@ -88,9 +97,11 @@ class metropolis_es_regression(Dataset):
         self.transforms = tr_reg.transform_pipeline(cfg_local, stage)
 
     def __len__(self):
+        """Return the number of samples."""
         return len(self.input_data["image"])
     
     def __getitem__(self, idx):
+        """Read and transform one sample."""
         
         # input data (image)
         fp_image = self.input_data["image"][idx]
@@ -102,10 +113,6 @@ class metropolis_es_regression(Dataset):
         shape = cv.imread(fp_shape, cv.IMREAD_COLOR)
         shape = cv.cvtColor(shape, cv.COLOR_BGR2RGB)
         shape = self.transforms(shape)  # apply the transforms
-        
-        # extra data
-        np_refer = self.extra_data["refer"]
-        refer = torch.as_tensor(np_refer, dtype = torch.float32)
         
         # label data (use_type)
         ut_value = self.label_data["ut"][idx]
@@ -125,19 +132,19 @@ class metropolis_es_regression(Dataset):
         es = torch.as_tensor(es, dtype = torch.float32)
 
         # return the data
-        return image, shape, refer, ut, cy, ht, es
+        return image, shape, ut, cy, ht, es
     
     @staticmethod
     def collate_fn(batch):
-        images, shapes, refers, uts, cys, hts, ess = tuple(zip(*batch))
+        """Stack samples into a training batch."""
+        images, shapes, uts, cys, hts, ess = tuple(zip(*batch))
         images = torch.stack(images, dim = 0)
         shapes = torch.stack(shapes, dim = 0)
-        refers = torch.stack(refers, dim = 0)
         uts = torch.stack(uts, dim = 0)
         cys = torch.stack(cys, dim = 0)
         hts = torch.stack(hts, dim = 0)
         ess = torch.stack(ess, dim = 0)
         # return the data
-        inputs = {"image": images, "shape": shapes, "refer": refers}
+        inputs = {"image": images, "shape": shapes}
         labels = {"ut": uts, "cy": cys, "ht": hts, "es": ess}
         return inputs, labels

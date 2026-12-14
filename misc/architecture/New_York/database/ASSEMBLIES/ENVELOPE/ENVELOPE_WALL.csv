@@ -1,0 +1,14 @@
+description,code,U_wall,a_wall,e_wall,r_wall,GHG_wall_kgCO2m2,GHG_biogenic_wall_kgCO2m2,Service_Life_wall,reference
+"COM 1950-1969; 200 mm concrete, 13 mm plaster; no original insulation",WALL_AS1,2.7633,0.6,0.95,0.4,112,0.0,30,K008
+"RES 1950-1969; 100 mm brick veneer, 150 mm concrete; no original insulation",WALL_AS2,2.1605,0.68,0.92,0.32,57,0.0,30,K008
+"RES/COM 1920-1949; 230 mm solid brick, 13 mm plaster; no original insulation",WALL_AS3,1.835,0.68,0.92,0.32,57,0.0,30,K008
+"Original 300 mm solid brick, 13 mm plaster; historical masonry representative without insulation",WALL_AS4,1.5727,0.68,0.92,0.32,57,0.0,30,K008;K019
+"RES/COM 1970-1989; brick 100 mm, concrete 150 mm; original 30 mm insulation",WALL_AS5,0.8617,0.68,0.92,0.32,57,0.0,30,K008
+"RES/COM 1990-1999; brick 100 mm, concrete 150 mm; original 60 mm insulation",WALL_AS6,0.5382,0.68,0.92,0.32,57,0.0,30,K008
+"COM 2016-2019; brick 100 mm, concrete 150 mm; original insulation 72 mm",WALL_AS7,0.4682,0.68,0.92,0.32,57,0.0,30,K008
+"RES/COM 2000-2009; brick 100 mm, concrete 150 mm; original 80 mm insulation",WALL_AS8,0.4304,0.68,0.92,0.32,57,0.0,30,K008
+"COM 2020-2025; brick 100 mm, concrete 150 mm; original insulation 85 mm",WALL_AS9,0.4106,0.68,0.92,0.32,57,0.0,30,K008
+"RES 2016-2019; brick 100 mm, concrete 150 mm; original insulation 86 mm",WALL_AS10,0.4048,0.68,0.92,0.32,57,0.0,30,K008
+"RES 2020-2025; brick 100 mm, concrete 150 mm; original insulation 100 mm",WALL_AS11,0.3576,0.68,0.92,0.32,57,0.0,30,K008
+Internal brick partition; reference thermal and embodied properties,WALL_AS12,3.2,0.6,0.95,0.4,34,0.0,30,K008
+Internal drywall partition; reference properties,WALL_AS13,3.2,0.6,0.95,0.4,73,0.0,30,K008

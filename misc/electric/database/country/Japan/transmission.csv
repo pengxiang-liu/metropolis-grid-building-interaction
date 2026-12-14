@@ -1,0 +1,13 @@
+no.,applicable region,line type,nominal AC line-to-line voltage (kV),estimated thermal active power capacity per circuit (MW),typical circuits per route (circuits),reference
+1,national,overhead,66,66,2,K029;K035
+2,national,overhead,77,77,1,K029;K035
+3,national,overhead,110,153,1,K029;K035
+4,national,overhead,154,215,2,K029;K035
+5,national,overhead,187,654,1,K029;K035
+6,national,overhead,220,769,1,K029;K035
+7,national,overhead,275,961,2,K029;K035
+8,national,overhead,500,4140,2,K029;K035
+9,national,underground,66,122,1,K029;K035
+10,national,underground,154,337,1,K029;K035
+11,national,underground,275,647,1,K029;K035
+12,national,underground,500,1209,1,K029;K035

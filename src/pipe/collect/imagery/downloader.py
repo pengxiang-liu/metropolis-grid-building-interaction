@@ -14,8 +14,10 @@ This script downloads the satellite imagery for the city.
 import os
 import configparser
 import argparse
+import tempfile
 
 from qgis.core import *
+from qgis.PyQt.QtNetwork import QNetworkDiskCache
 
 
 # ----------------------------------------------------------------------- #
@@ -50,8 +52,26 @@ def downloader(config, args, processing, pqt):
         fp_img = os.path.join(fp_dmp, f"{zone_id}.tif")
         pqt.export_basemap(
             bbox, fp_img, mps + " Satellite",
-            h = spacing * ppm, w = spacing * ppm, s = 1.0
+            h = spacing * ppm, w = spacing * ppm, s = 1.0,
+            compress = "LZW"
         )
+
+
+# ----------------------------------------------------------------------- #
+# isolate settings and network cache for this download process
+def configure_process_cache(work_dir):
+    """Keep concurrent QGIS processes from sharing Qt disk cache files."""
+    cache_dir = os.path.join(work_dir, "cache")
+    # QGIS_CUSTOM_CONFIG_PATH makes this a process-local settings file.
+    # New network managers (including rendering threads) read this value.
+    settings = QgsSettings()
+    settings.setValue("cache/directory", cache_dir)
+    settings.sync()
+    manager = QgsNetworkAccessManager.instance()
+    manager.setupDefaultProxyAndCache()
+    cache = manager.cache()
+    if isinstance(cache, QNetworkDiskCache):
+        cache.setCacheDirectory(cache_dir)
 
 
 # ----------------------------------------------------------------------- #
@@ -64,7 +84,7 @@ def parse_option(config):
                         help = "city name")
     parser.add_argument("--spacing", type = int, default = 1000,
                         help = "H/V spacing of each cell in meters")
-    parser.add_argument("--ppm", type = int, default = 2,
+    parser.add_argument("--ppm", type = int, default = 3,
                         help = "pixel per meter")
     parser.add_argument("--mps", type = str, default = "Google",
                         help = "map service provider")
@@ -92,28 +112,34 @@ if __name__ == "__main__":
     sys.path.append(config.get("qgis", "sys_plugins"))
     sys.path.append(config.get("qgis", "usr_plugins"))
     sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    from pyqgistool import shutdown_qgis
     
     # set temporary folder to store the intermediate files
     for v in ["TMP", "TEMP", "TMPDIR"]:
         os.environ[v] = config.get("qgis", "temp_dir")
 
-    # set path to qgis install location
-    QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
-    # create a reference to the QgsApplication without the GUI.
-    qgis_app = QgsApplication([], False)
-    # load providers
-    qgis_app.initQgis()
+    # keep the private cache alive until Qt has released its file handles.
+    temp_dir = config.get("qgis", "temp_dir")
+    os.makedirs(temp_dir, exist_ok = True)
+    with tempfile.TemporaryDirectory(
+        prefix = "imagery-", dir = temp_dir
+    ) as work_dir:
+        os.environ["QGIS_CUSTOM_CONFIG_PATH"] = work_dir
+        QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
+        qgis_app = QgsApplication([], False)
+        try:
+            qgis_app.initQgis()
+            configure_process_cache(work_dir)
 
-    # load processing framework
-    import processing
-    from processing.core.Processing import Processing
-    Processing.initialize()
+            # load processing framework
+            import processing
+            from processing.core.Processing import Processing
+            Processing.initialize()
 
-    # import pyqgistool module
-    import pyqgistool as pqt
+            # import pyqgistool module
+            import pyqgistool as pqt
 
-    # main function
-    downloader(config, args, processing, pqt)
-
-    # remove the provider and layer registries from memory
-    qgis_app.exitQgis()
+            # main function
+            downloader(config, args, processing, pqt)
+        finally:
+            shutdown_qgis(qgis_app)

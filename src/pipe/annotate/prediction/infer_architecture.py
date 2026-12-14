@@ -29,13 +29,19 @@ from torchvision.transforms import transforms as T
 # dataset for inference
 class building_dataset(Dataset):
 
-    def __init__(self, uid_collection, fp_sat):
+    def __init__(self, uid_collection, fp_sat, fp_ckp):
         self.uid_collection = list(uid_collection)
         self.fp_sat = fp_sat
-        self.transform = T.Compose([
-            T.ToTensor(), T.Resize(224), 
-            T.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
-        ])
+        # load the normalization settings used for validation
+        fp_cfg = os.path.join(fp_ckp, "local_configs.yaml")
+        with open(fp_cfg, "r") as f:
+            cfg = yaml.load(f, Loader = yaml.FullLoader)
+        cfg_local = next(iter(cfg["dataset"].values()))
+        transforms = [T.ToTensor(), T.Resize((256, 256))]
+        para = cfg_local["transforms_valid"]["normalize"]
+        if isinstance(para, dict):
+            transforms.append(T.Normalize(**para))
+        self.transform = T.Compose(transforms)
 
     def __len__(self):
         return len(self.uid_collection)
@@ -52,47 +58,49 @@ class building_dataset(Dataset):
 
 # ----------------------------------------------------------------------- #
 # infer the use type of the buildings by machine learning
-def infer_use_type(config, args, network, uid_collection):
-    
+def infer_use_type(config, args, network, uid_collection, mps):
+
     # get the arguments
     city = args.city  # city
-    map_service = args.map_service  # map service provider
-    # set the task name
-    task = "use_type"  # task name
+    name = args.models["ut"]["network"]
+    # set the attribute
+    attr = "use_type"  # attribute
     # set the path
     fp_dir = os.path.join(config.get("path", "data"), city)
     fp_ckp = os.path.join(fp_dir, "annotation", "checkpoints",
-                          f"resnet-metropolis_{city.lower()}_ut", "latest")
+                          f"{name}-{city.lower()}-ut", mps, "latest")
     fp_pre = os.path.join(fp_dir, "preparation")
     fp_cat = os.path.join(fp_pre, "category", "categorized_label.json")
-    fp_sat = os.path.join(fp_pre, "imagery", "satellite", map_service)
+    fp_sat = os.path.join(fp_pre, "imagery", "satellite", mps)
     fp_dmp = os.path.join(fp_dir, "annotation", "prediction")
-    fp_out = os.path.join(fp_dmp, f"{task}.csv")
+    fp_out = os.path.join(fp_dmp, f"{attr}.csv")
     for f in [fp_dmp]:
         if not os.path.exists(f):
             os.makedirs(f)
     if os.path.exists(fp_out):
-        print(f"Inference for {task} already exists")
+        print(f"Inference for {attr} already exists")
         return
+    for name in ["local_configs.yaml", "model_best.pth"]:
+        fp = os.path.join(fp_ckp, name)
+        if not os.path.isfile(fp):
+            raise FileNotFoundError(f"Checkpoint file not found: {fp}")
     
     # get the category names
     with open(fp_cat, "r") as f:
-        category_names = list(json.load(f)[task].keys())
+        category_names = list(json.load(f)[attr].keys())
 
-    # set the device and batch size
+    # load the model and set the batch size
     device = determine_device()
-    batch_size = determine_batch_size(device)
+    model = load_model(network, fp_ckp, device)
+    batch_size = determine_batch_size(device, args.models["ut"])
 
     # create the dataset and dataloader
-    dataset = building_dataset(uid_collection, fp_sat)
+    dataset = building_dataset(uid_collection, fp_sat, fp_ckp)
     dataloader = DataLoader(
         dataset, batch_size = batch_size, shuffle = False, 
         num_workers = 4, pin_memory = False
     )
     
-    # load the model
-    model = load_model(network, fp_ckp, device)
-
     # infer the use type of the buildings
     data, func = [], torch.nn.Softmax(dim = 1)
     with torch.inference_mode():
@@ -114,47 +122,49 @@ def infer_use_type(config, args, network, uid_collection):
 
 # ----------------------------------------------------------------------- #
 # infer the construction year of the buildings by machine learning
-def infer_construction_year(config, args, network, uid_collection):
-    
+def infer_construction_year(config, args, network, uid_collection, mps):
+
     # get the arguments
     city = args.city  # city
-    map_service = args.map_service  # map service provider
-    # set the task name
-    task = "construction_year"  # task name
+    name = args.models["cy"]["network"]
+    # set the attribute
+    attr = "construction_year"  # attribute
     # set the path
     fp_dir = os.path.join(config.get("path", "data"), city)
     fp_ckp = os.path.join(fp_dir, "annotation", "checkpoints",
-                          f"resnet-metropolis_{city.lower()}_cy", "latest")
+                          f"{name}-{city.lower()}-cy", mps, "latest")
     fp_pre = os.path.join(fp_dir, "preparation")
     fp_cat = os.path.join(fp_pre, "category", "categorized_label.json")
-    fp_sat = os.path.join(fp_pre, "imagery", "satellite", map_service)
+    fp_sat = os.path.join(fp_pre, "imagery", "satellite", mps)
     fp_dmp = os.path.join(fp_dir, "annotation", "prediction")
-    fp_out = os.path.join(fp_dmp, f"{task}.csv")
+    fp_out = os.path.join(fp_dmp, f"{attr}.csv")
     for f in [fp_dmp]:
         if not os.path.exists(f):
             os.makedirs(f)
     if os.path.exists(fp_out):
-        print(f"Inference for {task} already exists")
+        print(f"Inference for {attr} already exists")
         return
+    for name in ["local_configs.yaml", "model_best.pth"]:
+        fp = os.path.join(fp_ckp, name)
+        if not os.path.isfile(fp):
+            raise FileNotFoundError(f"Checkpoint file not found: {fp}")
     
     # get the category names
     with open(fp_cat, "r") as f:
-        category_names = list(json.load(f)[task].keys())
+        category_names = list(json.load(f)[attr].keys())
     
-    # set the device and batch size
+    # load the model and set the batch size
     device = determine_device()
-    batch_size = determine_batch_size(device)
+    model = load_model(network, fp_ckp, device)
+    batch_size = determine_batch_size(device, args.models["cy"])
 
     # create the dataset and dataloader
-    dataset = building_dataset(uid_collection, fp_sat)
+    dataset = building_dataset(uid_collection, fp_sat, fp_ckp)
     dataloader = DataLoader(
         dataset, batch_size = batch_size, shuffle = False, 
         num_workers = 4, pin_memory = False
     )
     
-    # load the model
-    model = load_model(network, fp_ckp, device)
-
     # infer the construction year of the buildings
     data, func = [], torch.nn.Softmax(dim = 1)
     with torch.inference_mode():
@@ -176,42 +186,44 @@ def infer_construction_year(config, args, network, uid_collection):
 
 # ----------------------------------------------------------------------- #
 # infer the height of the buildings by machine learning
-def infer_height(config, args, network, uid_collection):
-    
+def infer_height(config, args, network, uid_collection, mps):
+
     # get the arguments
     city = args.city  # city
-    map_service = args.map_service  # map service provider
-    # set the task name
-    task = "height"  # task name
+    name = args.models["ht"]["network"]
+    # set the attribute
+    attr = "height"  # attribute
     # set the path
     fp_dir = os.path.join(config.get("path", "data"), city)
     fp_ckp = os.path.join(fp_dir, "annotation", "checkpoints",
-                          f"resnet-metropolis_{city.lower()}_ht", "latest")
+                          f"{name}-{city.lower()}-ht", mps, "latest")
     fp_pre = os.path.join(fp_dir, "preparation")
-    fp_sat = os.path.join(fp_pre, "imagery", "satellite", map_service)
+    fp_sat = os.path.join(fp_pre, "imagery", "satellite", mps)
     fp_dmp = os.path.join(fp_dir, "annotation", "prediction")
-    fp_out = os.path.join(fp_dmp, f"{task}.csv")
+    fp_out = os.path.join(fp_dmp, f"{attr}.csv")
     for f in [fp_dmp]:
         if not os.path.exists(f):
             os.makedirs(f)
     if os.path.exists(fp_out):
-        print(f"Inference for {task} already exists")
+        print(f"Inference for {attr} already exists")
         return
+    for name in ["local_configs.yaml", "model_best.pth"]:
+        fp = os.path.join(fp_ckp, name)
+        if not os.path.isfile(fp):
+            raise FileNotFoundError(f"Checkpoint file not found: {fp}")
     
-    # set the device and batch size
+    # load the model and set the batch size
     device = determine_device()
-    batch_size = determine_batch_size(device)
+    model = load_model(network, fp_ckp, device)
+    batch_size = determine_batch_size(device, args.models["ht"])
 
     # create the dataset and dataloader
-    dataset = building_dataset(uid_collection, fp_sat)
+    dataset = building_dataset(uid_collection, fp_sat, fp_ckp)
     dataloader = DataLoader(
         dataset, batch_size = batch_size, shuffle = False, 
         num_workers = 4, pin_memory = False
     )
     
-    # load the model
-    model = load_model(network, fp_ckp, device)
-
     # infer the height of the buildings
     data = []
     with torch.inference_mode():
@@ -241,6 +253,9 @@ def load_model(network, fp_ckp, device):
     # load the configuration file
     with open(fp_cfg, "r") as f:
         cfg = yaml.load(f, Loader = yaml.FullLoader)
+    # restore trained weights without loading pretrained weights again
+    cfg["basic"]["pretrain_backbone"] = False
+    cfg["basic"]["pretrain_model"] = False
     # load the model
     ckpt = torch.load(fp_pth, map_location = "cpu", weights_only = True)
     # load the model
@@ -276,17 +291,35 @@ def determine_device():
 
 
 # ----------------------------------------------------------------------- #
-# determine batch size based on the available GPU memory
-def determine_batch_size(device):
-    free_memory, _ = torch.cuda.mem_get_info(device)
-    free_memory = round(free_memory / (1024 ** 3))  # convert to GB
-    match free_memory:
-        case _ if free_memory <= 8:
-            batch_size = 32
-        case _ if free_memory <= 16:
-            batch_size = 64
-        case _ if free_memory <= 24:
-            batch_size = 128
-        case _:
-            batch_size = 256
-    return batch_size
+# determine batch size from model settings and available GPU memory
+def determine_batch_size(device, model) -> int:
+    """Estimate an inference batch size while reserving 20% of total GPU memory."""
+
+    # resolve the default backbone
+    network = model["network"]
+    backbone = model.get("backbone")
+    if backbone is None:
+        backbone = {"swin": "swin_v2_b", "resnet": "resnet50"}.get(network)
+    # extra fixed and per-sample memory in GiB; model weights are already loaded
+    # FP32 inference, RGB 256 x 256, estimated from RTX 4060 measurements
+    memory_table = {
+        ("swin", "swin_v2_b"): (0.5, 0.05),
+        ("resnet", "resnet18"): (0.5, 0.015),
+        ("resnet", "resnet34"): (0.5, 0.015),
+        ("resnet", "resnet50"): (0.5, 0.02),
+        ("resnet", "resnet101"): (0.5, 0.02),
+        ("resnet", "resnet152"): (0.5, 0.02)
+    }
+    key = (network, backbone)
+    if key not in memory_table:
+        raise ValueError(f"Unknown model: {network} - {backbone}")
+    # reserve 20% of total GPU memory
+    free_memory, total_memory = torch.cuda.mem_get_info(device)
+    available_memory = (free_memory - total_memory * 0.2) / (1024 ** 3)
+    fixed_memory, sample_memory = memory_table[key]
+    batch_size = min(256, int((available_memory - fixed_memory) / sample_memory))
+    if batch_size < 1:
+        raise RuntimeError(
+            f"Insufficient GPU memory for {network} - {backbone} on {device}."
+        )
+    return 2 ** (batch_size.bit_length() - 1)

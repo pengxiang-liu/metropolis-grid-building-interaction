@@ -1,0 +1,10 @@
+description,code,class_cs,convection_cs,Qcsmax_Wm2,dTcs_C,Tscs0_ahu_C,dTcs0_ahu_C,Tc_sup_air_ahu_C,Tscs0_aru_C,dTcs0_aru_C,Tc_sup_air_aru_C,Tscs0_scu_C,dTcs0_scu_C,reference
+No space-cooling terminal; use only where no service is required,HVAC_COOLING_AS0,NONE,0,0,0,,,,,,,,,K011
+DECENTRALIZED_AC; 18 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS1,DECENTRALIZED_AC,1,150,0.7,,,,6.5,9,18,,,K011;K024
+Room DX cooling; reference 16C supply air; virtual coil-water parameters,HVAC_COOLING_AS2,DECENTRALIZED_AC,1,150,0.7,,,,6.5,9,16,,,K011
+DECENTRALIZED_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS3,DECENTRALIZED_AC,1,150,0.7,,,,6.5,5,13,,,K011;K024
+Ducted DX or VRF equivalent; 13C recirculated air; virtual coil-water parameters,HVAC_COOLING_AS4,DECENTRALIZED_AC,1,500,0.5,6.5,9,13,6.5,9,13,,,K011
+CENTRAL_AC; 18 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS5,CENTRAL_AC,1,500,0.5,6.5,9,18,6.5,9,18,,,K011;K024
+CENTRAL_AC; 16 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS6,CENTRAL_AC,1,500,0.5,6.5,9,16,6.5,9,16,,,K011;K024
+Central chilled-water AC; 6.5C water and 13C supply air; mechanical fresh air required,HVAC_COOLING_AS7,CENTRAL_AC,1,500,0.5,6.5,9,13,6.5,9,13,,,K011
+CENTRAL_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS8,CENTRAL_AC,1,500,0.5,6.5,5,13,6.5,5,13,,,K011;K024

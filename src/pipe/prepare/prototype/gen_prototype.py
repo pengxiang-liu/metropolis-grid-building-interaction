@@ -12,328 +12,295 @@ This script generates prototypes for the project.
 """
 
 import os
+import sys
 import configparser
 import argparse
 import shutil
-import yaml
+import pandas as pd
+import numpy as np
 
-from qgis.core import *
-from qgis.PyQt.QtCore import QMetaType
 from tqdm import tqdm
 from itertools import product
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 
 # ----------------------------------------------------------------------- #
 # generate prototypes for the project
-def gen_prototype(config, args, processing, pqt):
+def gen_prototype(config, args):
 
     # get the arguments
     city = args.city
-    preferences = args.preferences
+    num_workers = args.num_workers
     # set the path
-    fp_dir = os.path.join(config.get("path", "data"), city)
     fp_std = os.path.join(config.get("path", "misc"), "standardization")
-    fp_epw = os.path.join(fp_dir, "collection", "weather", f"{city} (TMY).epw")
-    fp_tif = os.path.join(fp_dir, "collection", "elevation", "terrain.tif")
-    fp_ctr = os.path.join(fp_dir, "preparation", "geopackage", "center.gpkg")
-    fp_arc = os.path.join(fp_dir, "preparation", "architecture")
-    fp_pro = os.path.join(fp_dir, "preparation", "prototype")
-    for f in [fp_pro]:
-        if not os.path.exists(f):
-            os.makedirs(f)
     
+    # determine the maximum number of workers
+    assert num_workers >= 0, "Number of workers must be non-negative."
+    num_cpus = max(os.cpu_count() or 1, 1)
+    if num_workers == 0:
+        max_workers = 2 ** max(int(np.log2(num_cpus / 2)), 0)
+    if num_workers >= 1:
+        max_workers = min(max(num_cpus - 1, 1), num_workers)
+
     # get the categories for the tasks
     category = {}
     for x in ["use_type", "construction_year"]:
-        fp = os.path.join(fp_std, f"{x}.csv")
-        df = pd.read_csv(fp, dtype = str)
+        fp_csv = os.path.join(fp_std, f"{x}.csv")
+        df = pd.read_csv(fp_csv, dtype = str)
         category[x] = sorted(list(set(df[city].values)))
         if "unknown" in category[x]:
             category[x].remove("unknown")
     ut_keys = category["use_type"]
     cy_keys = category["construction_year"]
 
-    # read the center points
-    layer = QgsVectorLayer(fp_ctr, "center", "ogr")
-    f = layer.getFeature(1)
-    p = pqt.convert_to_crs3857(f.geometry(), "EPSG:4326")
-    p = p.asPoint()
-
-    # prototype buildings
-    buildings = {
-        "Type_1": [10, 25, 2],
-        "Type_2": [20, 50, 4],
-        "Type_3": [40, 100, 6],
-    }
-
-    # create the shapefile, terrain and typology for the prototype
-    for building, (h, w, l) in tqdm(buildings.items()):
-        for ut in tqdm(ut_keys, leave = False):
-            for cy in cy_keys:
-                fp_prj = os.path.join(fp_pro, building, f"{ut}_{cy}")
-                for mode in preferences:
-                    fp_geo = os.path.join(fp_prj, mode, "geodata")
-                    os.makedirs(fp_geo, exist_ok = True)
-                    create_shapefile(processing, pqt, fp_geo, p, h, w, l)
-                    create_terrain(processing, pqt, fp_tif, fp_geo, p)
-                    create_typology(fp_geo, ut, cy)
-                    create_databases(fp_arc, fp_geo, mode)
-                    create_yaml(fp_prj, fp_epw, mode)
-
-
-# ----------------------------------------------------------------------- #
-# create shapefile
-def create_shapefile(processing, pqt, fp_geo, p, h = 20, w = 50, l = 4):
-
-    # set the path
-    fp_exp = os.path.join(fp_geo, "shapefile")
-    if not os.path.exists(fp_exp):
-        os.makedirs(fp_exp)
-
-    # create the distance area object
-    qda = QgsDistanceArea()
-    qda.setEllipsoid("WGS84")
-
-    # create the zone geometry
-    layer = QgsVectorLayer("Polygon", "temporary", "memory")
-    layer.startEditing()
-    layer.dataProvider().addAttributes([
-        QgsField(name = "Name", type = QMetaType.Type.QString, len = 250),
-        QgsField(name = "floors_ag", type = QMetaType.Type.Int, len = 10),
-        QgsField(name = "floors_bg", type = QMetaType.Type.Int, len = 10),
-        QgsField(name = "height_ag", type = QMetaType.Type.Int, len = 10),
-        QgsField(name = "height_bg", type = QMetaType.Type.Int, len = 10),
-        QgsField(name = "REFERENCE", type = QMetaType.Type.QString, len = 250),
-    ])
-    # set attribute and geometry
-    xmin, xmax = p.x() - w / 2, p.x() + w / 2
-    ymin, ymax = p.y() - h / 2, p.y() + h / 2
-    rect = QgsGeometry.fromRect(QgsRectangle(xmin, ymin, xmax, ymax))
-    geom = pqt.convert_to_crs4326(rect, "EPSG:3857")
-    attr = ["B00001", int(l), 0, int(l) * 3, 0, "User - Input"]
-    # update features
-    feat = QgsFeature()
-    feat.setGeometry(geom)
-    feat.setAttributes(attr)
-    layer.dataProvider().addFeature(feat)
-    layer.commitChanges()
-    # export
-    pqt.layer_to_shapefile(layer, os.path.join(fp_exp, "zone.shp"))
-
-    # create the surroundings geometry
-    layer = QgsVectorLayer("Polygon", "temporary", "memory")
-    layer.startEditing()
-    layer.dataProvider().addAttributes([
-        QgsField(name = "Name", type = QMetaType.Type.QString, len = 250),
-        QgsField(name = "floors_ag", type = QMetaType.Type.Int, len = 10),
-        QgsField(name = "height_ag", type = QMetaType.Type.Int, len = 10),
-        QgsField(name = "REFERENCE", type = QMetaType.Type.QString, len = 250),
-    ])
-    # set attribute and geometry
-    x, y = p.x(), p.y() + h / 2 + 20
-    xmin, xmax = x - 10, x + 10
-    ymin, ymax = y - 10, y + 10
-    rect = QgsGeometry.fromRect(QgsRectangle(xmin, ymin, xmax, ymax))
-    geom = pqt.convert_to_crs4326(rect, "EPSG:3857")
-    attr = ["B00002", 1, 3, "User - Input"]
-    # update features
-    feat = QgsFeature()
-    feat.setGeometry(geom)
-    feat.setAttributes(attr)
-    layer.dataProvider().addFeature(feat)
-    layer.commitChanges()
-    # export
-    pqt.layer_to_shapefile(layer, os.path.join(fp_exp, "surroundings.shp"))
-
-    # create the street geometry
-    layer = QgsVectorLayer("LineString", "temporary", "memory")
-    layer.startEditing()
-    layer.dataProvider().addAttributes([
-        QgsField(name = "Name", type = QMetaType.Type.QString, len = 250),
-    ])
-    # set attribute and geometry
-    xmin, xmax = p.x() - w / 2 - 5, p.x() + w / 2 + 5
-    ymin, ymax = p.y() - h / 2 - 5, p.y() + h / 2 + 5
-    line = QgsGeometry.fromPolylineXY([
-        QgsPointXY(xmin, ymin), QgsPointXY(xmin, ymax), 
-        QgsPointXY(xmax, ymax), QgsPointXY(xmax, ymin),
-        QgsPointXY(xmin, ymin)
-    ])
-    geom = pqt.convert_to_crs4326(line, "EPSG:3857")
-    attr = ["Street"]
-    # update features
-    feat = QgsFeature()
-    feat.setGeometry(geom)
-    feat.setAttributes(attr)
-    layer.dataProvider().addFeature(feat)
-    layer.commitChanges()
-    # export
-    pqt.layer_to_shapefile(layer, os.path.join(fp_exp, "streets.shp"))
-
-
-# ----------------------------------------------------------------------- #
-# create terrain
-def create_terrain(processing, pqt, fp_tif, fp_geo, p, buffer = 100):
-
-    # set the path
-    fp_exp = os.path.join(fp_geo, "terrain")
-    fp_out = os.path.join(fp_exp, "dem.tif")
-    if not os.path.exists(fp_exp):
-        os.makedirs(fp_exp)
+    # set the name of the prototype buildings and the output filenames
+    buildings = ["PT1", "PT2", "PT3"]
+    filenames = ["B00001_radiation.csv", "B00001_geometry.csv",
+                 "buidling_materials.csv"]
     
-    # create the extent
-    xmin, xmax = p.x() - buffer, p.x() + buffer
-    ymin, ymax = p.y() - buffer, p.y() + buffer
-    p_xy_min = QgsGeometry.fromPointXY(QgsPointXY(xmin, ymin))
-    p_xy_max = QgsGeometry.fromPointXY(QgsPointXY(xmax, ymax))
-    p_xy_min = pqt.convert_to_crs4326(p_xy_min, "EPSG:3857")
-    p_xy_max = pqt.convert_to_crs4326(p_xy_max, "EPSG:3857")
-    p1, p2 = p_xy_min.asPoint(), p_xy_max.asPoint()
-    extent = "{:.9f},{:.9f},{:.9f},{:.9f} [EPSG:4326]".format(
-        p1.x(), p2.x(), p1.y(), p2.y()
-    )
-
-    # clip
-    processing.run("gdal:cliprasterbyextent", {
-        "INPUT": fp_tif,
-        "PROJWIN": extent,
-        "OVERCRS": False,
-        "NODATA": None,
-        "OPTIONS": None,
-        "DATA_TYPE": 0,
-        "EXTRA": "",
-        "OUTPUT": fp_out
-    })
+    # prepare radiation and scenario inputs
+    prepare_radiation(config, args, buildings, ut_keys, cy_keys,
+                      filenames, max_workers)
+    prepare_scenarios(config, args, buildings, ut_keys, cy_keys,
+                      filenames, max_workers)
 
 
 # ----------------------------------------------------------------------- #
-# create typology
-def create_typology(fp_geo, ut, cy):
+# prepare radiation for the prototypes
+def prepare_radiation(config, args, buildings, ut_keys, cy_keys,
+                      filenames, max_workers):
 
+    # get the arguments
+    city = args.city
     # set the path
-    fp_exp = os.path.join(fp_geo, "typology")
-    fp_out = os.path.join(fp_exp, "typology.csv")
-    if not os.path.exists(fp_exp):
-        os.makedirs(fp_exp)
+    fp_dir = os.path.join(config.get("path", "data"), city)
+    fp_tmp = os.path.join(config.get("path", ".tmp"), "sandbox",
+                          "preparation", "prototype", city)
+    fp_arc = os.path.join(fp_dir, "preparation", "architecture")
+    fp_con = os.path.join(fp_arc, "typical", "ARCHETYPES", "CONSTRUCTION",
+                          "CONSTRUCTION_TYPES.csv")
+    for f in [fp_tmp]:
+        if not os.path.exists(f):
+            os.makedirs(f)
+
+    # read the construction types and get the representative archetypes
+    df_con = pd.read_csv(fp_con, dtype = str)
+    archetypes = {}
+    for ut, cy in product(ut_keys, cy_keys):
+        ct = get_construction_type(ut, cy)
+        assert ct in df_con["const_type"].values, f"Unknown type: {ct}"
+        if ct not in archetypes:
+            archetypes[ct] = (ut, cy)
+    for ct in df_con["const_type"]:
+        assert ct in archetypes, f"No representative type for {ct}"
+
+    # set the tasks for preparing radiation
+    tasks = list(product(buildings, df_con["const_type"]))
+
+    # check the existence of the radiation results for the prototypes
+    error = False
+    for building, ct in tasks:
+        fp_rad = os.path.join(fp_tmp, building, ct, "outputs", "data",
+                              "solar-radiation")
+        if not os.path.isdir(fp_rad):
+            error = True
+            break
+    if not error:
+        print("Prototype's radiation has already been prepared.")
+        return
     
-    # create the sheet
-    data = [{
-        "Name": "B00001",
-        "STANDARD": cy,
-        "YEAR": 2005,
-        "1ST_USE": ut.upper(),
-        "1ST_USE_R": 1,
-        "2ND_USE": "NONE",
-        "2ND_USE_R": 0,
-        "3RD_USE": "NONE",
-        "3RD_USE_R": 0,
-        "REFERENCE": "User - Input"
-    }]
-
-    # save the data
-    df = pd.DataFrame(data)
-    df.to_csv(fp_out, index = False)
+    # prepare radiation once for each building and construction type
+    total = len(buildings) * len(df_con)
+    if max_workers == 1:
+        for building, ct in tqdm(tasks, total = total):
+            prepare_radiation_task(config, args, building, ct, archetypes,
+                                   filenames)
+    else:
+        with ProcessPoolExecutor(max_workers = max_workers) as e:
+            f = [e.submit(prepare_radiation_task, config, args, building, ct,
+                          archetypes, filenames) for building, ct in tasks]
+            for task in tqdm(as_completed(f), total = len(f)):
+                task.result()
 
 
 # ----------------------------------------------------------------------- #
-# create databases
-def create_databases(fp_arc, fp_geo, mode):
+# prepare radiation for a prototype
+def prepare_radiation_task(config, args, building, ct, archetypes, filenames):
+
+    # import local module: ceaforge
+    sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    import ceaforge as cf
+    # get the arguments
+    city = args.city
     # set the path
-    fp_src = os.path.join(fp_arc, mode)
-    fp_dst = os.path.join(fp_geo, "databases")
+    fp_tmp = os.path.join(config.get("path", ".tmp"), "sandbox",
+                          "preparation", "prototype", city)
+    fp_dir = os.path.join(config.get("path", "data"), city)
+    fp_geo = os.path.join(fp_tmp, "geometry")
+    fp_epw = os.path.join(fp_dir, "collection", "weather", f"{city}.epw")
+    fp_arc = os.path.join(fp_dir, "preparation", "architecture", "typical")
+
+    ut, cy = archetypes[ct]
+    fp_scn = os.path.join(fp_tmp, building, ct)
+    fp_yml = os.path.join(fp_scn, "workflow.yml")
+    fp_rad = os.path.join(fp_scn, "outputs", "data", "solar-radiation")
+    fp_flg = os.path.join(fp_scn, "radiation.done")
+    files = [os.path.join(fp_rad, f) for f in filenames]
+    if os.path.isdir(fp_rad):
+        return
+    # discard incomplete results before retrying
+    for fp_del in files + [fp_flg]:
+        if os.path.isfile(fp_del):
+            os.remove(fp_del)
+    fp_wsp = os.path.join(fp_geo, building, f"{ut}_{cy}", "typical")
+    fp_tif = os.path.join(fp_geo, "topography", "terrain.tif")
+    cea = prepare_inputs(config, fp_scn, fp_wsp, fp_arc, fp_tif, fp_epw)
+    workflow = [
+        x for x in cea.build_workflow()
+        if x.get("script") in [None, "archetypes-mapper", "radiation"]
+    ]
+    cf.set_workflow(workflow, fp_yml)
+    # isolate the CEA configuration for each temporary scenario
+    env = os.environ.copy()
+    env["USERPROFILE" if os.name == "nt" else "HOME"] = os.path.abspath(fp_scn)
+    if os.name == "nt":
+        # isolate CEA's Fiona / GDAL from the calling environment
+        fp_exe = shutil.which(config.get("exec", "cea4")) or config.get("exec", "cea4")
+        fp_cea = os.path.dirname(os.path.dirname(os.path.abspath(fp_exe)))
+        fp_win = os.environ.get("SystemRoot", "C:\\Windows")
+        env["PATH"] = os.pathsep.join([
+            os.path.join(fp_cea, "Library", "bin"),
+            os.path.join(fp_cea, "Scripts"), fp_cea,
+            os.path.join(fp_win, "System32"), fp_win,
+        ])
+        env["GDAL_DATA"] = os.path.join(fp_cea, "Library", "share", "gdal")
+        env["PROJ_DATA"] = os.path.join(fp_cea, "Library", "share", "proj")
+        for key in ["GDAL_DRIVER_PATH", "PROJ_LIB"]:
+            env.pop(key, None)
+    cf.run_workflow(config.get("exec", "cea4"), fp_yml, env = env)
+    if not all(os.path.isfile(fp_csv) and os.path.getsize(fp_csv) > 0
+               for fp_csv in files):
+        fp_out = os.path.join(fp_scn, "stdout.txt")
+        raise RuntimeError(
+            f"Missing radiation result in {fp_yml}; see {fp_out}"
+        )
+    with open(fp_flg, "w", encoding = "utf-8") as f:
+        f.write("completed\n")
+
+
+# ----------------------------------------------------------------------- #
+# prepare scenario inputs for the prototypes
+def prepare_scenarios(config, args, buildings, ut_keys, cy_keys,
+                      filenames, max_workers):
+
+    # get the arguments
+    city = args.city
+    preferences = args.preferences
+    # set the tasks
+    tasks = list(product(buildings, ut_keys, cy_keys, preferences))
+
+    # check the existence of the scenario inputs
+    error = False
+    for building, ut, cy, mode in tasks:
+        fp_scn = os.path.join(
+            config.get("path", "data"), city, "preparation",  "prototype", 
+            building, f"{ut}_{cy}", mode
+        )
+        if not os.path.isdir(fp_scn):
+            error = True
+            break
+    if not error:
+        print("Prototype's scenario inputs have already been prepared.")
+        return
+
+    # create the scenario inputs for the prototype
+    total = len(buildings) * len(ut_keys) * len(cy_keys) * len(preferences)
+    if max_workers == 1:
+        for building, ut, cy, mode in tqdm(tasks, total = total):
+            prepare_scenario_task(config, args, building, ut, cy, mode,
+                                  filenames)
+    else:
+        with ProcessPoolExecutor(max_workers = max_workers) as e:
+            f = [e.submit(prepare_scenario_task, config, args, building, ut,
+                          cy, mode, filenames)
+                 for building, ut, cy, mode in tasks]
+            for task in tqdm(as_completed(f), total = len(f)):
+                task.result()
+
+
+# ----------------------------------------------------------------------- #
+# prepare scenario inputs for a prototype
+def prepare_scenario_task(config, args, building, ut, cy, mode, filenames):
+
+    # import local module: ceaforge
+    sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    import ceaforge as cf
+    # get the arguments
+    city = args.city
+    # set the path
+    fp_tmp = os.path.join(config.get("path", ".tmp"), "sandbox",
+                          "preparation", "prototype", city)
+    fp_dir = os.path.join(config.get("path", "data"), city)
+    fp_geo = os.path.join(fp_tmp, "geometry")
+    fp_epw = os.path.join(fp_dir, "collection", "weather", f"{city}.epw")
+    fp_arc = os.path.join(fp_dir, "preparation", "architecture", mode)
+    fp_pro = os.path.join(fp_dir, "preparation", "prototype")
+    fp_prj = os.path.join(fp_pro, building, f"{ut}_{cy}")
+    fp_scn = os.path.join(fp_prj, mode)
+    fp_yml = os.path.join(fp_scn, "workflow.yml")
+    if os.path.isdir(fp_scn):
+        return
+    # copy the radiation results for the same construction type
+    ct = get_construction_type(ut, cy)
+    fp_bct = os.path.join(fp_tmp, building, ct)
+    fp_src = os.path.join(fp_bct, "outputs", "data", "solar-radiation")
+    fp_dst = os.path.join(fp_scn, "outputs", "data", "solar-radiation")
     if not os.path.exists(fp_dst):
-        shutil.copytree(fp_src, fp_dst, copy_function = shutil.copyfile)
+        os.makedirs(fp_dst)
+    for n in filenames:
+        shutil.copyfile(os.path.join(fp_src, n), os.path.join(fp_dst, n))
+    # prepare CEA inputs and workflow
+    fp_wsp = os.path.join(fp_geo, building, f"{ut}_{cy}", mode)
+    fp_tif = os.path.join(fp_geo, "topography", "terrain.tif")
+    cea = prepare_inputs(config, fp_scn, fp_wsp, fp_arc, fp_tif, fp_epw)
+    workflow = cea.build_workflow()
+    workflow = [x for x in workflow if x.get("script") != "radiation"]
+    cf.set_workflow(workflow, fp_yml)
 
 
 # ----------------------------------------------------------------------- #
-# create yaml file
-def create_yaml(fp_prj, fp_epw, mode):
+# prepare CEA inputs for a prototype
+def prepare_inputs(config, fp_scn, fp_wsp, fp_arc, fp_tif, fp_epw):
 
+    # import local module: ceaforge
+    sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    import ceaforge as cf
     # set the path
-    fp_shp = os.path.join(fp_prj, mode, "geodata", "shapefile")
-    fp_ter = os.path.join(fp_prj, mode, "geodata", "terrain")
-    fp_typ = os.path.join(fp_prj, mode, "geodata", "typology")
-    fp_tec = os.path.join(fp_prj, mode, "geodata", "databases")
-    fp_yml = os.path.join(fp_prj, mode, "workflow.yml")
+    fp_zon = os.path.join(fp_wsp, "building-geometry", "zone.shp")
+    fp_sur = os.path.join(fp_wsp, "building-geometry", "surroundings.shp")
+    fp_str = os.path.join(fp_wsp, "networks", "streets.shp")
+    for fp in [fp_zon, fp_sur, fp_str, fp_tif]:
+        if not os.path.isfile(fp):
+            raise FileNotFoundError(f"{fp}; run exp_geodata.py first.")
+    # prepare CEA inputs
+    cea = cf.CEA4Wrapper(
+        workspace = fp_scn,
+        zone = fp_zon,
+        surroundings = fp_sur,
+        streets = fp_str,
+        weather = fp_epw,
+        terrain = fp_tif,
+        database = fp_arc,
+        executable = config.get("exec", "cea4"),
+    )
+    cea.prepare_inputs()
+    return cea
 
-    workflow = []
-    # initialization
-    workflow.append({
-        "config": "default",
-        "general:project": fp_prj,
-        "general:scenario-name": mode,
-    })
-    workflow.append({
-        "script": "dbf-to-csv-to-dbf",
-        "parameters": {
-            "input-file": os.path.join(fp_typ, "typology.csv"),
-            "output-file-name": "typology.dbf",
-            "output-path": fp_typ,
-        }
-    })
-    workflow.append({
-        "script": "create-new-scenario",
-        "parameters": {
-            "project": os.path.basename(fp_prj),
-            "scenario": mode,
-            "output-path": os.path.abspath(os.path.join(fp_prj, "..")),
-            "zone": os.path.join(fp_shp, "zone.shp"),
-            "terrain": os.path.join(fp_ter, "dem.tif"),
-            "streets": os.path.join(fp_shp, "streets.shp"),
-            "surroundings": os.path.join(fp_shp, "surroundings.shp"),
-            "typology": os.path.join(fp_typ, "typology.dbf"),
-        }
-    })
-    # weather-helper
-    workflow.append({
-        "script": "weather-helper",
-        "parameters": {
-            "weather": fp_epw
-        }
-    })
-    # data initializer
-    workflow.append({
-        "script": "data-initializer",
-        "parameters": {
-            "databases-path": fp_tec,
-        }
-    })
-    # archetypes-mapper
-    workflow.append({
-        "script": "archetypes-mapper",
-        "parameters": {
-            "input-databases": [
-                "comfort", "architecture", "air-conditioning", 
-                "internal-loads", "supply", "schedules"
-            ],
-        }
-    })
-    # radiation
-    workflow.append({
-        "script": "radiation",
-        "parameters": {
-            "multiprocessing": False,
-        }
-    })
-    # schedule
-    workflow.append({
-        "script": "schedule-maker",
-        "parameters": {
-            "multiprocessing": False,
-        }
-    })
-    # demand
-    workflow.append({
-        "script": "demand",
-        "parameters": {
-            "multiprocessing": False,
-            "overheating-warning": False,
-        }
-    })
 
-    # save yaml file
-    with open(fp_yml, "w") as f:
-        yaml.dump(workflow, f, sort_keys = False, width = 1000)
+# ----------------------------------------------------------------------- #
+# get the construction type
+def get_construction_type(ut, cy):
+    return ("RES" if ut == "residential" else "COM") + cy.removeprefix("S")
 
 
 # ----------------------------------------------------------------------- #
@@ -344,8 +311,10 @@ def parse_option(config):
     parser = argparse.ArgumentParser(description = "Argument Parser")
     parser.add_argument("--city", type = str, default = "Hong_Kong",
                         help = "city")
+    parser.add_argument("--num_workers", type = int, default = 0,
+                        help = "number of workers")
     parser.add_argument("--preferences", type = str, nargs = "+",
-                        default = ["baseline", "efficient", "wasteful"],
+                        default = ["typical", "efficient", "excessive"],
                         help = "operating modes")
     
     # parse the arguments and return
@@ -363,40 +332,5 @@ if __name__ == "__main__":
     # parse the command line arguments
     args = parse_option(config)
 
-    # modify system path
-    import sys
-    sys.path.append(config.get("qgis", "sys_plugins"))
-    sys.path.append(config.get("qgis", "usr_plugins"))
-    sys.path.append(os.path.join(config.get("path", "src"), "module"))
-
-    # set path to qgis temporary folder
-    for v in ["TMP", "TEMP", "TMPDIR"]:
-        os.environ[v] = config.get("qgis", "temp_dir")
-
-    # set path to qgis install location
-    QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
-    # create a reference to the QgsApplication without the GUI.
-    qgis_app = QgsApplication([], False)
-    # load providers
-    qgis_app.initQgis()
-    
-    # load processing framework
-    import processing
-    from processing.core.Processing import Processing
-    Processing.initialize()
-
-    # import polygon simplification algorithms
-    from cartagen import recursive_regression
-    from shapely.wkt import loads
-
-    # import pyqgistool module
-    import pyqgistool as pqt
-
-    # import pandas after QGIS initialization
-    import pandas as pd
-
     # main function
-    gen_prototype(config, args, processing, pqt)
-
-    # remove the provider and layer registries from memory
-    qgis_app.exitQgis()
+    gen_prototype(config, args)

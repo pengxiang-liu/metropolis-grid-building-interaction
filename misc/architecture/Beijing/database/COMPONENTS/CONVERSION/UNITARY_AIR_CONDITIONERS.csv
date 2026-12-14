@@ -1,0 +1,6 @@
+description,code,type,cap_min,cap_max,unit,rated_COP_seasonal,V_power_supply,T_air_indoor_rating,T_air_outdoor_rating,currency,a,b,c,d,e,LT_yr,O&M_%,IR_%,assumption,reference
+"air conditioner, split-system, air cooled",AC1,mini-split,0,19000,W,3.7,230,27,35,USD-2015,0,1.6,1,0,0,25,5,5,all,K001
+"air conditioner, split-system, air cooled, ducted",AC2,"mini-split, ducted",0,19000,W,3.5,230,27,35,USD-2015,0,1.6,1,0,0,25,5,5,all,K001
+Non-ducted inverter split AC; GB 21455 SEER 4.73; 2.6 kW nominal cooling,AC3,mini-split,200,3800,W,4.73,220,27,35,USD-2015,0,1.6,1,0,0,25,5,5,Midea 2600 W nominal cooling; cap_min/max are per-unit modulation bounds; national seasonal proxy,K001;K006
+Non-ducted inverter split AC; GB 21455 SEER 4.92; 3.5 kW nominal cooling,AC4,mini-split,200,4200,W,4.92,220,27,35,USD-2015,0,1.6,1,0,0,25,5,5,Midea 3500 W nominal cooling; cap_min/max are per-unit modulation bounds; national seasonal proxy,K001;K006
+Midea KFR-26GW/N8HA1; cooling efficiency proxy 5.90 W/W; unit fans included,AC5,mini-split,300,4500,W,5.90,220,27,35,USD-2015,0,1.6,1,0,0,25,5,5,midea_ha1 p11 GB21455-2019 SEER; one matched unit; modular sizing beyond unit range; nominal/seasonal boundary in knowledge,K001;K006;K024

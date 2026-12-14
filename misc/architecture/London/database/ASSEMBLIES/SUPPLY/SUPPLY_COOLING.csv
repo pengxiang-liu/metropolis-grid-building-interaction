@@ -1,0 +1,17 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No cooling supply,SUPPLY_COOLING_AS0,-,-,-,NONE,K007;K013
+Unknown fixed room air conditioning; SEER proxy,SUPPLY_COOLING_AS1,AC3,-,-,BUILDING,K007;K013
+AP20 cooling mode; same reversible device as HP8,SUPPLY_COOLING_AS2,AC4,-,-,BUILDING,K007;K013
+AP25 cooling mode; same reversible device as HP9,SUPPLY_COOLING_AS3,AC5,-,-,BUILDING,K007;K013
+Building air-cooled chiller; 2013 design EER proxy,SUPPLY_COOLING_AS4,CH5,-,-,BUILDING,K007;K013
+Building air-cooled chiller; 2024 rated EER example,SUPPLY_COOLING_AS5,CH6,-,-,BUILDING,K007;K013
+Building water-cooled chiller up to 750 kW with open cooling tower,SUPPLY_COOLING_AS6,CH3,-,CT1,BUILDING,K007;K013
+Building water-cooled chiller above 750 kW with open cooling tower,SUPPLY_COOLING_AS7,CH4,-,CT1,BUILDING,K007;K013
+Building cs service; AC6; declared representative performance proxy,SUPPLY_COOLING_AS8,AC6,-,-,BUILDING,K007;K013;K028
+Building cooling; AC7; documented performance and service boundary,SUPPLY_COOLING_AS9,AC7,-,-,BUILDING,K007;K013;K028;K029
+Building cooling; AC10; documented performance and service boundary,SUPPLY_COOLING_AS10,AC10,-,-,BUILDING,K007;K013;K028;K029
+Building cooling; AC9; documented performance and service boundary,SUPPLY_COOLING_AS11,AC9,-,-,BUILDING,K007;K013;K028;K029
+Building cooling; AC8; documented performance and service boundary,SUPPLY_COOLING_AS12,AC8,-,-,BUILDING,K007;K013;K028;K029
+Building cooling; CH7; documented performance and service boundary,SUPPLY_COOLING_AS13,CH7,-,-,BUILDING,K007;K013;K029
+Building cooling; CH8; documented performance and service boundary,SUPPLY_COOLING_AS14,CH8,-,-,BUILDING,K007;K013;K029
+Building cooling; CH9; documented performance and service boundary,SUPPLY_COOLING_AS15,CH9,-,-,BUILDING,K007;K013;K029

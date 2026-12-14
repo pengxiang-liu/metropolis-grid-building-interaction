@@ -1,0 +1,4 @@
+description,code,shading_location,rf_sh,shading_setpoint_Wm2,reference
+No additional movable shading; geometric shading remains separate,SHADING_AS0,interior,1,300,K007;K009
+Interior Venetian blind; reference active shading factor,SHADING_AS1,interior,0.15,300,K007;K009
+Interior roller blind; reference active shading factor,SHADING_AS2,interior,0.08,300,K007;K009

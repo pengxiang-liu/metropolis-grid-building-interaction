@@ -1,0 +1,8 @@
+description,code,U_roof,a_roof,e_roof,r_roof,GHG_roof_kgCO2m2,GHG_biogenic_roof_kgCO2m2,Service_Life_roof,reference
+Original flat roof: 120 mm RC + 80 mm mineral screed,ROOF_AS1,1.759,0.6,0.94,0.4,112,0,60,K008;K009
+Original flat roof: 120 mm RC + 150 mm mineral screed,ROOF_AS2,1.1952,0.6,0.94,0.4,112,0,60,K008;K009
+Original pitched tile roof with ceiling buffer; Mentougou case proxy,ROOF_AS3,1.02,0.55,0.91,0.45,112,0,60,K008;K009
+Original flat roof: 180 mm RC + 40 mm EPS; mean-U proxy,ROOF_AS4,0.8951,0.6,0.94,0.4,112,0,60,K008;K009
+Original flat roof: 180 mm RC + 80 mm EPS; mean-U proxy,ROOF_AS5,0.509,0.6,0.94,0.4,112,0,60,K008;K009
+Original upright flat roof: 180 mm RC + 140 mm XPS; bridge-adjusted U,ROOF_AS6,0.231,0.6,0.94,0.4,112,0,60,K008;K009
+Original upright flat roof: 180 mm RC + 190 mm XPS; bridge-adjusted U,ROOF_AS7,0.176,0.6,0.94,0.4,112,0,60,K008;K009

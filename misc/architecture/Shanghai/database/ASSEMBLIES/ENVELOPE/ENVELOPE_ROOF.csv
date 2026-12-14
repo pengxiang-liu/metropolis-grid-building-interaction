@@ -1,0 +1,9 @@
+description,code,U_roof,a_roof,e_roof,r_roof,GHG_roof_kgCO2m2,GHG_biogenic_roof_kgCO2m2,Service_Life_roof,reference
+Original pitched clay tile + timber ceiling; sealed-air-space engineering proxy,ROOF_AS1,2.0346,0.55,0.91,0.45,112,0,60,K008;K009
+Original flat roof: 120 mm RC + 80 mm cement-perlite screed,ROOF_AS2,1.7554,0.6,0.94,0.4,112,0,60,K008;K009
+Original flat roof: 120 mm RC + 120 mm cement-perlite screed,ROOF_AS3,1.3821,0.6,0.94,0.4,112,0,60,K008;K009
+Original flat roof: 120 mm RC + 30 mm EPS; mean-U proxy,ROOF_AS4,1.23,0.6,0.94,0.4,112,0,60,K008;K009
+Original flat roof: 120 mm RC + 60 mm EPS; mean-U proxy,ROOF_AS5,0.7264,0.6,0.94,0.4,112,0,60,K008;K009
+Original flat roof: 120 mm RC + 60 mm XPS; mean-U proxy,ROOF_AS6,0.5048,0.6,0.94,0.4,112,0,60,K008;K009
+Original flat roof: 120 mm RC + 90 mm XPS; mean-U proxy,ROOF_AS7,0.3513,0.6,0.94,0.4,112,0,60,K008;K009
+Original flat cool roof: 120 mm RC + 90 mm XPS; light finish; mean-U proxy,ROOF_AS8,0.3513,0.3,0.84,0.7,113,0,60,K008;K009

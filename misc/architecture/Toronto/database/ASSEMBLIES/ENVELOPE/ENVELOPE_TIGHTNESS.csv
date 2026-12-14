@@ -1,0 +1,4 @@
+description,code,n50,reference
+Older original leaky envelope; n50=11.24 h-1 estimated Toronto reference,TIGHTNESS_AS1,11.24,K008;K011
+Original transitional envelope with air barrier; n50=7.5 h-1 estimated reference,TIGHTNESS_AS2,7.5,K008;K011
+Original later envelope; n50=3.5 h-1 estimated Toronto reference,TIGHTNESS_AS3,3.5,K008;K011

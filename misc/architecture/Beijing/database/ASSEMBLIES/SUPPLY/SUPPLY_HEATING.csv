@@ -1,0 +1,10 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No heating supply,SUPPLY_HEATING_AS0,-,-,-,NONE,K008;K013
+Earlier gas boiler; NCV efficiency proxy 0.88; building scale,SUPPLY_HEATING_AS1,BO7,-,-,BUILDING,K008;K013
+Updated gas boiler; NCV efficiency proxy 0.94; building scale,SUPPLY_HEATING_AS2,BO8,-,-,BUILDING,K008;K013
+Condensing gas boiler; <=74 C operation; high-return efficiency proxy,SUPPLY_HEATING_AS3,BO9,-,-,BUILDING,K008;K013
+Condensing gas boiler; 50/30 C and 30% load efficiency point only,SUPPLY_HEATING_AS4,BO10,-,-,BUILDING,K008;K013
+Electric-resistance boiler; reference thermal efficiency 0.99,SUPPLY_HEATING_AS5,BO5,-,-,BUILDING,K008;K013
+Air-water heat pump; Beijing SCOP proxy 3.20; low-temperature hydronic,SUPPLY_HEATING_AS6,HP3,-,-,BUILDING,K008;K013
+Air-air heating HSPF proxy 3.44; HP5/AC4 same machine; warm-air approximation,SUPPLY_HEATING_AS7,HP5,-,-,BUILDING,K008;K013
+Air-air heating HSPF proxy 3.63; HP4/AC3 same machine; warm-air approximation,SUPPLY_HEATING_AS8,HP4,-,-,BUILDING,K008;K013

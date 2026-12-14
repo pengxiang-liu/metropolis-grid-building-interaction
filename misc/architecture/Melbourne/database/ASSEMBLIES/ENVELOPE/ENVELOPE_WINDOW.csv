@@ -1,0 +1,8 @@
+description,code,U_win,G_win,e_win,F_F,GHG_win_kgCO2m2,GHG_biogenic_win_kgCO2m2,Service_Life_win,reference
+Aluminium single glazing; clear; whole-window BASIX proxy,WINDOW_AS1,6.7,0.875,0.89,0.2,47,0,30,K007;K009
+Aluminium single glazing; tinted; whole-window BASIX proxy,WINDOW_AS2,6.6,0.6125,0.89,0.2,47,0,30,K007;K009
+Timber/uPVC single glazing; clear; whole-window BASIX proxy,WINDOW_AS3,5.4,0.7875,0.89,0.2,47,0,30,K007;K009
+Aluminium double glazing; clear; whole-window BASIX proxy,WINDOW_AS4,4.8,0.7375,0.89,0.2,62,0,30,K007;K009
+Aluminium double glazing; high-gain low-E; whole-window BASIX proxy,WINDOW_AS5,4.3,0.6625,0.02,0.2,123,0,30,K007;K009
+Timber/uPVC double glazing; clear; whole-window BASIX proxy,WINDOW_AS6,3,0.7,0.89,0.2,62,0,30,K007;K009
+Timber/uPVC double glazing; high-gain low-E; whole-window BASIX proxy,WINDOW_AS7,2.3,0.4,0.02,0.2,123,0,30,K007;K009

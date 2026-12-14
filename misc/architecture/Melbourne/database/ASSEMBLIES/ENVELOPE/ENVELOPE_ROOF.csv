@@ -1,0 +1,11 @@
+description,code,U_roof,a_roof,e_roof,r_roof,GHG_roof_kgCO2m2,GHG_biogenic_roof_kgCO2m2,Service_Life_roof,reference
+Flat concrete slab 200 mm; no original roof insulation; COM,ROOF_AS1,3.8813,0.6,0.94,0.4,112,0,60,K007;K008
+Pitched light-painted metal 0.6 mm; ceiling; no original insulation,ROOF_AS2,2,0.3,0.84,0.7,113,0,60,K007;K008
+Pitched clay tile 10 mm; plasterboard ceiling; no original insulation,ROOF_AS3,2,0.55,0.91,0.45,112,0,60,K007;K008
+Flat concrete slab 200 mm; original 60 mm roof insulation R1.5; COM,ROOF_AS4,0.5689,0.6,0.94,0.4,112,0,60,K007;K008
+Pitched clay tile 10 mm; original 80 mm ceiling insulation R1.5,ROOF_AS5,0.5,0.55,0.91,0.45,112,0,60,K007;K008
+Pitched clay tile 10 mm; original 135 mm ceiling insulation R2.5,ROOF_AS6,0.3333,0.55,0.91,0.45,112,0,60,K007;K008
+Flat concrete slab 200 mm; original 120 mm roof insulation R3.0; COM,ROOF_AS7,0.307,0.6,0.94,0.4,112,0,60,K007;K008
+Pitched clay tile 10 mm; original 205 mm ceiling insulation R4.1,ROOF_AS8,0.2174,0.55,0.91,0.45,112,0,60,K007;K008
+Flat concrete 200 mm; original 180 mm R4.5 insulation; light-painted finish,ROOF_AS9,0.2102,0.3,0.84,0.7,113,0,60,K007;K008
+Pitched clay tile 10 mm; original 250 mm ceiling insulation R5.0,ROOF_AS10,0.1818,0.55,0.91,0.45,112,0,60,K007;K008

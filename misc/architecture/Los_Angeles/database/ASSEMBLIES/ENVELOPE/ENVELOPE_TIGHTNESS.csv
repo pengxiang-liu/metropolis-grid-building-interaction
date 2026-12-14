@@ -1,0 +1,5 @@
+description,code,n50,reference
+"Leaky pre-code original-sealing proxy; n50 15 h-1 at 50 Pa, not natural air change",TIGHTNESS_AS1,15,K010
+Conventional original-sealing proxy; n50 10 h-1 at 50 Pa,TIGHTNESS_AS2,10,K010
+Later original-sealing proxy; n50 7 h-1 at 50 Pa,TIGHTNESS_AS3,7,K010
+Modern tighter original-sealing engineering proxy; n50 3 h-1 at 50 Pa,TIGHTNESS_AS4,3,K010

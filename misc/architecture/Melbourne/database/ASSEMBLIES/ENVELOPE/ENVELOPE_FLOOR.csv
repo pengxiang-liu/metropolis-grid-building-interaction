@@ -1,0 +1,6 @@
+description,code,U_base,GHG_floor_kgCO2m2,GHG_biogenic_floor_kgCO2m2,Service_Life_floor,reference
+Uninsulated concrete base or slab; reference U-value,FLOOR_AS1,2.9,113,0,30,K007;K009
+Suspended timber floor 19 mm; unenclosed subfloor; no original insulation,FLOOR_AS2,2,113,0,30,K007;K009
+Concrete base with original continuous 40 mm insulation R1.0,FLOOR_AS3,0.7436,113,0,30,K007;K009
+Suspended timber floor 19 mm; original 100 mm underfloor insulation R2.0,FLOOR_AS4,0.4,113,0,30,K007;K009
+Internal concrete floor 200 mm; separate internal boundary,FLOOR_AS5,2.9,113,0,30,K007;K009

@@ -1,0 +1,11 @@
+description,code,U_base,GHG_floor_kgCO2m2,GHG_biogenic_floor_kgCO2m2,Service_Life_floor,reference
+"RES suspended timber floor, 0 mm original wool-equivalent insulation",FLOOR_AS1,0.661,113,0,30,K007;K011
+"RES solid ground floor, 0 mm original wool-equivalent insulation",FLOOR_AS2,0.6026,113,0,30,K007;K011
+"RES solid ground floor, 25 mm original wool-equivalent insulation",FLOOR_AS3,0.4025,180,0,30,K007;K011
+"COM solid ground floor, 0 mm original wool-equivalent insulation",FLOOR_AS4,0.2683,113,0,30,K007;K011
+"RES solid ground floor, 75 mm original wool-equivalent insulation",FLOOR_AS5,0.2502,180,0,30,K007;K011
+"RES solid ground floor, 100 mm original wool-equivalent insulation",FLOOR_AS6,0.2091,180,0,30,K007;K011
+"RES solid ground floor, 140 mm original wool-equivalent insulation",FLOOR_AS7,0.1685,180,0,30,K007;K011
+"COM solid ground floor, 100 mm original wool-equivalent insulation",FLOOR_AS8,0.1344,180,0,30,K007;K011
+"COM solid ground floor, 140 mm original wool-equivalent insulation",FLOOR_AS9,0.1156,180,0,30,K007;K011
+Internal concrete floor reference; not a ground-contact construction,FLOOR_AS10,2.9,113,0,30,K007;K011

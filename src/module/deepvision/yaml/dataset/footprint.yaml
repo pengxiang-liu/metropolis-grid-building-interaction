@@ -1,0 +1,18 @@
+structure:
+  source:
+    map_feature: '{map_feature}'
+  target:
+    image_dir: data/{city}/preparation/imagery/footprint
+    label_dir: data/{city}/preparation/dataset/sampled
+transforms_train:
+  cvt_to_tensor:
+    method: to_tensor
+  resize:
+    size: 64
+    interpolation: bilinear
+transforms_valid:
+  cvt_to_tensor:
+    method: to_tensor
+  resize:
+    size: 64
+    interpolation: bilinear

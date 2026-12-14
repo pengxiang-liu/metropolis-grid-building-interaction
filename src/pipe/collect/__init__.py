@@ -8,6 +8,7 @@
 # ----------------------------------------------------------------------- #
 
 import os
+import sys
 import subprocess
 
 # ----------------------------------------------------------------------- #
@@ -15,7 +16,4 @@ import subprocess
 def collect_raw_data(config, args):
     fp = os.path.join(config.get("path", "src"), "pipe", "collect",
                       "workflow.py")
-    if args.debug:
-        subprocess.run(["python", fp, "--city", args.city])
-    else:
-        os.system(f"python {fp} --city {args.city}")
+    subprocess.run([sys.executable, fp, "--city", args.city], check = True)

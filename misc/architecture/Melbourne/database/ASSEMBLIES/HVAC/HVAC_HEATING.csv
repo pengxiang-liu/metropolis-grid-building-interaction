@@ -1,0 +1,8 @@
+description,code,class_hs,convection_hs,Qhsmax_Wm2,dThs_C,Tshs0_ahu_C,dThs0_ahu_C,Th_sup_air_ahu_C,Tshs0_aru_C,dThs0_aru_C,Th_sup_air_aru_C,Tshs0_shu_C,dThs0_shu_C,reference
+No space-heating terminal,HVAC_HEATING_AS0,NONE,0,0,0,,,,,,,,,K007;K010
+Legacy water radiator; 90/70 C emission and temperature correction reference,HVAC_HEATING_AS1,RADIATOR,1,500,0.15,,,,,,,90,20,K007;K010;K022
+Retained hydronic radiators 70/55 C; updated heat source selected separately,HVAC_HEATING_AS2,RADIATOR,1,500,-0.1,,,,,,,70,15,K007;K010
+CENTRAL_AC; 28 C design supply air; sized emission/airflow representative,HVAC_HEATING_AS3,CENTRAL_AC,1,500,-1.1,50,10,28,50,10,28,,,K007;K010;K022
+"Warm-air proxy for gas or air-air heat pump; 36 C air, virtual water 50/40 C",HVAC_HEATING_AS4,CENTRAL_AC,1,500,-1.1,50,10,36,50,10,36,,,K007;K010
+CENTRAL_AC; 40 C design supply air; sized emission/airflow representative,HVAC_HEATING_AS5,CENTRAL_AC,1,500,-1.1,50,10,40,50,10,40,,,K007;K010;K022
+"Hydronic air coil, 45/40 C real water, 36 C air, 2025 renewed terminal",HVAC_HEATING_AS6,CENTRAL_AC,1.0,500,-1.1,45,5,36,45,5,36,,,K007;K010;K022;K025

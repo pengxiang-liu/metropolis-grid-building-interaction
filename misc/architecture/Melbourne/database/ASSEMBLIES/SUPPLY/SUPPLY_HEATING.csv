@@ -1,0 +1,12 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No heating supply,SUPPLY_HEATING_AS0,-,-,-,NONE,K007;K011
+Building resistance heat proxy; BO5,SUPPLY_HEATING_AS1,BO5,-,-,BUILDING,K007;K011
+"Building gas warm-air heat, reference device; BO7",SUPPLY_HEATING_AS2,BO7,-,-,BUILDING,K007;K011
+"Building gas warm-air heat, higher device efficiency; BO8",SUPPLY_HEATING_AS3,BO8,-,-,BUILDING,K007;K011
+"Building gas hydronic heat, 2015 technology reference; BO9",SUPPLY_HEATING_AS4,BO9,-,-,BUILDING,K007;K011
+Building non-ducted reversible heat-pump warm-air proxy; HP4,SUPPLY_HEATING_AS5,HP4,-,-,BUILDING,K007;K011
+Building non-ducted reversible heat-pump warm-air proxy; HP5,SUPPLY_HEATING_AS6,HP5,-,-,BUILDING,K007;K011
+Building ducted reversible heat-pump warm-air proxy; HP6,SUPPLY_HEATING_AS7,HP6,-,-,BUILDING,K007;K011
+Building ducted reversible heat-pump warm-air proxy; HP7,SUPPLY_HEATING_AS8,HP7,-,-,BUILDING,K007;K011
+Building hydronic space heating; BAXI Power HT+ 1.90; BO11,SUPPLY_HEATING_AS9,BO11,-,-,BUILDING,K007;K011;K023;K027
+"Hydronic heating, HP9, 2025 representative",SUPPLY_HEATING_AS10,HP9,-,-,BUILDING,K007;K011;K025

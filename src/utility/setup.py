@@ -12,6 +12,7 @@ This script sets up the config.ini file for the project.
 """
 
 import os
+import sys
 import configparser
 import platform
 
@@ -20,11 +21,8 @@ import platform
 # setup path
 def setup_path():
     cfg = {}
-    for i in [".tmp", ".vscode", "data", "demo", "doc", "misc", "res",
-              "script", "src", "test"]:
+    for i in [".tmp", ".vscode", "data", "demo", "docs", "misc", "res", "script", "src", "test"]:
         cfg[i] = os.path.join(os.getcwd(), i)
-    for i in ["download", "image", "logging", "sandbox", "trash"]:
-        os.makedirs(os.path.join(os.getcwd(), ".tmp", i), exist_ok = True)
     return cfg
 
 
@@ -35,22 +33,19 @@ def setup_qgis():
     match platform.system():
         case "Windows":
             cfg["temp_dir"] = os.path.join(os.getcwd(), ".tmp", "trash")
-            cfg["app"] = "c:\\OSGeo4W\\bin"
-            cfg["interpreter"] = "c:\\OSGeo4W\\apps\\Python312\\python.exe"
-            cfg["sys_plugins"] = "c:\\OSGeo4W\\apps\\qgis\\python\\plugins"
-            cfg["usr_plugins"] = f"c:\\Users\\{os.getlogin()}\\AppData\\Roaming\\QGIS\\QGIS3\\profiles\\default\\python\\plugins"
+            cfg["app"] = f"c:\\Users\\{os.getlogin()}\\AppData\\Local\\Programs\\OSGeo4W\\bin"
+            cfg["sys_plugins"] = f"c:\\Users\\{os.getlogin()}\\AppData\\Local\\Programs\\OSGeo4W\\apps\\qgis\\python\\plugins"
+            cfg["usr_plugins"] = f"c:\\Users\\{os.getlogin()}\\AppData\\Roaming\\QGIS\\QGIS4\\profiles\\default\\python\\plugins"
         case "Darwin":
             cfg["temp_dir"] = os.path.join(os.getcwd(), ".tmp", "trash")
             cfg["app"] = "/Applications/QGIS.app/Contents/MacOS"
-            cfg["interpreter"] = "/Applications/QGIS.app/Contents/MacOS/bin/python3"
-            cfg["sys_plugins"] = "/Applications/QGIS.app/Contents/MacOS/share/qgis/python/plugins"
-            cfg["usr_plugins"] = f"/Users/{os.getenv('USER')}/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins"
+            cfg["sys_plugins"] = "/Applications/QGIS.app/Contents/Resources/qgis/python/plugins"
+            cfg["usr_plugins"] = f"/Users/{os.getenv('USER')}/Library/Application Support/QGIS/QGIS4/profiles/default/python/plugins"
         case "Linux":
             cfg["temp_dir"] = os.path.join(os.getcwd(), ".tmp", "trash")
-            cfg["app"] = "/usr/bin"
-            cfg["interpreter"] = "/usr/bin/python3"
+            cfg["app"] = "/usr"
             cfg["sys_plugins"] = "/usr/share/qgis/python/plugins"
-            cfg["usr_plugins"] = f"/home/{os.getlogin()}/.local/share/QGIS/QGIS3/profiles/default/python/plugins"
+            cfg["usr_plugins"] = os.path.expanduser("~/.local/share/QGIS/QGIS4/profiles/default/python/plugins")
         case _:
             raise NotImplementedError("Unsupported OS")
     return cfg
@@ -72,21 +67,27 @@ def setup_tool():
 # setup info
 def setup_info():
     cfg = {}
-    cfg["geofabrik_freeze"] = "2026-03-16T22:00:00Z"
+    cfg["geofabrik_freeze"] = "2026-08-25T00:00:00Z"
     return cfg
 
 
 # ----------------------------------------------------------------------- #
-# setup cea
-def setup_cea():
+# setup executable paths
+def setup_exec():
     cfg = {}
     match platform.system():
         case "Windows":
-            cfg["interpreter"] = f"c:\\Users\\{os.getlogin()}\\Documents\\CityEnergyAnalyst\\dependencies\\micromamba\\envs\\cea\\Scripts\\cea.exe"
+            cfg["venv"] = sys.executable
+            cfg["qgis"] = f"c:\\Users\\{os.getlogin()}\\AppData\\Local\\Programs\\OSGeo4W\\apps\\Python312\\python.exe"
+            cfg["cea4"] = f"c:\\Users\\{os.getlogin()}\\Documents\\CityEnergyAnalyst\\dependencies\\micromamba\\envs\\cea\\Scripts\\cea.exe"
         case "Darwin":
-            cfg["interpreter"] = f"/Users/{os.getenv('USER')}/Documents/CityEnergyAnalyst/envs/cea/bin/cea"
+            cfg["venv"] = sys.executable
+            cfg["qgis"] = "/Applications/QGIS.app/Contents/MacOS/python"
+            cfg["cea4"] = f"/Users/{os.getenv('USER')}/Documents/CityEnergyAnalyst/envs/cea/bin/cea"
         case "Linux":
-            cfg["interpreter"] = f"/home/{os.getlogin()}/.local/bin/micromamba run -n cea cea"
+            cfg["venv"] = sys.executable
+            cfg["qgis"] = "/usr/bin/python3"
+            cfg["cea4"] = os.path.expanduser("~/.micromamba/envs/cea/bin/cea")
         case _:
             raise NotImplementedError("Unsupported OS")
     return cfg
@@ -102,7 +103,7 @@ if __name__ == "__main__":
         "qgis": setup_qgis(),
         "tool": setup_tool(),
         "info": setup_info(),
-        "cea": setup_cea()
+        "exec": setup_exec()
     })
     with open(os.path.join(os.getcwd(), "config.ini"), "w") as f:
         config.write(f)

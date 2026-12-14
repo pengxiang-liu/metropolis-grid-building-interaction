@@ -1,0 +1,8 @@
+description,code,U_win,G_win,e_win,F_F,GHG_win_kgCO2m2,GHG_biogenic_win_kgCO2m2,Service_Life_win,reference
+RES/COM original single clear glass 6 mm; metal-frame whole-window U proxy,WINDOW_AS1,5.6,0.81,0.89,0.2,47,0,30,K006
+"Older RES/COM single clear glazing, timber-frame reference; original",WINDOW_AS2,4.8,0.81,0.89,0.2,47,0,30,K006
+Original clear IGU 6/12/6 mm; metal frame U=6 proxy; acoustic or selected later use,WINDOW_AS3,3.2,0.7,0.89,0.2,62,0,30,K006
+RES/COM original single bronze-tinted glass 6 mm; metal-frame U proxy,WINDOW_AS4,5.6,0.64,0.89,0.2,47,0,30,K006
+RES/COM original single grey glass 6 mm; metal-frame U proxy,WINDOW_AS5,5.6,0.61,0.89,0.2,47,0,30,K006
+Original single Sunergy grey Low-E glass 6 mm; framed technical reference,WINDOW_AS6,4.4,0.41,0.02,0.2,123,0,30,K006
+Original solar-control Low-E grey IGU 6/12/6 mm; framed technical reference,WINDOW_AS7,2.32,0.32,0.02,0.2,123,0,30,K006

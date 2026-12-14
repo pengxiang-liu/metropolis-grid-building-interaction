@@ -1,0 +1,8 @@
+description,code,n50,reference
+Legacy leaky dwelling; Victorian pre-1990 study reference at 50 Pa,TIGHTNESS_AS1,40.4,K007;K009
+"Post-1990 dwelling study reference; n50 24 h-1, not a current code limit",TIGHTNESS_AS2,24,K007;K009
+Poor airtightness grade at 50 Pa; representative RES/COM leakage option,TIGHTNESS_AS3,20,K007;K009
+Fair airtightness grade at 50 Pa; original sealing option,TIGHTNESS_AS4,10,K007;K009
+Good airtightness grade at 50 Pa; original sealing option,TIGHTNESS_AS5,7,K007;K009
+Sealed commercial envelope; n50 6 h-1 reference grade,TIGHTNESS_AS6,6,K007;K009
+Tighter sealed commercial envelope; n50 3 h-1 reference grade,TIGHTNESS_AS7,3,K007;K009

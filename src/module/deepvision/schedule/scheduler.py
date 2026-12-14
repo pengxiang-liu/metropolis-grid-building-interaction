@@ -1,6 +1,6 @@
 # ----------------------------------------------------------------------- #
 # MIT license
-# Copyright (c) 2026, 
+# Copyright (c) 2026,
 # Data Analytics and Computational Intelligence (DACI) Laboratory,
 # Department of Data Science, College of Computing,
 # City University of Hong Kong,
@@ -20,6 +20,18 @@ from .sch_step import *
 # ----------------------------------------------------------------------- #
 # create learning rate scheduler
 def create_scheduler(optimizer, cfg, num_step: int):
+    """
+    Create the configured per-batch learning rate scheduler.
+    Args:
+    - optimizer (torch.optim.Optimizer): Optimizer to schedule.
+    - cfg (dict): Scheduler settings and total epoch count.
+    - num_step (int): Number of training batches per epoch.
+    Returns:
+    - torch.optim.lr_scheduler.LambdaLR: Configured scheduler.
+    Raises:
+    - ValueError: The scheduler name resolves to an unsupported
+      callable.
+    """
 
     # get scheduler name
     scheduler_name = cfg["scheduler"]["name"]

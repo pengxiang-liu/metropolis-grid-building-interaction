@@ -1,0 +1,11 @@
+description,code,class_cs,convection_cs,Qcsmax_Wm2,dTcs_C,Tscs0_ahu_C,dTcs0_ahu_C,Tc_sup_air_ahu_C,Tscs0_aru_C,dTcs0_aru_C,Tc_sup_air_aru_C,Tscs0_scu_C,dTcs0_scu_C,reference
+No space-cooling terminal,HVAC_COOLING_AS0,NONE,0.0,0,0.0,,,,,,,,,K011
+DECENTRALIZED_AC; 18 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS1,DECENTRALIZED_AC,1.0,150,0.7,,,,7.5,7.0,18,,,K011;K023
+"Room or split DX terminal; 16 C air, virtual 7.5/14.5 C coil; blower boundary retained",HVAC_COOLING_AS2,DECENTRALIZED_AC,1.0,150,0.7,,,,7.5,7.0,16.0,,,K011
+Room or split DX terminal; 300 W/m2 sensible model ceiling from native peak; unchanged coil and fan boundary,HVAC_COOLING_AS3,DECENTRALIZED_AC,1.0,300,0.7,,,,7.5,7.0,16.0,,,K011;K020
+DECENTRALIZED_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS4,DECENTRALIZED_AC,1.0,150,0.7,,,,7.5,5,13,,,K011;K023
+DECENTRALIZED_AC; 13 C design supply air; sized emission/airflow representative,HVAC_COOLING_AS5,DECENTRALIZED_AC,1.0,300,0.7,,,,7.5,5,13,,,K011;K020;K023
+Central chilled-water air terminal; 7.5/14.5 C coil and 16 C air; mechanical fresh air,HVAC_COOLING_AS6,CENTRAL_AC,1.0,500,0.5,7.5,7.0,16.0,7.5,7.0,16.0,,,K011
+"Commercial rooftop ducted DX proxy, CENTRAL_AC virtual water coils, 17.5 C supply air",HVAC_COOLING_AS7,CENTRAL_AC,1.0,500,0.5,7.5,7,17.5,7.5,7,17.5,,,K011;K026
+"Commercial rooftop ducted DX proxy, CENTRAL_AC virtual water coils, 16 C supply air",HVAC_COOLING_AS8,CENTRAL_AC,1.0,500,0.5,7.5,7,16,7.5,7,16,,,K011;K026
+"Commercial rooftop ducted DX proxy, CENTRAL_AC virtual water coils, 13 C supply air",HVAC_COOLING_AS9,CENTRAL_AC,1.0,500,0.5,7.5,5,13,7.5,5,13,,,K011;K026

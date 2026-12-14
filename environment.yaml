@@ -1,0 +1,38 @@
+name: metro
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.14
+  - pip
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu132
+    - amplpy
+    - beautifulsoup4
+    - cdsapi
+    - coptpy
+    - geopandas
+    - h5py
+    - jupyterlab
+    - kmedoids
+    - lxml
+    - matplotlib
+    - numpy
+    - openai
+    - opencv-python
+    - openpyxl
+    - pandas
+    - playwright
+    - pvlib
+    - pyomo
+    - pyscipopt
+    - pyyaml
+    - rdflib
+    - scikit-learn
+    - scipy
+    - timm
+    - tqdm
+    - torch
+    - torchvision
+    - unidecode
+    - windpowerlib

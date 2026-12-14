@@ -1,0 +1,7 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No hotwater supply,SUPPLY_HOTWATER_AS0,-,-,-,NONE,K012
+Retained gas hydronic source; 2012 stock performance proxy; BUILDING,SUPPLY_HOTWATER_AS1,BO7,-,-,BUILDING,K012
+Renewed gas hydronic source; conventional performance proxy; BUILDING,SUPPLY_HOTWATER_AS2,BO1,-,-,BUILDING,K012
+Renewed condensing gas source; low return temperature required; BUILDING,SUPPLY_HOTWATER_AS3,BO3,-,-,BUILDING,K012
+Electric resistance DHW; storage and distribution treated separately; BUILDING,SUPPLY_HOTWATER_AS4,BO5,-,-,BUILDING,K012
+"Air-water DHW HP; 20 C source/60 C water rated proxy, 17-70 kW; BUILDING",SUPPLY_HOTWATER_AS5,HP8,-,-,BUILDING,K012

@@ -1,0 +1,12 @@
+description,code,U_win,G_win,e_win,F_F,GHG_win_kgCO2m2,GHG_biogenic_win_kgCO2m2,Service_Life_win,reference
+COM metal-frame clear single glass; original pre-2002 reference,WINDOW_AS1,5.7,0.85,0.89,0.2,47,0,30,K007;K010
+Timber-frame clear single glass; original early residential or non-domestic reference,WINDOW_AS2,4.8,0.85,0.89,0.2,47,0,30,K007;K010;K024
+"COM metal-frame clear double glass, 6 mm gap; original pre-2002 reference",WINDOW_AS3,3.7,0.76,0.89,0.2,62,0,30,K007;K010
+"COM metal-frame clear double glass, 16 mm gap; original 1990-2001 design reference",WINDOW_AS4,3.3,0.76,0.89,0.2,62,0,30,K007;K010
+"RES timber/PVC clear double glass, 6 mm gap; original pre-2002 reference",WINDOW_AS5,3.1,0.76,0.89,0.2,62,0,30,K007;K010
+"RES timber/PVC clear double glass, 16 mm gap; original pre-2002 reference",WINDOW_AS6,2.7,0.76,0.89,0.2,62,0,30,K007;K010
+"COM metal-frame double glass, low-E representative; original 2002-2009 reference",WINDOW_AS7,2.2,0.72,0.02,0.2,123,0,30,K007;K010
+"RES timber/PVC double glass, low-E representative; original 2002-2021 reference",WINDOW_AS8,2.0,0.72,0.02,0.2,123,0,30,K007;K010
+COM metal-frame low-E double glass; original 2010-2021 design proxy,WINDOW_AS9,1.8,0.72,0.02,0.2,123,0,30,K007;K010
+COM metal-frame low-E double glass; original 2022-2025 design reference,WINDOW_AS10,1.6,0.72,0.02,0.2,123,0,30,K007;K010
+RES timber/PVC low-E double glass; original 2022-2025 design reference,WINDOW_AS11,1.4,0.72,0.02,0.2,123,0,30,K007;K010

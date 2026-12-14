@@ -1,0 +1,8 @@
+description,code,primary_components,secondary_components,tertiary_components,scale,reference
+No hotwater supply,SUPPLY_HOTWATER_AS0,-,-,-,NONE,K009
+Light-diesel indirect stored DHW; NCV efficiency 0.88,SUPPLY_HOTWATER_AS1,BO2,-,-,BUILDING,K009
+Condensing light-diesel indirect DHW; NCV reference 0.93,SUPPLY_HOTWATER_AS2,BO9,-,-,BUILDING,K009
+Town-gas instantaneous DHW; 2024 registration; NCV 0.851,SUPPLY_HOTWATER_AS3,BO7,-,-,BUILDING,K009
+Town-gas instantaneous DHW; 2023 registration; NCV 0.915,SUPPLY_HOTWATER_AS4,BO8,-,-,BUILDING,K009
+Electric resistance stored DHW; source efficiency 0.99,SUPPLY_HOTWATER_AS5,BO5,-,-,BUILDING,K009
+Air-water DHW heat pump; 65 C cold-feed recovery COP proxy 3.65,SUPPLY_HOTWATER_AS6,HP6,-,-,BUILDING,K009

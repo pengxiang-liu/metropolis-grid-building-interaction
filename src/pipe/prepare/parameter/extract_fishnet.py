@@ -42,8 +42,9 @@ def extract_fishnet(config, args, processing, pqt):
 
     # find neighbors within radius
     vlayer = QgsVectorLayer(fp_pkg, "temporary", "ogr")
+    features = list(vlayer.getFeatures())
     points = []
-    for f in vlayer.getFeatures():
+    for f in features:
         centroid = f.geometry().centroid().asPoint()
         points.append([centroid.x(), centroid.y()])
     tree = cKDTree(np.array(points))
@@ -51,10 +52,10 @@ def extract_fishnet(config, args, processing, pqt):
         tree, r = args.spacing * np.sqrt(2) + 1
     )
     data = []
-    for i, f in enumerate(vlayer.getFeatures()):
+    for i, f in enumerate(features):
         neighbor_idx = neighbors[i]
         neighbor_idx.remove(i)
-        neighbor_ids = "|".join([vlayer.getFeature(x + 1)["zone_id"] 
+        neighbor_ids = "|".join([features[x]["zone_id"]
                                  for x in neighbor_idx])
         data.append({"zone_id": f["zone_id"], "neighbor_ids": neighbor_ids})
     
@@ -94,6 +95,7 @@ if __name__ == "__main__":
     sys.path.append(config.get("qgis", "sys_plugins"))
     sys.path.append(config.get("qgis", "usr_plugins"))
     sys.path.append(os.path.join(config.get("path", "src"), "module"))
+    from pyqgistool import shutdown_qgis
     
     # set temporary folder to store the intermediate files
     for v in ["TMP", "TEMP", "TMPDIR"]:
@@ -103,21 +105,21 @@ if __name__ == "__main__":
     QgsApplication.setPrefixPath(config.get("qgis", "app"), True)
     # create a reference to the QgsApplication without the GUI.
     qgis_app = QgsApplication([], False)
-    # load providers
-    qgis_app.initQgis()
+    try:
+        # load providers
+        qgis_app.initQgis()
 
-    # load processing framework
-    import processing
-    from processing.core.Processing import Processing
-    Processing.initialize()
+        # load processing framework
+        import processing
+        from processing.core.Processing import Processing
+        Processing.initialize()
 
-    # import pyqgistool module
-    import pyqgistool as pqt
-    # import pandas after QGIS initialization
-    import pandas as pd
+        # import pyqgistool module
+        import pyqgistool as pqt
+        # import pandas after QGIS initialization
+        import pandas as pd
 
-    # main function
-    extract_fishnet(config, args, processing, pqt)
-
-    # remove the provider and layer registries from memory
-    qgis_app.exitQgis()
+        # main function
+        extract_fishnet(config, args, processing, pqt)
+    finally:
+        shutdown_qgis(qgis_app)

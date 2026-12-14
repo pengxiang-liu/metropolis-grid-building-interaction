@@ -1,0 +1,6 @@
+description,code,n50,reference
+Original airtightness grade; n50=6 ACH at 50 Pa; closed windows,TIGHTNESS_AS1,6,K008;K011
+Original airtightness grade; n50=4 ACH at 50 Pa; closed windows,TIGHTNESS_AS2,4,K008;K011
+Original airtightness grade; n50=3 ACH at 50 Pa; closed windows,TIGHTNESS_AS3,3,K008;K011
+Original airtightness grade; n50=2 ACH at 50 Pa; closed windows,TIGHTNESS_AS4,2,K008;K011
+Original airtightness grade; n50=1 ACH at 50 Pa; closed windows,TIGHTNESS_AS5,1,K008;K011

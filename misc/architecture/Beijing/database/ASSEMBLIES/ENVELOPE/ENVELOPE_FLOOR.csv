@@ -1,0 +1,5 @@
+description,code,U_base,GHG_floor_kgCO2m2,GHG_biogenic_floor_kgCO2m2,Service_Life_floor,reference
+"Internal concrete slab; U is a reference, not an exterior-floor boundary",FLOOR_AS1,2.9,113,0,30,K008;K011
+Original uninsulated basement/base slab; boundary-specific U proxy,FLOOR_AS2,2.9,248,0,60,K008;K011
+Original insulated base/ceiling over unheated space; COM design proxy,FLOOR_AS3,0.5,248,0,60,K008;K011
+Original insulated base/ceiling over unheated space; RES design proxy,FLOOR_AS4,0.45,248,0,60,K008;K011

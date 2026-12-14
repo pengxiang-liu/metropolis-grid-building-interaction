@@ -1,0 +1,9 @@
+model_zoo:
+  swin_v2_b: "swin_v2_b"
+pretrained_weights:
+  swin_v2_b:
+    backbone: ".tmp/model/satlas-pretrain/satlas-model-v1-highres.pth"
+    model: ""
+head:
+  decode:
+    loss_weight: 1.0

@@ -1,0 +1,16 @@
+no.,applicable region,line type,nominal AC line-to-line voltage (kV),estimated thermal active power capacity per circuit (MW),typical circuits per route (circuits),reference
+1,mainland china,overhead,66,92,1,K027;K035
+2,mainland china,overhead,110,153,1,K027;K035
+3,mainland china,overhead,220,612,2,K027;K035
+4,mainland china,overhead,330,918,1,K027;K035
+5,mainland china,overhead,500,2781,2,K027;K035
+6,mainland china,overhead,750,6257,1,K027;K035
+7,mainland china,overhead,1000,11403,2,K027;K035
+8,mainland china,underground,66,95,1,K027;K035
+9,mainland china,underground,110,174,1,K027;K035
+10,mainland china,underground,220,422,1,K027;K035
+11,hong kong,overhead,132,184,1,K027;K035
+12,hong kong,overhead,400,2225,1,K027;K035
+13,hong kong,underground,132,247,1,K027;K035
+14,hong kong,underground,275,622,1,K027;K035
+15,hong kong,underground,400,936,1,K027;K035

@@ -1,0 +1,33 @@
+meta:
+  network: mubex
+  dataset: energy
+  stage: estimation/prediction
+basic:
+  task: regression
+  backbone: swin
+  num_classes: 10
+freeze:
+  backbone_ut: true
+  backbone_cy: true
+  backbone_ht: true
+optimizer:
+  lr: 0.001
+loss:
+  criterion: [mubex_loss]
+metric:
+  combo_metric:
+    ut:
+      top1_accuracy:
+        num_classes: 10
+    cy:
+      top1_accuracy:
+        num_classes: 8
+    ht:
+      mean_absolute_error:
+        mode: regression
+    es:
+      mean_absolute_error:
+        mode: regression
+evaluation:
+  min: ['[ht] MAE', '[es] MAE']
+  max: ['[ut] top1_accuracy', '[cy] top1_accuracy']

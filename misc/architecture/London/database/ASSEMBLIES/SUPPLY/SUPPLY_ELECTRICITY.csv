@@ -1,0 +1,3 @@
+description,code,feedstock,scale,efficiency,reference
+No electricity supply; explicit non-electrified option,SUPPLY_ELECTRICITY_AS0,NONE,NONE,0.0,K007;K013
+External grid electricity; consumer-side factors in GRID feedstock,SUPPLY_ELECTRICITY_AS1,GRID,CITY,0.99,K007;K013;K002

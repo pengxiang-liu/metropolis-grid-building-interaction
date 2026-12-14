@@ -1,0 +1,4 @@
+description,code,Cm_Af,reference
+Light timber-frame effective thermal mass; reference class,CONSTRUCTION_AS1,110000,K007;K009
+Mixed masonry and timber effective thermal mass; reference class,CONSTRUCTION_AS2,165000,K007;K009
+Heavy masonry or concrete effective thermal mass; reference class,CONSTRUCTION_AS3,300000,K007;K009
