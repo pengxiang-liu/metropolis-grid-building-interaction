@@ -75,6 +75,26 @@ Installation notes for third-party software are provided under `docs/installatio
 
 The data collection stage may call external APIs. To reproduce this part of the workflow, add your own API keys and related credentials to the corresponding files under `res/private/`. This step can be skipped if you use the data already collected by our team.
 
+### Data Availability
+
+The data collected and generated for this study exceed **7.5 TB** in total. As we have yet to identify a cost-effective cloud storage solution for the entire collection, we make the data available in two tiers, **core data** and **additional data**.
+
+**1. Core Data**
+
+The minimum data required to reproduce the figures and tables are available in this repository for both the [main manuscript](docs/ncomms/manuscript/data/) and the [supplementary information](docs/ncomms/appendix/data/).
+
+The remaining core data are available on [Google Drive](https://drive.google.com/drive/folders/1vHXBSVT7lLoRSiU1oVdp4WV5tEmbpTE4?usp=share_link), with a separate folder for each of the 12 metropolises ([Beijing](https://drive.google.com/drive/folders/1FgZ7QZ-reN8iERQPOO2Bz_1doX7oaG5V), [Chicago](https://drive.google.com/drive/folders/1JisMT6ykG_P7WryLo_uG9wVSptlG2PG_), [Hong Kong](https://drive.google.com/drive/folders/1NuxF1Zwl3EHIfBQYmh4RbjBZbpNpkfF_), [London](https://drive.google.com/drive/folders/1L2_SJ0xwNhgJTvOMb1IVyPMa7UpjPGun), [Los Angeles](https://drive.google.com/drive/folders/1lNJQHis5SDDlnNUPjzGmqmfGeDA2iDCy), [Melbourne](https://drive.google.com/drive/folders/1qZPaC4t5TTxoX195kIBbNOWxVKjhMmV1), [New York](https://drive.google.com/drive/folders/18U69S1qZZqmLe7A53JdMc9S-JBW_awZ_), [Paris](https://drive.google.com/drive/folders/1CvrX5K7KovtHJJ73NbCLdOXys6jH9a2-), [Shanghai](https://drive.google.com/drive/folders/1-_XlYs4l_7XsK3kTOV1PJlKUGhjTG7JN), [Singapore](https://drive.google.com/drive/folders/1h_WbUXIN2G0Gh-AApDsAsaZDteulV122), [Tokyo](https://drive.google.com/drive/folders/1ugMDKJ7FXN49TLDatRwF9nJVKdPRd-xB), and [Toronto](https://drive.google.com/drive/folders/1YbYuTbUa0HUiDUnBDgFuTTJfwBhL7Eq_)).
+
+**2. Additional Data**
+
+We recommend using the scripts provided in this repository to download or generate these data locally. If access to the original data is required, please contact the authors.
+
+| Output folder | Data | Scripts |
+| --- | --- | --- |
+| `collection/imagery/` | Google Satellite and Esri World Imagery | [`get_satellite_imagery.py`](src/pipe/collect/imagery/get_satellite_imagery.py) |
+| `preparation/imagery/` | Building footprints and satellite image crops | [`set_metadata.py`](src/pipe/prepare/imagery/set_metadata.py)<br>[`export_footprint.py`](src/pipe/prepare/imagery/export_footprint.py)<br>[`export_satellite.py`](src/pipe/prepare/imagery/export_satellite.py) |
+| `simulation/` | CEA simulation results | [`workflow.py`](src/pipe/simulate/workflow.py) |
+
 ### Supported Metropolises
 
 The current workflow is configured for 12 metropolitan areas across Asia, Europe, North America, and Oceania.
@@ -198,7 +218,6 @@ metropolis-grid-building-interaction/
 
 ## 📝 To-Do List
 
-- Release the complete experimental dataset. The full data archive is larger than 7.5 TB, and we are currently looking for an economically feasible cloud storage solution.
 - Launch a dedicated documentation website with installation and usage guides and a detailed description of the project's methodology.
 
 ## 🤝 Acknowledgment
